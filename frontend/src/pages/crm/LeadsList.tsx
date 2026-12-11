@@ -115,6 +115,37 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
   const [directFollowUpPurpose, setDirectFollowUpPurpose] = useState<string>('Follow-up Discussion');
   const [directFollowUpChannel, setDirectFollowUpChannel] = useState<'phone' | 'whatsapp' | 'email'>('phone');
   const [scheduleSuccessFeedback, setScheduleSuccessFeedback] = useState<string | null>(null);
+  const [eligibilityModalLead, setEligibilityModalLead] = useState<any>(null);
+  const [eligibilityModalLoading, setEligibilityModalLoading] = useState(false);
+
+  const handleOpenEligibilityModal = async (lead: any) => {
+    setEligibilityModalLead(lead);
+    const existingSchemes = lead?.customFields?.matchedSchemes;
+    if (!Array.isArray(existingSchemes) || existingSchemes.length === 0) {
+      setEligibilityModalLoading(true);
+    }
+    try {
+      const res = await api.get(`/leads/${lead._id}`);
+      const freshLead = res.data?.data?.lead;
+      if (freshLead) {
+        setEligibilityModalLead((prev: any) => (prev && prev._id === lead._id ? freshLead : prev));
+      }
+    } catch {
+      // Keep cached lead data if background refresh fails
+    } finally {
+      setEligibilityModalLoading(false);
+    }
+  };
+
+  const hasEligibilityData = (lead: any) => {
+    const cf = lead?.customFields;
+    if (!cf || typeof cf !== 'object') return false;
+    return Boolean(
+      cf.sourceSystem === 'arthovista_website' ||
+      cf.assessmentId ||
+      (Array.isArray(cf.matchedSchemes) && cf.matchedSchemes.length > 0)
+    );
+  };
 
   // Helpers for date presets
   const getTomorrowDate = () => {
@@ -1269,6 +1300,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                     </>
                   )}
                   <th className="px-2.5 py-2.5 whitespace-nowrap">NEXT FOLLOW-UP</th>
+                  <th className="px-2.5 py-2.5 whitespace-nowrap text-center">ELIGIBILITY</th>
                   <th className={`px-2.5 py-2.5 whitespace-nowrap ${currentMode === 'converted' ? 'text-center w-14' : 'text-right'}`}>ACTIONS</th>
                 </tr>
               </thead>
@@ -1393,6 +1425,21 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                         </button>
                       ) : (
                         <span className="text-slate-300 dark:text-dark-600 text-xs font-semibold pl-2">—</span>
+                      )}
+                    </td>
+                    <td className="px-3 py-2.5 whitespace-nowrap text-center">
+                      {hasEligibilityData(lead) ? (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEligibilityModal(lead)}
+                          title="View Eligibility Assessment Details"
+                          className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/60 font-bold text-[11px] transition hover:scale-105 active:scale-95 shadow-xs cursor-pointer"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>View</span>
+                        </button>
+                      ) : (
+                        <span className="text-slate-300 dark:text-dark-600 text-xs font-semibold">—</span>
                       )}
                     </td>
                     <td className={`px-2.5 py-2 whitespace-nowrap ${currentMode === 'converted' ? 'text-center' : 'text-right'}`}>
@@ -2297,6 +2344,135 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
           </div>
         </div>
       )}
+
+      {/* ELIGIBILITY ASSESSMENT DETAILS MODAL */}
+      {eligibilityModalLead && (() => {
+        const cf = (eligibilityModalLead.customFields && typeof eligibilityModalLead.customFields === 'object')
+          ? eligibilityModalLead.customFields
+          : {};
+        const matchedSchemes: any[] = Array.isArray(cf.matchedSchemes) ? cf.matchedSchemes : [];
+        const summaryCounts = cf.summaryCounts && typeof cf.summaryCounts === 'object' ? cf.summaryCounts : null;
+        const fundingCategories: string[] = Array.isArray(cf.fundingCategories) ? cf.fundingCategories : [];
+
+        const getStatusBadgeClass = (status: string) => {
+          switch (status) {
+            case 'LIKELY_ELIGIBLE':
+              return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60';
+            case 'POTENTIALLY_ELIGIBLE':
+              return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60';
+            case 'VERIFICATION_REQUIRED':
+              return 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60';
+            default:
+              return 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-dark-800 dark:text-slate-300 dark:border-dark-700';
+          }
+        };
+
+        return (
+          <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="font-bold text-lg text-slate-900 dark:text-white">
+                    Assessment Details — {eligibilityModalLead.name}
+                  </h3>
+                  {eligibilityModalLead.leadId && (
+                    <p className="text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">
+                      {eligibilityModalLead.leadId}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setEligibilityModalLead(null)}
+                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-dark-800 cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="space-y-4 text-xs">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-800/70 border border-slate-200 dark:border-dark-700 grid sm:grid-cols-2 gap-2.5 text-slate-700 dark:text-slate-200">
+                  <div><strong>Business:</strong> {cf.businessName || eligibilityModalLead.company || '—'}</div>
+                  <div><strong>Mobile:</strong> {eligibilityModalLead.phone || '—'}</div>
+                  <div><strong>Sector:</strong> {cf.businessSector || '—'}</div>
+                  <div><strong>State:</strong> {cf.state || eligibilityModalLead.location || '—'}</div>
+                  <div><strong>Assessment ID:</strong> <span className="font-mono">{cf.assessmentId || 'N/A'}</span></div>
+                  <div><strong>Report ID:</strong> <span className="font-mono">{cf.reportId || 'N/A'}</span></div>
+                  {fundingCategories.length > 0 && (
+                    <div className="sm:col-span-2">
+                      <strong>Funding Categories:</strong> {fundingCategories.join(', ')}
+                    </div>
+                  )}
+                  <div>
+                    <strong>Consultation Requested:</strong>{' '}
+                    <span className={cf.consultationRequested ? 'text-emerald-600 dark:text-emerald-400 font-bold' : ''}>
+                      {cf.consultationRequested ? 'Yes' : 'No'}
+                    </span>
+                  </div>
+                </div>
+
+                {summaryCounts && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 text-center">
+                      <div className="text-base font-black text-emerald-700 dark:text-emerald-300">{Number(summaryCounts.likelyEligible || 0)}</div>
+                      <div className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">Likely Eligible</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 text-center">
+                      <div className="text-base font-black text-amber-700 dark:text-amber-300">{Number(summaryCounts.potentiallyEligible || 0)}</div>
+                      <div className="text-[10px] font-bold text-amber-600 dark:text-amber-400">Potentially Eligible</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/50 text-center">
+                      <div className="text-base font-black text-blue-700 dark:text-blue-300">{Number(summaryCounts.verificationRequired || 0)}</div>
+                      <div className="text-[10px] font-bold text-blue-600 dark:text-blue-400">Verification Req.</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-dark-800 border border-slate-200 dark:border-dark-700 text-center">
+                      <div className="text-base font-black text-slate-700 dark:text-slate-200">{Number(summaryCounts.totalEvaluated || matchedSchemes.length || 0)}</div>
+                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Total Evaluated</div>
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-2">
+                    Matched Schemes ({matchedSchemes.length})
+                  </h4>
+                  {eligibilityModalLoading && matchedSchemes.length === 0 ? (
+                    <div className="p-4 rounded-xl border border-slate-200 dark:border-dark-700 flex items-center justify-center space-x-2 text-slate-500 dark:text-slate-400">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Loading matched schemes...</span>
+                    </div>
+                  ) : matchedSchemes.length === 0 ? (
+                    <div className="p-4 rounded-xl border border-dashed border-slate-200 dark:border-dark-700 text-center text-slate-500 dark:text-slate-400">
+                      Scheme-wise breakdown is not attached to this lead yet. Re-sync eligibility leads to populate matched schemes.
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {matchedSchemes.map((s: any, idx: number) => (
+                        <div
+                          key={`${s.schemeCode || s.schemeName || idx}-${idx}`}
+                          className="p-3 rounded-xl border border-slate-200 dark:border-dark-700 bg-white dark:bg-dark-800/40 flex items-center justify-between gap-3"
+                        >
+                          <div className="min-w-0">
+                            <div className="font-bold text-slate-900 dark:text-white">{s.schemeName}</div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-2">
+                              <span>Rule v{s.ruleVersionUsed || 1}</span>
+                              {s.category && <span>• {s.category}</span>}
+                              {s.maxBenefitDisplay && <span>• {s.maxBenefitDisplay}</span>}
+                            </div>
+                          </div>
+                          <span className={`px-2.5 py-1 rounded-full border font-bold text-[10px] shrink-0 ${getStatusBadgeClass(s.status)}`}>
+                            {s.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 };

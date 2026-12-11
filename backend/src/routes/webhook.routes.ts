@@ -1,4 +1,5 @@
 import { Router, Request, Response } from 'express';
+import crypto from 'crypto';
 import { razorpayService } from '../services/razorpay.service';
 import { WebhookLog } from '../models/WebhookLog';
 import { Lead } from '../models/Lead';
@@ -6,6 +7,8 @@ import { Activity } from '../models/Activity';
 import { CallLog } from '../models/CallLog';
 import { Organization } from '../models/Organization';
 import { assignLeadRoundRobin } from '../controllers/leads.controller';
+import { WorkflowService } from '../services/workflow.service';
+import prisma from '../config/prisma';
 import logger from '../utils/logger';
 
 const router = Router();
@@ -382,6 +385,336 @@ router.get('/reconciliation', async (req: Request, res: Response) => {
       }
     });
   } catch (error: any) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// 8. WEBSITE ELIGIBILITY CHECKER IDEMPOTENT LEAD WEBHOOK
+async function getNextLeadIdForOrg(organizationId: string): Promise<string> {
+  const existing = await prisma.lead.findMany({
+    where: { organizationId },
+    select: { leadId: true }
+  });
+
+  let maxNum = 10000;
+  for (const row of existing) {
+    const match = /^LD-(\d+)$/i.exec(row.leadId || '');
+    if (match) {
+      const n = Number(match[1]);
+      if (Number.isFinite(n) && n > maxNum) {
+        maxNum = n;
+      }
+    }
+  }
+  return `LD-${maxNum + 1}`;
+}
+
+async function resolveFallbackSystemUserId(organizationId: string): Promise<string | null> {
+  const member = await prisma.userOrganizationRole.findFirst({
+    where: { organizationId },
+    select: { userId: true },
+    orderBy: { createdAt: 'asc' }
+  });
+  return member?.userId || null;
+}
+
+function verifyWebhookSecret(providedSecret: string | undefined, expectedSecret: string | undefined): boolean {
+  if (!expectedSecret) return true;
+  if (!providedSecret) return false;
+  const a = Buffer.from(providedSecret);
+  const b = Buffer.from(expectedSecret);
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+router.post('/website-eligibility', async (req: Request, res: Response) => {
+  try {
+    const expectedSecret = process.env.WEBSITE_WEBHOOK_SECRET;
+    const providedSecret = req.headers['x-webhook-secret'] as string | undefined;
+    if (!verifyWebhookSecret(providedSecret, expectedSecret)) {
+      logger.warn('Website eligibility webhook rejected: invalid x-webhook-secret.');
+      return res.status(401).json({ success: false, message: 'Unauthorized webhook secret.' });
+    }
+
+    const payload = req.body || {};
+    const orgHeader =
+      (req.headers['x-organization-id'] as string) ||
+      (req.query.orgId as string) ||
+      (payload.organizationId as string) ||
+      process.env.DEFAULT_ORGANIZATION_ID;
+
+    let org: any = null;
+    if (orgHeader) {
+      org = await Organization.findById(orgHeader);
+    }
+    if (!org) {
+      org = await Organization.findOne({ isSuspended: false });
+    }
+    if (!org) {
+      return res.status(400).json({ success: false, message: 'No valid organization tenant mapped.' });
+    }
+
+    const websiteLeadId = payload.websiteLeadId ? String(payload.websiteLeadId).trim() : '';
+    const assessmentId = payload.assessmentId ? String(payload.assessmentId).trim() : '';
+    const rawEventType = String(payload.eventType || 'lead_submitted').trim();
+    const eventId = payload.eventId
+      ? String(payload.eventId).trim()
+      : `elig:${websiteLeadId || assessmentId || Date.now()}:${rawEventType}:${assessmentId || 'na'}`;
+
+    const existingEvent = await WebhookLog.findOne({ eventId });
+    if (existingEvent && existingEvent.status === 'processed') {
+      return res.status(200).json({
+        success: true,
+        status: 'already_processed',
+        message: 'Website eligibility event already processed.'
+      });
+    }
+
+    const name = String(payload.fullName || payload.name || '').trim();
+    const phone = String(payload.mobileNumber || payload.phone || '').trim();
+    const email = String(payload.email || '').trim().toLowerCase();
+    const company = String(payload.businessName || payload.company || '').trim();
+    const businessSector = String(payload.businessSector || payload.sector || '').trim();
+    const state = String(payload.state || '').trim();
+    const city = String(payload.city || '').trim();
+    const locationStr = [city, state].filter(Boolean).join(', ');
+    const fundingCategories: string[] = Array.isArray(payload.fundingCategories)
+      ? payload.fundingCategories.map((c: any) => String(c || '').trim()).filter(Boolean)
+      : [];
+    const summaryCounts =
+      payload.summaryCounts && typeof payload.summaryCounts === 'object' ? payload.summaryCounts : null;
+    const consultationRequested = Boolean(payload.consultationRequested);
+    const reportId = payload.reportId ? String(payload.reportId).trim() : '';
+    const matchedSchemes = Array.isArray(payload.matchedSchemes)
+      ? payload.matchedSchemes
+          .filter((s: any) => s && typeof s === 'object' && (s.schemeName || s.schemeCode))
+          .map((s: any) => ({
+            schemeCode: String(s.schemeCode || '').trim(),
+            schemeName: String(s.schemeName || '').trim(),
+            category: String(s.category || '').trim(),
+            department: String(s.department || '').trim(),
+            maxBenefitDisplay: String(s.maxBenefitDisplay || '').trim(),
+            ruleVersionUsed: Number(s.ruleVersionUsed || 1),
+            status: String(s.status || '').trim(),
+            matchScore: typeof s.matchScore === 'number' ? s.matchScore : 0,
+            reasonsForMatching: Array.isArray(s.reasonsForMatching) ? s.reasonsForMatching : [],
+            missingRequirements: Array.isArray(s.missingRequirements) ? s.missingRequirements : [],
+            criteriaNeedingVerification: Array.isArray(s.criteriaNeedingVerification) ? s.criteriaNeedingVerification : [],
+            requiredDocuments: Array.isArray(s.requiredDocuments) ? s.requiredDocuments : [],
+          }))
+      : [];
+
+    const cleanPhone = phone.replace(/[^0-9]/g, '').slice(-10);
+    if (!phone || cleanPhone.length < 7) {
+      if (existingEvent) {
+        await prisma.webhookLog.update({
+          where: { eventId },
+          data: { status: 'failed', error: 'Missing or malformed phone number', payload }
+        });
+      } else {
+        await WebhookLog.create({
+          eventId,
+          provider: 'website_eligibility',
+          eventType: 'lead_push_failed',
+          status: 'failed',
+          payload,
+          error: 'Missing or malformed phone number'
+        });
+      }
+      return res.status(422).json({ success: false, message: 'Malformed payload: Valid phone number required.' });
+    }
+
+    const externalLeadId = websiteLeadId
+      ? `ELIG_${websiteLeadId}`
+      : assessmentId
+        ? `ELIG_${assessmentId}`
+        : undefined;
+
+    const serviceInterested = fundingCategories.length > 0
+      ? fundingCategories.join(', ')
+      : 'Eligibility Assessment';
+
+    const noteLines = [
+      `[Website Eligibility${consultationRequested ? ' - Consultation Requested' : ''}]`,
+      assessmentId ? `Assessment ID: ${assessmentId}` : null,
+      company ? `Business: ${company}` : null,
+      businessSector ? `Sector: ${businessSector}` : null,
+      locationStr ? `Location: ${locationStr}` : null,
+      fundingCategories.length > 0 ? `Categories: ${fundingCategories.join(', ')}` : null,
+      summaryCounts
+        ? `Match Summary: Likely Eligible ${Number(summaryCounts.likelyEligible || 0)}, Potentially Eligible ${Number(summaryCounts.potentiallyEligible || 0)} (Evaluated ${Number(summaryCounts.totalEvaluated || 0)})`
+        : null,
+      reportId ? `Report ID: ${reportId}` : null,
+      `Consultation Requested: ${consultationRequested ? 'Yes' : 'No'}`
+    ].filter(Boolean);
+    const eligibilityNote = noteLines.join('\n');
+
+    const eligibilityMetadata = {
+      sourceSystem: 'arthovista_website',
+      websiteLeadId: websiteLeadId || null,
+      assessmentId: assessmentId || null,
+      businessName: company || null,
+      businessSector: businessSector || null,
+      state: state || null,
+      city: city || null,
+      fundingCategories,
+      summaryCounts,
+      consultationRequested,
+      reportId: reportId || null,
+      matchedSchemes,
+      lastSyncedAt: new Date().toISOString()
+    };
+
+    // Deduplicate within organization by externalLeadId or last 10 digits of phone
+    const existingLead = await prisma.lead.findFirst({
+      where: {
+        organizationId: org._id,
+        isDeleted: false,
+        OR: [
+          ...(externalLeadId ? [{ externalLeadId }] : []),
+          { phone: { contains: cleanPhone } }
+        ]
+      }
+    });
+
+    const systemUserId = await resolveFallbackSystemUserId(org._id);
+
+    const recordWebhookLog = async (eventType: string) => {
+      if (existingEvent) {
+        await prisma.webhookLog.update({
+          where: { eventId },
+          data: {
+            provider: 'website_eligibility',
+            eventType,
+            status: 'processed',
+            payload,
+            error: null,
+            processedAt: new Date()
+          }
+        });
+      } else {
+        await WebhookLog.create({
+          eventId,
+          provider: 'website_eligibility',
+          eventType,
+          status: 'processed',
+          payload
+        });
+      }
+    };
+
+    if (existingLead) {
+      const existingCustom =
+        existingLead.customFields && typeof existingLead.customFields === 'object' && !Array.isArray(existingLead.customFields)
+          ? (existingLead.customFields as Record<string, any>)
+          : {};
+      const existingTags = Array.isArray(existingLead.tags) ? (existingLead.tags as string[]) : [];
+      const mergedTags = Array.from(new Set([...existingTags, 'Eligibility Checker', ...fundingCategories])).slice(0, 15);
+      const isRefreshOnly = rawEventType === 'backfill_refresh' && Boolean(existingLead.notes && assessmentId && existingLead.notes.includes(assessmentId));
+      const updatedNotes = isRefreshOnly
+        ? existingLead.notes
+        : existingLead.notes
+          ? `${existingLead.notes}\n\n${eligibilityNote}`
+          : eligibilityNote;
+      const mergedMatchedSchemes =
+        matchedSchemes.length > 0
+          ? matchedSchemes
+          : Array.isArray(existingCustom.matchedSchemes)
+            ? existingCustom.matchedSchemes
+            : [];
+
+      const updatedLead = await prisma.lead.update({
+        where: { id: existingLead.id },
+        data: {
+          email: existingLead.email || email || undefined,
+          company: existingLead.company || company || undefined,
+          location: existingLead.location || locationStr || undefined,
+          serviceInterested: existingLead.serviceInterested || serviceInterested,
+          externalLeadId: existingLead.externalLeadId || externalLeadId,
+          priority: consultationRequested ? 'high' : existingLead.priority,
+          tags: mergedTags,
+          customFields: {
+            ...existingCustom,
+            ...eligibilityMetadata,
+            matchedSchemes: mergedMatchedSchemes
+          },
+          notes: updatedNotes
+        }
+      });
+
+      const activityUserId = existingLead.assignedTo || systemUserId;
+      if (activityUserId) {
+        await Activity.create({
+          organizationId: org._id,
+          leadId: existingLead.id,
+          userId: activityUserId,
+          type: 'system',
+          content: consultationRequested
+            ? `Website Eligibility consultation requested (Assessment: ${assessmentId || 'N/A'}).`
+            : `Website Eligibility submission synced (Assessment: ${assessmentId || 'N/A'}).`
+        });
+      }
+
+      await recordWebhookLog(
+        rawEventType === 'consultation_requested' ? 'consultation_updated' : 'lead_duplicate_updated'
+      );
+
+      return res.status(200).json({
+        success: true,
+        action: 'updated',
+        message: 'Existing lead updated with eligibility details.',
+        id: updatedLead.id,
+        leadId: updatedLead.leadId
+      });
+    }
+
+    // Create new unassigned lead in 'New' status (no round-robin)
+    const nextLeadId = await getNextLeadIdForOrg(org._id);
+    const createdLead = await Lead.create({
+      organizationId: org._id,
+      leadId: nextLeadId,
+      name: name || 'Website Visitor',
+      company: company || undefined,
+      phone,
+      whatsApp: phone,
+      email: email || undefined,
+      source: 'Website',
+      serviceInterested,
+      location: locationStr || undefined,
+      leadType: null,
+      priority: consultationRequested ? 'high' : 'medium',
+      status: 'New',
+      assignedTo: undefined,
+      externalLeadId,
+      tags: Array.from(new Set(['Eligibility Checker', ...fundingCategories])).slice(0, 15),
+      customFields: eligibilityMetadata,
+      notes: eligibilityNote
+    });
+
+    if (systemUserId) {
+      await Activity.create({
+        organizationId: org._id,
+        leadId: createdLead._id || createdLead.id,
+        userId: systemUserId,
+        type: 'system',
+        content: `New lead received from Website Eligibility Checker${assessmentId ? ` (Assessment: ${assessmentId})` : ''}.`
+      });
+    }
+
+    await recordWebhookLog('lead_created');
+
+    // Trigger CRM workflows if configured
+    await WorkflowService.triggerWorkflows(org._id.toString(), 'lead_created', createdLead);
+
+    return res.status(201).json({
+      success: true,
+      action: 'created',
+      message: 'Website eligibility lead imported into CRM New Leads.',
+      id: createdLead.id || createdLead._id,
+      leadId: createdLead.leadId
+    });
+  } catch (error: any) {
+    logger.error('Website eligibility webhook error:', error);
     return res.status(500).json({ success: false, message: error.message });
   }
 });
