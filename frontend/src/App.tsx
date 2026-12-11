@@ -24,6 +24,10 @@ import { MobileSyncHub } from './pages/admin/MobileSyncHub';
 import { SuccessToolPage } from './pages/crm/SuccessToolPage';
 import { HRManagement } from './pages/hr/HRManagement';
 import { IssueReportsPage } from './pages/crm/IssueReportsPage';
+import { MyAttendancePage } from './pages/hrms/MyAttendancePage';
+import { MyLeavesPage } from './pages/hrms/MyLeavesPage';
+import { HolidaysEventsPage } from './pages/hrms/HolidaysEventsPage';
+import { AnnouncementsPage } from './pages/hrms/AnnouncementsPage';
 
 // Lazy-loaded Auth pages
 const Login = lazy(() => import('./pages/auth/Login').then(m => ({ default: m.Login })));
@@ -132,6 +136,12 @@ const App: React.FC = () => {
 
               {/* 5. HR Calling & Leads Module */}
               <Route path="/hr" element={<HRManagement />} />
+
+              {/* 5b. Employee HRMS Self-Service (Powered by Task Tracker HRMS APIs) */}
+              <Route path="/hrms/attendance" element={<MyAttendancePage />} />
+              <Route path="/hrms/leaves" element={<MyLeavesPage />} />
+              <Route path="/hrms/holidays-events" element={<HolidaysEventsPage />} />
+              <Route path="/hrms/announcements" element={<AnnouncementsPage />} />
 
               {/* 6. Employee Issue Reports & Bug Tracker */}
               <Route path="/crm/issues" element={<IssueReportsPage />} />

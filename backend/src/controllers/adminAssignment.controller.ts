@@ -11,6 +11,7 @@ import { Organization } from '../models/Organization';
 import { AssignmentLog } from '../models/AssignmentLog';
 import { AuditLog } from '../models/AuditLog';
 import logger from '../utils/logger';
+import { syncSingleCrmUserToHrmsBestEffort } from '../services/hrmsClient.service';
 
 export const ADMIN_EMAILS = ['shivam.arthaventures@gmail.com', 'shivamthakur12012@gmail.com'];
 export const isMasterAdmin = (email?: string) => ADMIN_EMAILS.includes((email || '').toLowerCase().trim());
@@ -334,6 +335,13 @@ export async function registerEmployee(req: Request, res: Response, next: NextFu
       entity: 'User',
       entityId: user._id.toString(),
       newValue: { email: cleanEmail, role: cleanRole, firstName, lastName }
+    });
+
+    void syncSingleCrmUserToHrmsBestEffort({
+      email: cleanEmail,
+      name: `${firstName.trim()} ${lastName.trim()}`.trim(),
+      crmRole: cleanRole,
+      status: 'ACTIVE',
     });
 
     return res.status(201).json({

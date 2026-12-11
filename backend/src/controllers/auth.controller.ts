@@ -8,6 +8,7 @@ import { UserOrganizationRole } from '../models/UserOrganizationRole';
 import { Session } from '../models/Session';
 import { AuditLog } from '../models/AuditLog';
 import logger from '../utils/logger';
+import { syncSingleCrmUserToHrmsBestEffort } from '../services/hrmsClient.service';
 
 // Helper to sign JWTs
 const signAccessToken = (userId: string, email: string): string => {
@@ -131,6 +132,14 @@ export async function register(req: Request, res: Response, next: NextFunction) 
       await mongoSession.commitTransaction();
       mongoSession.endSession();
 
+      void syncSingleCrmUserToHrmsBestEffort({
+        email: cleanEmail,
+        name: `${firstName} ${lastName}`.trim(),
+        crmRole: roleName,
+        phone,
+        status: 'ACTIVE',
+      });
+
       return res.status(201).json({
         success: true,
         message: 'Account registered successfully.',
@@ -248,6 +257,13 @@ export async function login(req: Request, res: Response, next: NextFunction) {
       action: 'USER_LOGGED_IN',
       entity: 'User',
       entityId: user._id.toString()
+    });
+
+    void syncSingleCrmUserToHrmsBestEffort({
+      email: user.email,
+      name: `${user.firstName} ${user.lastName}`.trim(),
+      crmRole: activeOrganizations[0]?.role || 'Sale Executive',
+      status: user.status === 'active' ? 'ACTIVE' : 'INACTIVE',
     });
 
     return res.json({

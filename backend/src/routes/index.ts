@@ -23,6 +23,7 @@ import webhookRoutes from './webhook.routes';
 import mobileSyncRoutes from './mobileSync.routes';
 import downloadRoutes from './download.routes';
 import hrRoutes from './hr.routes';
+import hrmsRoutes from './hrms.routes';
 import issuesRoutes from './issues.routes';
 import { getPublicPlans } from '../controllers/billing.controller';
 
@@ -58,6 +59,7 @@ router.use('/admin', adminRoutes);
 router.use('/webhooks', webhookRoutes);
 router.use('/mobile-sync', mobileSyncRoutes);
 router.use('/hr', hrRoutes);
+router.use('/hrms', hrmsRoutes);
 router.use('/issues', issuesRoutes);
 
 export default router;

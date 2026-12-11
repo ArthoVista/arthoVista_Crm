@@ -4,7 +4,8 @@ import { useAuthStore } from '../store/authStore';
 import {
   LayoutDashboard, Users, Settings, LogOut, Menu, X,
   Building2, Sun, Moon, UserCheck, Award, Smartphone,
-  ShieldCheck, PlusCircle, Sparkles, ChevronLeft, ChevronRight, GitBranch, PhoneCall, Bug
+  ShieldCheck, PlusCircle, Sparkles, ChevronLeft, ChevronRight, GitBranch, PhoneCall, Bug,
+  Clock, CalendarOff, CalendarDays, Megaphone
 } from 'lucide-react';
 import { SuccessToolModal } from '../features/loanscheme/components/SuccessToolModal';
 import { ReportIssueModal } from '../features/issues/components/ReportIssueModal';
@@ -104,6 +105,15 @@ export const DashboardLayout: React.FC = () => {
         { name: 'OT Pipeline', path: '/crm/ot-pipeline', icon: GitBranch, role: 'ot', badge: null },
         { name: 'Invoices & Billing', path: '/accounting/invoices', icon: Building2, role: 'all', badge: null },
         { name: 'Issue Reports', path: '/crm/issues', icon: Bug, role: 'all', badge: 'Live' }
+      ]
+    },
+    {
+      name: null,
+      items: [
+        { name: 'My Attendance', path: '/hrms/attendance', icon: Clock, role: 'all', badge: null },
+        { name: 'My Leaves', path: '/hrms/leaves', icon: CalendarOff, role: 'all', badge: null },
+        { name: 'Holidays & Events', path: '/hrms/holidays-events', icon: CalendarDays, role: 'all', badge: null },
+        { name: 'Announcements', path: '/hrms/announcements', icon: Megaphone, role: 'all', badge: null }
       ]
     },
     {
