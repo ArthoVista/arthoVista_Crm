@@ -113,16 +113,17 @@ app.get('/health', (req: Request, res: Response) => {
 app.use('/api', rateLimiter, apiRouter);
 
 // 8. Serve Frontend Static SPA in Production / Hostinger
+// Prefer freshly built frontend/dist over pre-packaged public directories so deploys never serve stale assets.
 const candidateDistPaths = [
+  path.resolve(__dirname, '../../frontend/dist'),
+  path.resolve(__dirname, '../../../frontend/dist'),
+  path.resolve(process.cwd(), 'frontend/dist'),
+  path.resolve(process.cwd(), '../frontend/dist'),
   path.resolve(__dirname, '../public'),
   path.resolve(__dirname, '../../public'),
   path.resolve(__dirname, 'public'),
   path.resolve(process.cwd(), 'public'),
   path.resolve(process.cwd(), 'backend/public'),
-  path.resolve(__dirname, '../../frontend/dist'),
-  path.resolve(__dirname, '../../../frontend/dist'),
-  path.resolve(process.cwd(), 'frontend/dist'),
-  path.resolve(process.cwd(), '../frontend/dist'),
   path.resolve(process.cwd(), 'dist'),
   path.resolve(__dirname, 'dist/public')
 ];
