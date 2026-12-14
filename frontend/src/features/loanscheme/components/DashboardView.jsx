@@ -10,13 +10,15 @@ import SeedFundView from './SeedFundView.jsx';
 import PvtLtdView from './PvtLtdView.jsx';
 import LlpView from './LlpView.jsx';
 import DigitalMarketingView from './DigitalMarketingView.jsx';
+import SalesCallingAssistantView from './SalesCallingAssistantView';
 
-export default function DashboardView({ schemes = [], benefits = [], resetBenefits, activeCategory = 'ALL SCHEMES', onToggleAdmin, onCloseModal }) {
+export default function DashboardView({ schemes = [], benefits = [], resetBenefits, activeCategory = 'ALL SCHEMES', onSelectCategory, onToggleAdmin, onCloseModal }) {
   const [search, setSearch] = useState('');
   const [sectorFilter, setSectorFilter] = useState([]);
   const [companyTypeFilter, setCompanyTypeFilter] = useState([]);
 
   const getPageTitle = () => {
+    if (activeCategory === 'SALES CALLING ASSISTANT') return 'Sales Calling Assistant';
     if (activeCategory === 'DIGITAL MARKETING') return 'Digital Marketing';
     if (activeCategory === 'LLP') return 'LLP Registration';
     if (activeCategory === 'PVT LTD') return 'Private Limited Registration';
@@ -79,13 +81,21 @@ export default function DashboardView({ schemes = [], benefits = [], resetBenefi
     <>
       <TopBar
         title={getPageTitle()}
-        subtitle="ArthoVista Success Toolkit • Live Government Scheme Engine"
+        subtitle={
+          activeCategory === 'SALES CALLING ASSISTANT'
+            ? 'ArthoVista Success Toolkit • Sales Calling Script & Client Objection Handling'
+            : 'ArthoVista Success Toolkit • Live Government Scheme Engine'
+        }
+        activeCategory={activeCategory}
+        onSelectCategory={onSelectCategory}
         isAdminView={false}
         onToggleAdmin={onToggleAdmin}
         onCloseModal={onCloseModal}
       />
       <main className="page-body">
-        {activeCategory === 'DIGITAL MARKETING' ? (
+        {activeCategory === 'SALES CALLING ASSISTANT' ? (
+          <SalesCallingAssistantView />
+        ) : activeCategory === 'DIGITAL MARKETING' ? (
           <DigitalMarketingView />
         ) : activeCategory === 'LLP' ? (
           <LlpView />

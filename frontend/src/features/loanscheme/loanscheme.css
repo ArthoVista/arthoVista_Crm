@@ -329,6 +329,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
   padding: 16px 28px;
   background: #ffffff;
   border-bottom: 1px solid var(--border-light);
@@ -340,6 +342,7 @@ a {
 .topbar-left {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .topbar-title {
@@ -359,6 +362,7 @@ a {
 .topbar-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 

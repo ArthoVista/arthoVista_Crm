@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import { PhoneCall } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useAuthStore } from '../../../store/authStore';
 
 export default function TopBar({
   title = 'Dashboard',
   subtitle = 'ArthoVista Success Toolkit',
+  activeCategory = 'ALL SCHEMES',
+  onSelectCategory,
   isAdminView = false,
   onToggleAdmin,
   onCloseModal
@@ -71,6 +74,36 @@ export default function TopBar({
         </div>
 
         <div className="topbar-actions">
+          {onSelectCategory && !isAdminView && (
+            <button
+              className="pill-btn"
+              onClick={() =>
+                onSelectCategory(
+                  activeCategory === 'SALES CALLING ASSISTANT'
+                    ? 'ALL SCHEMES'
+                    : 'SALES CALLING ASSISTANT'
+                )
+              }
+              style={
+                activeCategory === 'SALES CALLING ASSISTANT'
+                  ? { backgroundColor: '#20252E', color: '#FFFFFF' }
+                  : { backgroundColor: '#EA580C', color: '#FFFFFF' }
+              }
+              title={
+                activeCategory === 'SALES CALLING ASSISTANT'
+                  ? 'Return to Loan & Funding Scheme Catalog'
+                  : 'Open Sales Calling Script & Objection Handling'
+              }
+            >
+              <PhoneCall size={14} />
+              <span>
+                {activeCategory === 'SALES CALLING ASSISTANT'
+                  ? 'Scheme Catalog'
+                  : 'Calling Script'}
+              </span>
+            </button>
+          )}
+
           <button className="pill-btn btn-funding" onClick={() => setModalType('funding')}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />

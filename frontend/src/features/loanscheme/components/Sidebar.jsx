@@ -1,3 +1,4 @@
+import { PhoneCall } from 'lucide-react';
 import { CATEGORIES, RESOURCE_LINKS } from '../data/seedSchemes';
 
 function getIcon(name) {
@@ -155,7 +156,36 @@ export default function Sidebar({ schemes = [], benefits = [], activeCategory, o
       </div>
 
       <nav className="sidebar-nav">
-        <div className="sidebar-section-label">PRODUCTS</div>
+        <div className="sidebar-section-label">SALES ENABLEMENT</div>
+
+        <button
+          className={`sidebar-item ${activeCategory === 'SALES CALLING ASSISTANT' ? 'active' : ''}`}
+          onClick={() => onSelectCategory('SALES CALLING ASSISTANT')}
+          style={
+            activeCategory === 'SALES CALLING ASSISTANT'
+              ? { background: '#EA580C', color: '#FFFFFF' }
+              : undefined
+          }
+        >
+          <div className="sidebar-item-left">
+            <span className="sidebar-icon">
+              <PhoneCall size={16} />
+            </span>
+            <span className="sidebar-item-text">SALES CALLING ASSISTANT</span>
+          </div>
+          <span
+            className="count"
+            style={
+              activeCategory === 'SALES CALLING ASSISTANT'
+                ? { background: 'rgba(255,255,255,0.2)', color: '#FFFFFF' }
+                : { background: '#FFF1E8', color: '#EA580C' }
+            }
+          >
+            5
+          </span>
+        </button>
+
+        <div className="sidebar-section-label" style={{ marginTop: 12 }}>PRODUCTS</div>
 
         <button
           className={`sidebar-item ${activeCategory === 'ALL SCHEMES' ? 'active' : ''}`}

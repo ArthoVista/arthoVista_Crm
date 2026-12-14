@@ -44,6 +44,10 @@ function WorkspaceInner({ onCloseModal, isEmbedded = false }) {
             benefits={benefits}
             resetBenefits={resetBenefits}
             activeCategory={activeCategory}
+            onSelectCategory={(cat) => {
+              setActiveCategory(cat);
+              if (isAdminMode) setIsAdminMode(false);
+            }}
             onToggleAdmin={() => setIsAdminMode(true)}
             onCloseModal={onCloseModal}
           />
