@@ -6,7 +6,6 @@ export const AuthLayout: React.FC = () => {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const organizations = useAuthStore((state) => state.organizations);
 
-  // If already authenticated, direct to Dashboard or Onboarding
   if (isAuthenticated) {
     if (organizations.length === 0) {
       return <Navigate to="/onboarding" replace />;
@@ -15,67 +14,59 @@ export const AuthLayout: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-dark-950 transition-colors duration-200">
-      {/* Left Column: Visual branding banner */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-[#0c4a6e] via-[#0057b7] to-[#04611d] dark:from-dark-950 dark:via-[#003875] dark:to-dark-900 p-12 flex-col justify-between text-white relative overflow-hidden">
-        {/* Decorative Grid SVG background */}
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="1" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
-          </svg>
-        </div>
+    <div className="min-h-screen flex bg-[#F8F8F7] dark:bg-[#171B22] text-[#20252E] dark:text-[#F8F8F7]">
+      {/* Left Column: Minimal Deep Graphite Branding Panel */}
+      <div className="hidden lg:flex lg:w-[46%] bg-[#171B22] border-r border-[#343B46] p-12 flex-col justify-between text-white relative overflow-hidden">
+        {/* Subtle geometric grid */}
+        <div
+          className="absolute inset-0 opacity-[0.06] pointer-events-none"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #98A2B3 1px, transparent 1px), linear-gradient(to bottom, #98A2B3 1px, transparent 1px)',
+            backgroundSize: '40px 40px',
+          }}
+        />
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[#EA580C]/15 blur-3xl pointer-events-none" />
 
-        {/* 45-Degree Brand Glow Orbs */}
-        <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#fe7c02]/25 blur-3xl pointer-events-none"></div>
-        <div className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-[#028825]/25 blur-3xl pointer-events-none"></div>
-
-        {/* Logo */}
-        <div className="z-10 flex items-center space-x-3.5">
-          <div className="w-14 h-14 flex-shrink-0 flex items-center justify-center">
-            <img
-              src="/logo.png"
-              alt="Artho Vista Logo"
-              className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)]"
-            />
+        {/* Brand Mark */}
+        <div className="relative z-10 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-[10px] bg-[#20252E] border border-[#343B46] flex items-center justify-center p-1.5">
+            <img src="/logo.png" alt="ArthoVista" className="w-full h-full object-contain" />
           </div>
-          <div className="flex flex-col">
-            <div className="flex items-center space-x-2">
-              <span className="font-bold text-2xl tracking-tight leading-tight text-white">ArthoVista</span>
-              <span className="text-[10px] font-black bg-orange-500/30 text-orange-200 px-1.5 py-0.5 rounded border border-orange-400/50">CRM</span>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-lg tracking-tight text-white">ArthoVista</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#EA580C]/20 text-[#FB923C] border border-[#EA580C]/40">
+                CRM
+              </span>
             </div>
-            <span className="text-xs font-semibold text-emerald-300 tracking-wide mt-0.5">सपनों से समृद्धि तक</span>
+            <p className="text-[11px] text-[#98A2B3]">Enterprise Sales & Operations</p>
           </div>
         </div>
 
         {/* Value Proposition */}
-        <div className="z-10 max-w-md my-auto space-y-6">
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight">
-            The Operating System for Modern Indian Businesses.
-          </h1>
-          <div className="flex items-center space-x-4 pt-4">
-            <div className="flex -space-x-2">
-              <div className="w-8 h-8 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-xs font-bold">1</div>
-              <div className="w-8 h-8 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-xs font-bold">2</div>
-              <div className="w-8 h-8 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-xs font-bold">3</div>
-            </div>
-            <span className="text-sm text-primary-200">Trusted by over 50+ professional consultancy teams.</span>
+        <div className="relative z-10 max-w-md space-y-5 my-auto">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#20252E] border border-[#343B46] text-[11px] font-medium text-[#FB923C]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C]" />
+            <span>Unified Revenue, SIM Sync & Billing</span>
           </div>
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-white">
+            The Operating System for Modern Consultancy & Sales Teams.
+          </h1>
+          <p className="text-sm text-[#98A2B3] leading-relaxed">
+            Manage inbound leads, automated SIM call sync, proposals, OT operations, and GST invoicing from one focused workspace.
+          </p>
         </div>
 
-        {/* Footer info */}
-        <div className="z-10 text-xs text-slate-400 font-light flex justify-between">
-          <span>&copy; {new Date().getFullYear()} Artho Vista. All rights reserved.</span>
-          <span className="hover:underline cursor-pointer">Privacy Policy</span>
+        {/* Footer */}
+        <div className="relative z-10 text-xs text-[#667085] flex items-center justify-between border-t border-[#343B46]/60 pt-5">
+          <span>&copy; {new Date().getFullYear()} ArthoVista. All rights reserved.</span>
+          <span>Enterprise Edition</span>
         </div>
       </div>
 
-      {/* Right Column: Dynamic login/register form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12">
+      {/* Right Column: Auth Form */}
+      <div className="w-full lg:w-[54%] flex items-center justify-center p-6 md:p-12">
         <div className="w-full max-w-md">
           <Outlet />
         </div>

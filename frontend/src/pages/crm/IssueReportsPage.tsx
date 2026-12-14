@@ -168,84 +168,86 @@ export const IssueReportsPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto space-y-6 animate-fadeIn pb-12">
       {/* 1. Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl text-white p-6 sm:p-8 shadow-xl border border-slate-800 btn-tri-45">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 text-white bg-black rounded-full border-orange-400/40 text-xs">
-              <Bug className="h-3.5 w-3.5" />
-              <span>Issue Report Section</span>
-            </div>
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-5 shadow-clean flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] border border-[#FFC299]/60 dark:border-[#EA580C]/25 flex items-center justify-center flex-shrink-0">
+            <Bug className="h-4.5 w-4.5" />
           </div>
-
-          <div className="flex items-center space-x-3 flex-shrink-0">
-            <button
-              onClick={() => setIsReportModalOpen(true)}
-              className="inline-flex items-center space-x-2 px-5 py-3 rounded-2xl text-white bg-black hover:from-orange-600 hover:to-amber-600 text-white font-black text-xs shadow-lg shadow-orange-500/30 active:scale-95 transition"
-            >
-              <PlusCircle className="h-4 w-4" />
-              <span>Report An Issue</span>
-            </button>
+          <div>
+            <h1 className="text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
+              Issue Reports &amp; Bug Tracker
+            </h1>
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+              Submit issues, track engineering progress, and review resolution notes.
+            </p>
           </div>
         </div>
+
+        <button
+          onClick={() => setIsReportModalOpen(true)}
+          className="inline-flex items-center space-x-2 h-9 px-3.5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors shadow-xs flex-shrink-0"
+        >
+          <PlusCircle className="h-3.5 w-3.5" />
+          <span>Report an Issue</span>
+        </button>
       </div>
 
-      {/* 2. Stat KPI Cards */}
+      {/* 2. Unified Stat KPI Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-        <div className="p-4 rounded-2xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 shadow-sm flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Total Reported</p>
-            <p className="text-xl font-black text-slate-900 dark:text-white mt-1">{stats.total}</p>
+            <p className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">Total Reported</p>
+            <p className="text-2xl font-bold text-[#20252E] dark:text-[#F8F8F7] mt-1 tabular-nums">{stats.total}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-dark-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold">
-            <Layers className="h-5 w-5" />
+          <div className="w-8 h-8 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#667085] dark:text-[#98A2B3] flex items-center justify-center">
+            <Layers className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-dark-900 border border-amber-200/80 dark:border-amber-900/40 shadow-sm flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-amber-700 dark:text-amber-400">Open / Review</p>
-            <p className="text-xl font-black text-amber-600 dark:text-amber-400 mt-1">{stats.open}</p>
+            <p className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">Open / Review</p>
+            <p className="text-2xl font-bold text-[#D97706] dark:text-[#FBBF24] mt-1 tabular-nums">{stats.open}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
-            <Clock className="h-5 w-5" />
+          <div className="w-8 h-8 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#D97706] dark:text-[#FBBF24] flex items-center justify-center">
+            <Clock className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-dark-900 border border-blue-200/80 dark:border-blue-900/40 shadow-sm flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-blue-700 dark:text-blue-400">In Progress</p>
-            <p className="text-xl font-black text-blue-600 dark:text-blue-400 mt-1">{stats.inProgress}</p>
+            <p className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">In Progress</p>
+            <p className="text-2xl font-bold text-[#EA580C] dark:text-[#FB923C] mt-1 tabular-nums">{stats.inProgress}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
-            <RefreshCw className="h-5 w-5" />
+          <div className="w-8 h-8 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 border border-[#FFC299]/60 dark:border-[#EA580C]/30 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center">
+            <RefreshCw className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-dark-900 border border-emerald-200/80 dark:border-emerald-900/40 shadow-sm flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">Resolved</p>
-            <p className="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1">{stats.resolved}</p>
+            <p className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">Resolved</p>
+            <p className="text-2xl font-bold text-[#16A34A] dark:text-[#4ADE80] mt-1 tabular-nums">{stats.resolved}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
-            <CheckCircle2 className="h-5 w-5" />
+          <div className="w-8 h-8 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#16A34A] dark:text-[#4ADE80] flex items-center justify-center">
+            <CheckCircle2 className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-dark-900 border border-rose-200/80 dark:border-rose-900/40 shadow-sm flex items-center justify-between col-span-2 sm:col-span-1">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean flex items-center justify-between col-span-2 sm:col-span-1">
           <div>
-            <p className="text-[11px] font-bold text-rose-700 dark:text-rose-400">Critical / Urgent</p>
-            <p className="text-xl font-black text-rose-600 dark:text-rose-400 mt-1">{stats.critical}</p>
+            <p className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">Critical</p>
+            <p className="text-2xl font-bold text-[#DC2626] dark:text-[#F87171] mt-1 tabular-nums">{stats.critical}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
-            <ShieldAlert className="h-5 w-5" />
+          <div className="w-8 h-8 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#DC2626] dark:text-[#F87171] flex items-center justify-center">
+            <ShieldAlert className="h-4 w-4" />
           </div>
         </div>
       </div>
 
       {/* 3. Filter Bar & Search */}
-      <div className="p-4 rounded-3xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 shadow-sm space-y-4">
-        {/* Filter Tabs */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-dark-800 pb-3">
+      <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean space-y-3.5">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-[#E5E5E3] dark:border-[#343B46] pb-3">
           <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 sm:pb-0">
             {[
               { id: 'all', label: 'All Issues' },
@@ -256,9 +258,9 @@ export const IssueReportsPage: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex-shrink-0 ${activeTab === tab.id
-                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm font-extrabold'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-dark-800'
+                className={`h-8 px-3 rounded-[7px] text-xs font-semibold transition-colors flex-shrink-0 ${activeTab === tab.id
+                  ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+                  : 'text-[#667085] dark:text-[#98A2B3] hover:bg-[#F8F8F7] dark:hover:bg-[#272D37]'
                   }`}
               >
                 {tab.label}
@@ -268,33 +270,31 @@ export const IssueReportsPage: React.FC = () => {
 
           <button
             onClick={() => fetchIssues()}
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-dark-800 transition self-end sm:self-auto border border-slate-200 dark:border-dark-700"
+            className="h-8 w-8 rounded-[8px] text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7] hover:bg-[#F8F8F7] dark:hover:bg-[#272D37] transition-colors self-end sm:self-auto border border-[#E5E5E3] dark:border-[#343B46] flex items-center justify-center"
             title="Refresh issues"
           >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin text-orange-500' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin text-[#EA580C]' : ''}`} />
           </button>
         </div>
 
         {/* Search & Dropdown Selectors */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {/* Search Box */}
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#98A2B3]" />
             <input
               type="text"
               placeholder="Search by issue ID, title, or reporter..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-dark-700 bg-slate-50/50 dark:bg-dark-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 font-medium"
+              className="w-full h-9 pl-9 pr-3 text-xs rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-[#F8F8F7] dark:bg-[#171B22] text-[#20252E] dark:text-[#F8F8F7] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C]"
             />
           </div>
 
-          {/* Module Filter */}
           <div>
             <select
               value={selectedModule}
               onChange={(e) => setSelectedModule(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-dark-700 bg-slate-50/50 dark:bg-dark-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 font-medium"
+              className="w-full h-9 px-3 text-xs rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-[#F8F8F7] dark:bg-[#171B22] text-[#20252E] dark:text-[#F8F8F7] focus:outline-none focus:border-[#EA580C]"
             >
               {MODULES_FILTER.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -304,12 +304,11 @@ export const IssueReportsPage: React.FC = () => {
             </select>
           </div>
 
-          {/* Severity Filter */}
           <div>
             <select
               value={selectedSeverity}
               onChange={(e) => setSelectedSeverity(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-dark-700 bg-slate-50/50 dark:bg-dark-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 font-medium"
+              className="w-full h-9 px-3 text-xs rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-[#F8F8F7] dark:bg-[#171B22] text-[#20252E] dark:text-[#F8F8F7] focus:outline-none focus:border-[#EA580C]"
             >
               <option value="all">All Severities</option>
               <option value="critical">Critical</option>

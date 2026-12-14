@@ -187,10 +187,10 @@ export const InvoiceForm: React.FC = () => {
         </Link>
       </div>
 
-      <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl p-6 shadow-sm space-y-6">
-        <div className="pb-4 border-b border-slate-100 dark:border-dark-800/80">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">Generate Tax Invoice</h2>
-          <p className="text-xs text-slate-400 dark:text-dark-500 mt-0.5">Generate a billing invoice. Item values are loaded dynamically from the catalog.</p>
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-6 shadow-clean space-y-6">
+        <div className="pb-4 border-b border-[#E5E5E3] dark:border-[#343B46]">
+          <h2 className="text-base font-bold text-[#20252E] dark:text-[#F8F8F7]">Generate Tax Invoice</h2>
+          <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">Generate a billing invoice. Item values are loaded dynamically from the catalog.</p>
         </div>
 
         {errorMsg && (
@@ -210,7 +210,7 @@ export const InvoiceForm: React.FC = () => {
               <select
                 value={customerId}
                 onChange={(e) => setCustomerId(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 dark:border-dark-800 rounded-lg bg-slate-50 dark:bg-dark-950 text-slate-950 dark:text-white outline-none cursor-pointer"
+                className="w-full h-9 px-3 border border-[#E5E5E3] dark:border-[#343B46] rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] text-[#20252E] dark:text-[#F8F8F7] outline-none focus:border-[#EA580C] cursor-pointer"
               >
                 <option value="">Choose client account</option>
                 {customers?.map((c: any) => (

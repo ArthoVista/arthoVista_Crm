@@ -44,12 +44,14 @@ export const AnnouncementsPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-dark-800 dark:bg-dark-900">
-        <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 dark:text-white">
-          <Megaphone className="h-5 w-5 text-blue-600" />
+      <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
+        <h1 className="flex items-center gap-2.5 text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
+          <span className="w-8 h-8 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center">
+            <Megaphone className="h-4 w-4" />
+          </span>
           Announcements
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-dark-400">
+        <p className="mt-1 text-xs text-[#667085] dark:text-[#98A2B3]">
           HR notices, policy updates, and company-wide broadcasts.
         </p>
       </div>
@@ -73,10 +75,10 @@ export const AnnouncementsPage: React.FC = () => {
           {items.map((a) => (
             <div
               key={a.id}
-              className={`rounded-3xl border bg-white p-6 shadow-sm dark:bg-dark-900 ${
+              className={`rounded-xl border bg-white p-5 shadow-clean dark:bg-[#20252E] ${
                 a.readByMe
-                  ? 'border-slate-200 dark:border-dark-800'
-                  : 'border-blue-300 ring-1 ring-blue-100 dark:border-blue-800'
+                  ? 'border-[#E5E5E3] dark:border-[#343B46]'
+                  : 'border-[#EA580C]/60 ring-1 ring-[#EA580C]/15 dark:border-[#EA580C]/50'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -108,7 +110,7 @@ export const AnnouncementsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void handleMarkRead(a.id)}
-                    className="inline-flex h-8 items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-3 text-xs font-bold text-blue-700 hover:bg-blue-100"
+                    className="inline-flex h-8 items-center gap-1 rounded-[8px] border border-[#FFC299]/70 bg-[#FFF1E8] px-3 text-xs font-semibold text-[#EA580C] hover:bg-[#FFE0CC] dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/30"
                   >
                     <Check className="h-3.5 w-3.5" />
                     Mark Read

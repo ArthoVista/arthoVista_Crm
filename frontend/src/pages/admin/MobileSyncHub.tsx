@@ -184,31 +184,28 @@ export const MobileSyncHub: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto space-y-6">
       {/* 1. Header Banner */}
-      <div className="relative overflow-hidden border border-slate-200 dark:border-dark-800 p-6 rounded-3xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 btn-tri-45">
-        {/* Subtle Ambient 45-deg orbs */}
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-[#fe7c02]/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 right-1/3 -mb-16 w-64 h-64 bg-[#028825]/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div className="z-10">
-          <div className="flex items-center space-x-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#fe7c02] via-[#0062d1] to-[#028825] p-0.5 shadow-sm flex items-center justify-center flex-shrink-0">
-              <div className="w-full h-full bg-white dark:bg-dark-900 rounded-[12px] flex items-center justify-center">
-                <Smartphone className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-              </div>
-            </div>
-            <h1 className="text-xl font-black text-slate-800 dark:text-white">
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-5 rounded-xl shadow-clean flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-center space-x-3">
+          <div className="w-9 h-9 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] border border-[#FFC299]/60 dark:border-[#EA580C]/25 flex items-center justify-center flex-shrink-0">
+            <Smartphone className="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h1 className="text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
               Mobile SIM Call Sync Hub
             </h1>
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+              Connect Android or iOS companion apps to sync device SIM calls directly into lead timelines.
+            </p>
           </div>
         </div>
 
-        <div className="flex items-center space-x-3 z-10">
+        <div className="flex items-center space-x-2">
           <button
             onClick={() => refetch()}
             disabled={isFetching}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-dark-800 dark:hover:bg-dark-750 text-slate-700 dark:text-dark-200 font-bold text-xs transition disabled:opacity-50"
+            className="inline-flex items-center space-x-1.5 h-9 px-3.5 rounded-[8px] bg-white hover:bg-[#F8F8F7] dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#F8F8F7] border border-[#E5E5E3] dark:border-[#343B46] font-semibold text-xs transition-colors disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin text-blue-600' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin text-[#EA580C]' : 'text-[#667085]'}`} />
             <span>Refresh Feed</span>
           </button>
         </div>
@@ -217,18 +214,18 @@ export const MobileSyncHub: React.FC = () => {
       {/* 2. Setup Steps & Instructions Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Step 1 */}
-        <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-5 rounded-3xl space-y-3 flex flex-col justify-between">
-          <div className="space-y-2">
+        <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-5 rounded-xl shadow-clean space-y-3 flex flex-col justify-between">
+          <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#fe7c02] to-amber-600 text-white font-black text-xs flex items-center justify-center">1</span>
-              <h3 className="font-black text-sm text-slate-800 dark:text-white">Install Companion App</h3>
+              <span className="w-6 h-6 rounded-md bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] font-bold text-xs flex items-center justify-center">1</span>
+              <h3 className="font-semibold text-sm text-[#20252E] dark:text-[#F8F8F7]">Install Companion App</h3>
             </div>
           </div>
           <div className="pt-2 flex flex-wrap items-center gap-2">
             <a
               href={apkDownloadUrl}
               download="ArthoVista-CRM-Sync-v1.0.1-FIXED.apk"
-              className="inline-flex items-center space-x-1 text-xs font-bold text-white btn-green-45 px-2.5 py-1.5 rounded-xl transition shadow-sm"
+              className="inline-flex items-center space-x-1.5 h-8 text-xs font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] px-3 rounded-[8px] transition-colors"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Android APK</span>
@@ -236,7 +233,7 @@ export const MobileSyncHub: React.FC = () => {
             <a
               href={ipaDownloadUrl}
               download="ArthoVistaCRMSync.ipa"
-              className="inline-flex items-center space-x-1 text-xs font-bold text-white btn-blue-45 px-2.5 py-1.5 rounded-xl transition shadow-sm"
+              className="inline-flex items-center space-x-1.5 h-8 text-xs font-semibold text-white bg-[#20252E] hover:bg-[#343B46] dark:bg-[#343B46] dark:hover:bg-[#475467] px-3 rounded-[8px] transition-colors"
             >
               <Download className="h-3.5 w-3.5" />
               <span>iOS IPA</span>
@@ -244,55 +241,55 @@ export const MobileSyncHub: React.FC = () => {
             <a
               href={iosProjDownloadUrl}
               download="ArthoVistaCRMSync-iOS-Project.zip"
-              className="inline-flex items-center space-x-1 text-xs font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-xl transition shadow-sm"
+              className="inline-flex items-center space-x-1 h-8 text-xs font-medium text-[#20252E] dark:text-[#E5E5E3] bg-[#F8F8F7] hover:bg-[#F1F1EF] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] px-2.5 rounded-[8px] transition-colors"
               title="Download full Xcode Project Zip for Mac"
             >
-              <span>📁 Xcode Zip</span>
+              <span>Xcode Zip</span>
             </a>
           </div>
         </div>
 
         {/* Step 2 */}
-        <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-5 rounded-3xl space-y-3 flex flex-col justify-between">
-          <div className="space-y-2">
+        <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-5 rounded-xl shadow-clean space-y-3 flex flex-col justify-between">
+          <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-primary-100 dark:bg-primary-950 text-primary-600 font-black text-xs flex items-center justify-center">2</span>
-              <h3 className="font-black text-sm text-slate-800 dark:text-white">Enter Server, Email, Password & Login</h3>
+              <span className="w-6 h-6 rounded-md bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] font-bold text-xs flex items-center justify-center">2</span>
+              <h3 className="font-semibold text-sm text-[#20252E] dark:text-[#F8F8F7]">Enter Server &amp; Sign In</h3>
             </div>
           </div>
-          <div className="p-2 rounded-xl bg-slate-50 dark:bg-dark-800 text-[11px] font-mono text-slate-700 dark:text-dark-300 break-all">
+          <div className="p-2.5 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[11px] font-mono text-[#20252E] dark:text-[#E5E5E3] break-all">
             Server: {serverDisplayUrl}
           </div>
         </div>
 
         {/* Step 3 */}
-        <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-5 rounded-3xl space-y-3 flex flex-col justify-between">
-          <div className="space-y-2">
+        <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-5 rounded-xl shadow-clean space-y-3 flex flex-col justify-between">
+          <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-primary-100 dark:bg-primary-950 text-primary-600 font-black text-xs flex items-center justify-center">3</span>
-              <h3 className="font-black text-sm text-slate-800 dark:text-white">Call via SIM (₹0)</h3>
+              <span className="w-6 h-6 rounded-md bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] font-bold text-xs flex items-center justify-center">3</span>
+              <h3 className="font-semibold text-sm text-[#20252E] dark:text-[#F8F8F7]">Call via SIM (₹0)</h3>
             </div>
-            <p className="text-xs text-slate-500 dark:text-dark-400">
-              When calls end on the phone, the app automatically posts duration, outcome, and timestamp to the lead's timeline.
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] leading-relaxed">
+              When calls end on the phone, the app automatically posts duration, outcome, and timestamp to the lead timeline.
             </p>
           </div>
         </div>
       </div>
 
       {/* 3. Live Synced Calls Feed & Employee Filter Hub */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl p-6 shadow-sm space-y-5">
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-5 sm:p-6 shadow-clean space-y-5">
 
         {/* Card Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 dark:border-dark-800 pb-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E5E5E3] dark:border-[#343B46] pb-4">
           <div>
             <div className="flex items-center space-x-2">
-              <Activity className="h-4 w-4 text-emerald-500" />
-              <h2 className="text-base font-black text-slate-800 dark:text-white">
+              <Activity className="h-4 w-4 text-[#EA580C]" />
+              <h2 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">
                 Live SIM Synced Call Feed
               </h2>
               {isFetching && (
-                <span className="inline-flex items-center space-x-1 text-[10px] font-bold text-primary-500 animate-pulse">
-                  <span>• Updating</span>
+                <span className="inline-flex items-center space-x-1 text-[10px] font-semibold text-[#EA580C] animate-pulse">
+                  <span>· Updating</span>
                 </span>
               )}
             </div>
@@ -300,14 +297,13 @@ export const MobileSyncHub: React.FC = () => {
 
           {/* Quick Metrics Badges & Latest Only Toggle */}
           <div className="flex flex-wrap items-center gap-2">
-            {/* View Mode Toggle Pill: Latest Call Only vs All History */}
-            <div className="inline-flex p-0.5 rounded-xl bg-slate-100 dark:bg-dark-800 border border-slate-200/80 dark:border-dark-700">
+            <div className="inline-flex p-0.5 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
               <button
                 type="button"
                 onClick={() => setLatestOnly(true)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${latestOnly
-                  ? 'btn-blue-45 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-dark-300 hover:text-slate-900 dark:hover:text-white'
+                className={`px-3 py-1 rounded-[6px] text-xs font-semibold transition-colors cursor-pointer ${latestOnly
+                  ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+                  : 'text-[#667085] dark:text-[#98A2B3] hover:text-[#20252E] dark:hover:text-[#F8F8F7]'
                   }`}
                 title="Only show the most recent call log for each lead/customer"
               >
@@ -316,9 +312,9 @@ export const MobileSyncHub: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLatestOnly(false)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${!latestOnly
-                  ? 'btn-blue-45 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-dark-300 hover:text-slate-900 dark:hover:text-white'
+                className={`px-3 py-1 rounded-[6px] text-xs font-semibold transition-colors cursor-pointer ${!latestOnly
+                  ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+                  : 'text-[#667085] dark:text-[#98A2B3] hover:text-[#20252E] dark:hover:text-[#F8F8F7]'
                   }`}
                 title="Show all historical call logs"
               >
@@ -326,22 +322,22 @@ export const MobileSyncHub: React.FC = () => {
               </button>
             </div>
 
-            <div className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-dark-800 border border-slate-200/60 dark:border-dark-700/60 flex items-center space-x-2 text-xs">
-              <span className="text-slate-400 font-bold uppercase text-[10px]">Calls Synced:</span>
-              <span className="font-black text-primary-600 dark:text-primary-400">{metrics.totalCalls}</span>
+            <div className="px-3 py-1.5 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] flex items-center space-x-1.5 text-xs">
+              <span className="text-[#667085] dark:text-[#98A2B3] font-medium text-[11px]">Synced:</span>
+              <span className="font-bold text-[#EA580C] dark:text-[#FB923C] tabular-nums">{metrics.totalCalls}</span>
             </div>
 
-            <div className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-dark-800 border border-slate-200/60 dark:border-dark-700/60 flex items-center space-x-2 text-xs">
-              <span className="text-slate-400 font-bold uppercase text-[10px]">Connected:</span>
-              <span className="font-black text-emerald-600 dark:text-emerald-400">
-                {metrics.connectedCalls} <span className="text-[10px] font-medium opacity-75">({metrics.connectRate}%)</span>
+            <div className="px-3 py-1.5 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] flex items-center space-x-1.5 text-xs">
+              <span className="text-[#667085] dark:text-[#98A2B3] font-medium text-[11px]">Connected:</span>
+              <span className="font-bold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                {metrics.connectedCalls} <span className="text-[11px] font-medium opacity-75">({metrics.connectRate}%)</span>
               </span>
             </div>
 
-            <div className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-dark-800 border border-slate-200/60 dark:border-dark-700/60 flex items-center space-x-2 text-xs">
-              <Clock className="h-3.5 w-3.5 text-blue-500" />
-              <span className="text-slate-400 font-bold uppercase text-[10px]">Talk Time:</span>
-              <span className="font-black text-slate-800 dark:text-white">{formatTalkTime(metrics.totalDuration)}</span>
+            <div className="px-3 py-1.5 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] flex items-center space-x-1.5 text-xs">
+              <Clock className="h-3.5 w-3.5 text-[#667085]" />
+              <span className="text-[#667085] dark:text-[#98A2B3] font-medium text-[11px]">Talk Time:</span>
+              <span className="font-bold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">{formatTalkTime(metrics.totalDuration)}</span>
             </div>
           </div>
         </div>

@@ -319,29 +319,29 @@ export const QuotationBuilder: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12">
       {/* 1. Top Control Header & Actions (Hidden during print) */}
-      <div className="no-print bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 p-5 rounded-3xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="no-print bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-5 rounded-xl shadow-clean flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center space-x-3 min-w-0">
           <Link
             to="/accounting/quotations"
-            className="p-2.5 rounded-xl bg-slate-100 dark:bg-dark-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-dark-700 transition"
+            className="p-2 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#667085] dark:text-[#98A2B3] hover:text-[#20252E] dark:hover:text-[#F8F8F7] transition-colors"
             title="Back to Quotations"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div className="min-w-0">
             <div className="flex items-center space-x-2">
-              <h1 className="text-lg md:text-xl font-extrabold text-slate-950 dark:text-white truncate">
+              <h1 className="text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] truncate">
                 {isEdit ? `Quotation #${resolvedQuotationNo}` : 'Create Commercial Quotation'}
               </h1>
-              <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${currentStatus === 'accepted' ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300' :
-                currentStatus === 'converted' ? 'bg-purple-100 text-purple-900 dark:bg-purple-950/80 dark:text-purple-300' :
-                  currentStatus === 'sent' ? 'bg-blue-100 text-blue-900 dark:bg-blue-950/80 dark:text-blue-300' :
-                    'bg-slate-200 text-slate-900 dark:bg-dark-800 dark:text-slate-200'
+              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-md uppercase tracking-wider border ${currentStatus === 'accepted' ? 'bg-[#ECFDF3] text-[#16A34A] border-[#BBF7D0] dark:bg-[#16A34A]/15 dark:text-[#4ADE80] dark:border-[#16A34A]/30' :
+                currentStatus === 'converted' ? 'bg-[#FFF1E8] text-[#EA580C] border-[#FFC299]/70 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/30' :
+                  currentStatus === 'sent' ? 'bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] dark:bg-[#2563EB]/15 dark:text-[#60A5FA] dark:border-[#2563EB]/30' :
+                    'bg-[#F8F8F7] text-[#667085] border-[#E5E5E3] dark:bg-[#171B22] dark:text-[#98A2B3] dark:border-[#343B46]'
                 }`}>
                 {currentStatus}
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 font-medium truncate">
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5 truncate">
               {isLocked ? 'Converted to Tax Invoice and locked from modifications.' : 'Configure scope of work, tax slabs, payment terms, and generate official PDF.'}
             </p>
           </div>
@@ -349,14 +349,13 @@ export const QuotationBuilder: React.FC = () => {
 
         {/* View Mode Switcher & Actions */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* View Mode Toggle */}
-          <div className="p-1 rounded-xl bg-slate-100 dark:bg-dark-800 flex items-center border border-slate-300 dark:border-dark-700">
+          <div className="p-1 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] flex items-center border border-[#E5E5E3] dark:border-[#343B46]">
             <button
               type="button"
               onClick={() => setViewMode('edit')}
-              className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-bold transition ${viewMode === 'edit'
-                ? 'bg-white dark:bg-dark-900 text-blue-700 dark:text-blue-300 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+              className={`flex items-center space-x-1 px-3 py-1 rounded-[6px] text-xs font-semibold transition-colors ${viewMode === 'edit'
+                ? 'bg-white dark:bg-[#20252E] text-[#EA580C] dark:text-[#FB923C] shadow-xs'
+                : 'text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7]'
                 }`}
             >
               <Edit3 className="h-3.5 w-3.5" />
@@ -365,9 +364,9 @@ export const QuotationBuilder: React.FC = () => {
             <button
               type="button"
               onClick={() => setViewMode('preview')}
-              className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-bold transition ${viewMode === 'preview'
-                ? 'bg-white dark:bg-dark-900 text-blue-700 dark:text-blue-300 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+              className={`flex items-center space-x-1 px-3 py-1 rounded-[6px] text-xs font-semibold transition-colors ${viewMode === 'preview'
+                ? 'bg-white dark:bg-[#20252E] text-[#EA580C] dark:text-[#FB923C] shadow-xs'
+                : 'text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7]'
                 }`}
             >
               <Eye className="h-3.5 w-3.5" />
@@ -375,24 +374,22 @@ export const QuotationBuilder: React.FC = () => {
             </button>
           </div>
 
-          {/* Print / Save PDF Button */}
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-bold text-xs shadow-sm transition active:scale-95"
+            className="inline-flex items-center space-x-1.5 h-9 px-3.5 rounded-[8px] bg-[#20252E] hover:bg-[#343B46] dark:bg-[#F8F8F7] dark:hover:bg-[#E5E5E3] text-white dark:text-[#171B22] font-semibold text-xs transition-colors"
             title="Print or Save as PDF"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Print / Save PDF</span>
           </button>
 
-          {/* Save Button */}
           {!isLocked && (
             <button
               type="button"
               onClick={() => saveMutation.mutate()}
               disabled={saveMutation.isPending}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl btn-tri-45 font-bold text-xs shadow-md transition disabled:opacity-50 active:scale-95"
+              className="inline-flex items-center space-x-1.5 h-9 px-3.5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors disabled:opacity-50"
             >
               {saveMutation.isPending ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
               <span>{isEdit ? 'Save Changes' : 'Create Quotation'}</span>

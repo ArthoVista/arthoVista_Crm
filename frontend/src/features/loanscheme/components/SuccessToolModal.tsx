@@ -32,23 +32,23 @@ export const SuccessToolModal: React.FC<SuccessToolModalProps> = ({ isOpen, onCl
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-slate-950/70 backdrop-blur-md animate-fadeIn">
       <div 
-        className={`relative w-full bg-white dark:bg-dark-900 rounded-2xl md:rounded-3xl shadow-2xl border border-slate-200 dark:border-dark-800 overflow-hidden flex flex-col transition-all duration-200 ${
+        className={`relative w-full bg-white dark:bg-[#20252E] rounded-xl shadow-clean-xl border border-[#E5E5E3] dark:border-[#343B46] overflow-hidden flex flex-col transition-all duration-200 ${
           isMaximized 
             ? 'h-[96vh] max-w-[98vw]' 
             : 'h-[85vh] max-w-6xl'
         }`}
       >
         {/* Top Control Bar for CRM Integration */}
-        <div className="px-4 md:px-6 py-2.5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800 select-none flex-shrink-0">
+        <div className="px-4 md:px-6 py-2.5 bg-[#171B22] text-white flex items-center justify-between border-b border-[#343B46] select-none flex-shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-md">
-              <Sparkles className="h-4 w-4" />
+            <div className="w-7 h-7 rounded-[8px] bg-[#EA580C] flex items-center justify-center text-white">
+              <Sparkles className="h-3.5 w-3.5" />
             </div>
             <div className="flex items-center space-x-2">
-              <span className="font-extrabold text-xs tracking-wide text-white">
-                Success Tool & Loan Scheme Engine
+              <span className="font-semibold text-xs tracking-wide text-white">
+                Success Tool &amp; Loan Scheme Engine
               </span>
-              <span className="hidden sm:inline-flex items-center space-x-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="hidden sm:inline-flex items-center space-x-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#16A34A]/20 text-[#4ADE80] border border-[#16A34A]/30">
                 <ShieldCheck className="h-3 w-3" />
                 <span>Live Government Catalog</span>
               </span>
@@ -56,13 +56,12 @@ export const SuccessToolModal: React.FC<SuccessToolModalProps> = ({ isOpen, onCl
           </div>
 
           <div className="flex items-center space-x-2">
-            {/* Open Full Dedicated Page */}
             <button
               onClick={handleOpenDedicatedPage}
-              className="hidden sm:inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition border border-slate-700"
+              className="hidden sm:inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[7px] bg-[#20252E] hover:bg-[#343B46] text-[#CBD5E1] hover:text-white text-xs font-medium transition-colors border border-[#343B46]"
               title="Open full page view at /crm/success-tool"
             >
-              <ExternalLink className="h-3.5 w-3.5 text-blue-400" />
+              <ExternalLink className="h-3.5 w-3.5 text-[#FB923C]" />
               <span>Full Page View</span>
             </button>
 

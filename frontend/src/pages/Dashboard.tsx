@@ -5,20 +5,61 @@ import { api } from '../services/api';
 import { useAuthStore } from '../store/authStore';
 import {
   Users, UserCheck, PhoneCall, Award, UserX,
-  TrendingUp,
-  ChevronRight,
-  Target
+  TrendingUp, ChevronRight, Target, ArrowUpRight
 } from 'lucide-react';
 import {
   ResponsiveContainer, AreaChart, Area, BarChart, Bar,
   PieChart, Pie, Cell, XAxis, YAxis, Tooltip, Legend, CartesianGrid
 } from 'recharts';
+import { Badge, Card, EmptyState, LoadingState } from '../components/ui';
+
+const ChartTooltipContent = ({ active, payload, label }: any) => {
+  if (!active || !payload || payload.length === 0) return null;
+  return (
+    <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-[10px] px-3 py-2.5 shadow-clean-lg text-xs">
+      {label && (
+        <p className="font-semibold text-[#20252E] dark:text-[#F8F8F7] mb-1.5 pb-1 border-b border-[#E5E5E3] dark:border-[#343B46]">
+          {label}
+        </p>
+      )}
+      <div className="space-y-1">
+        {payload.map((entry: any, idx: number) => (
+          <div key={idx} className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-1.5">
+              <span
+                className="w-2 h-2 rounded-full flex-shrink-0"
+                style={{ backgroundColor: entry.color || entry.payload?.fill || '#EA580C' }}
+              />
+              <span className="text-[#667085] dark:text-[#98A2B3] font-medium">
+                {entry.name}:
+              </span>
+            </div>
+            <span className="font-semibold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">
+              {Number(entry.value || 0).toLocaleString('en-IN')}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 export const Dashboard: React.FC = () => {
   const { user, organizations, activeOrganizationId } = useAuthStore();
-  const activeOrg = organizations.find(org => org.id === activeOrganizationId) || organizations[0];
-  const activeRole = activeOrg?.role || (['shivam.arthaventures@gmail.com', 'shivamthakur12012@gmail.com'].includes(user?.email || '') ? 'Admin' : 'Sale Executive');
-  const isAdmin = ['Admin', 'Super Admin'].includes(activeRole) || ['shivam.arthaventures@gmail.com', 'shivamthakur12012@gmail.com'].includes(user?.email || '');
+  const activeOrg =
+    organizations.find((org) => org.id === activeOrganizationId) || organizations[0];
+  const activeRole =
+    activeOrg?.role ||
+    (['shivam.arthaventures@gmail.com', 'shivamthakur12012@gmail.com'].includes(
+      user?.email || ''
+    )
+      ? 'Admin'
+      : 'Sale Executive');
+  const isAdmin =
+    ['Admin', 'Super Admin'].includes(activeRole) ||
+    ['shivam.arthaventures@gmail.com', 'shivamthakur12012@gmail.com'].includes(
+      user?.email || ''
+    );
   const isManager = isAdmin || activeRole === 'Manager';
   const isPrivileged = isManager;
   const [chartView, setChartView] = useState<'area' | 'bar'>('area');
@@ -27,32 +68,31 @@ export const Dashboard: React.FC = () => {
     switch (roleName) {
       case 'Admin':
       case 'Super Admin':
-        return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">1. Admin</span>;
+        return <Badge tone="orange">Admin</Badge>;
       case 'Manager':
-        return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">2. Manager</span>;
+        return <Badge tone="graphite">Manager</Badge>;
       case 'Team Leader':
       case 'TL':
-        return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">3. TL</span>;
+        return <Badge tone="warning">Team Leader</Badge>;
       case 'Finance':
-        return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">4. Finance</span>;
+        return <Badge tone="success">Finance</Badge>;
       case 'Operation':
       case 'Operations':
-        return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">5. Operation</span>;
+        return <Badge tone="info">Operations</Badge>;
       case 'Sale Executive':
       case 'Employee':
       default:
-        return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-50 text-slate-700 border border-slate-200">Sale Executive</span>;
+        return <Badge tone="neutral">Sale Executive</Badge>;
     }
   };
 
-  // Fetch CRM Dashboard Metrics
-  const { data: dashboardData } = useQuery({
+  const { data: dashboardData, isLoading } = useQuery({
     queryKey: ['crm-dashboard-metrics', activeOrganizationId],
     queryFn: async () => {
       const res = await api.get('/reports/crm-dashboard');
       return res.data.data;
     },
-    refetchInterval: 30000 // auto-refresh every 30s
+    refetchInterval: 30000,
   });
 
   const summary = dashboardData?.summary || {
@@ -68,555 +108,643 @@ export const Dashboard: React.FC = () => {
     totalPipelineValue: 0,
     wonRevenue: 0,
     conversionRate: 0,
-    lossRate: 0
+    lossRate: 0,
   };
 
-  const monthlyTrends = dashboardData?.monthlyTrends || [
-    { month: 'Mar', leads: 0, open: 0, followups: 0, converted: 0, lost: 0 },
-    { month: 'Apr', leads: 0, open: 0, followups: 0, converted: 0, lost: 0 },
-    { month: 'May', leads: 0, open: 0, followups: 0, converted: 0, lost: 0 },
-    { month: 'Jun', leads: 0, open: 0, followups: 0, converted: 0, lost: 0 },
-    { month: 'Jul', leads: 0, open: 0, followups: 0, converted: 0, lost: 0 },
-    { month: 'Aug', leads: 0, open: 0, followups: 0, converted: 0, lost: 0 }
-  ];
+  const monthlyTrends = dashboardData?.monthlyTrends || [];
+  const statusBreakdown = dashboardData?.statusBreakdown || [];
+  const channelBreakdown = (dashboardData?.channelBreakdown || []).map(
+    (item: any, idx: number) => {
+      const channelColors = ['#EA580C', '#20252E', '#FB923C', '#667085'];
+      return {
+        ...item,
+        fill: channelColors[idx % channelColors.length],
+      };
+    }
+  );
 
-  const statusBreakdown = dashboardData?.statusBreakdown || [
-    { name: 'New', value: 0 },
-    { name: 'Contacted', value: 0 },
-    { name: 'Qualified', value: 0 },
-    { name: 'Follow-up', value: 0 },
-    { name: 'Converted', value: 0 },
-    { name: 'Lost', value: 0 }
-  ];
-
-  const channelBreakdown = dashboardData?.channelBreakdown || [
-    { channel: 'Phone / Calls', count: 28, fill: '#f59e0b' },
-    { channel: 'WhatsApp', count: 22, fill: '#10b981' },
-    { channel: 'Email', count: 12, fill: '#3b82f6' }
-  ];
-
+  // Graphite + Orange primary palette with semantic colors only for Won & Lost
   const STATUS_COLORS: Record<string, string> = {
-    New: '#0062d1',
-    Contacted: '#2563eb',
-    Qualified: '#3b82f6',
-    'Follow-up': '#fe7c02',
-    'Proposal Sent': '#ea580c',
-    Negotiation: '#059669',
-    Converted: '#028825',
-    Lost: '#ef4444'
+    New: '#20252E',
+    Contacted: '#343B46',
+    Qualified: '#667085',
+    'Follow-up': '#FB923C',
+    'Proposal Sent': '#EA580C',
+    Negotiation: '#98A2B3',
+    Converted: '#16A34A',
+    Lost: '#DC2626',
   };
+
+  const kpiCards = [
+    {
+      title: !isPrivileged ? 'My Assigned' : 'My Assigned / Total',
+      value: summary.totalLeads,
+      to: '/crm/leads',
+      icon: Users,
+      accent: false,
+      subtext: 'Inbound tracking active',
+      subTone: 'text-[#667085] dark:text-[#98A2B3]',
+      trendIcon: TrendingUp,
+    },
+    {
+      title: 'Open Leads',
+      value: summary.openLeads,
+      to: '/crm/open-leads',
+      icon: UserCheck,
+      accent: true,
+      subtext: `₹${Number(summary.totalPipelineValue || 0).toLocaleString('en-IN')} pipeline`,
+      subTone: 'text-[#667085] dark:text-[#98A2B3]',
+    },
+    {
+      title: 'Follow Up',
+      value: summary.pendingFollowups ?? summary.totalFollowups,
+      to: '/crm/followups',
+      icon: PhoneCall,
+      accent: false,
+      subtext:
+        summary.todayFollowupsCount > 0
+          ? `${summary.todayFollowupsCount} scheduled today`
+          : summary.overdueFollowups > 0
+            ? `${summary.overdueFollowups} overdue`
+            : 'Queue up to date',
+      subTone:
+        summary.overdueFollowups > 0
+          ? 'text-[#D97706] dark:text-[#FBBF24]'
+          : 'text-[#667085] dark:text-[#98A2B3]',
+    },
+    {
+      title: 'Converted',
+      value: summary.convertedLeads,
+      to: '/crm/converted-leads',
+      icon: Award,
+      accent: false,
+      subtext: `${summary.conversionRate}% conversion rate`,
+      subTone: 'text-[#16A34A] dark:text-[#4ADE80]',
+    },
+    {
+      title: 'Lost Leads',
+      value: summary.lostLeads,
+      to: '/crm/lost-leads',
+      icon: UserX,
+      accent: false,
+      subtext: `${summary.lossRate}% loss rate`,
+      subTone: 'text-[#DC2626] dark:text-[#F87171]',
+    },
+  ];
+
+  const reps = (dashboardData?.reps || []).filter(
+    (rep: any) => isAdmin || !['Admin', 'Super Admin'].includes(rep.role)
+  );
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-10">
-
-      {/* 2. Key 5 CRM Stage KPI Cards */}
+    <div className="space-y-6 max-w-[1400px] mx-auto pb-8">
+      {/* 1. Unified 5 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {/* Card 1: Total Leads */}
-        <Link
-          to="/crm/leads"
-          className="group relative bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 hover:border-blue-500 dark:hover:border-blue-400 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden"
-        >
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#fe7c02] via-[#0062d1] to-[#028825] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        {kpiCards.map((card) => {
+          const Icon = card.icon;
+          const TrendIcon = card.trendIcon;
+          return (
+            <Link
+              key={card.title}
+              to={card.to}
+              className="group bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] hover:border-[#EA580C]/60 dark:hover:border-[#FB923C]/50 rounded-xl p-5 shadow-clean hover:shadow-clean-md transition-all duration-150 flex flex-col justify-between"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
+                  {card.title}
+                </span>
+                <div
+                  className={`w-8 h-8 rounded-[8px] flex items-center justify-center border transition-colors ${
+                    card.accent
+                      ? 'bg-[#FFF1E8] text-[#EA580C] border-[#FFC299]/60 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/30'
+                      : 'bg-[#F8F8F7] text-[#343B46] border-[#E5E5E3] group-hover:bg-[#FFF1E8] group-hover:text-[#EA580C] group-hover:border-[#FFC299]/60 dark:bg-[#171B22] dark:text-[#98A2B3] dark:border-[#343B46] dark:group-hover:text-[#FB923C]'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                </div>
+              </div>
 
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-              {!isPrivileged ? '1. My Assigned' : '1. Total Leads'}
-            </span>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0062d1] to-blue-700 text-white flex items-center justify-center group-hover:scale-110 transition-transform font-bold shadow-xs">
-              <Users className="h-4 w-4" />
-            </div>
-          </div>
+              <div className="mt-4">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span
+                    className={`text-[28px] leading-none font-bold tracking-tight tabular-nums ${
+                      card.accent
+                        ? 'text-[#EA580C] dark:text-[#FB923C]'
+                        : 'text-[#20252E] dark:text-[#F8F8F7]'
+                    }`}
+                  >
+                    {isLoading ? '—' : Number(card.value || 0).toLocaleString('en-IN')}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#98A2B3] opacity-0 group-hover:opacity-100 group-hover:text-[#EA580C] transition-opacity" />
+                </div>
 
-          <div className="mt-4">
-            <div className="text-3xl font-black text-slate-950 dark:text-white tracking-tight">
-              {summary.totalLeads}
-            </div>
-            <div className="flex items-center space-x-1 text-xs text-blue-700 dark:text-blue-400 font-bold mt-1.5">
-              <TrendingUp className="h-3 w-3" />
-              <span>100% Inbound Tracking</span>
-            </div>
-          </div>
-        </Link>
-
-        {/* Card 2: Open Leads */}
-        <Link
-          to="/crm/open-leads"
-          className="group relative bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 hover:border-orange-500 dark:hover:border-orange-400 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden"
-        >
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-              2. Open Leads
-            </span>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#fe7c02] to-amber-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform font-bold shadow-xs">
-              <UserCheck className="h-4 w-4" />
-            </div>
-          </div>
-
-          <div className="mt-4">
-            <div className="text-3xl font-black text-orange-600 dark:text-orange-400 tracking-tight">
-              {summary.openLeads}
-            </div>
-            <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold mt-1.5 truncate">
-              ₹{summary.totalPipelineValue.toLocaleString()} Pipeline
-            </div>
-          </div>
-        </Link>
-
-        {/* Card 3: Follow-ups */}
-        <Link
-          to="/crm/followups"
-          className="group relative bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 hover:border-amber-500 dark:hover:border-amber-400 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden"
-        >
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-              3. Follow up
-            </span>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform font-bold shadow-xs">
-              <PhoneCall className="h-4 w-4" />
-            </div>
-          </div>
-
-          <div className="mt-4">
-            <div className="text-3xl font-black text-amber-700 dark:text-amber-300 tracking-tight">
-              {summary.pendingFollowups ?? summary.totalFollowups}
-            </div>
-            <div className="text-xs text-amber-700 dark:text-amber-300 font-bold mt-1.5">
-              {summary.todayFollowupsCount > 0
-                ? `${summary.todayFollowupsCount} Scheduled Today`
-                : summary.overdueFollowups > 0
-                  ? `${summary.overdueFollowups} Overdue`
-                  : 'Pending Action'}
-            </div>
-          </div>
-        </Link>
-
-        {/* Card 4: Converted Leads */}
-        <Link
-          to="/crm/converted-leads"
-          className="group relative bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 hover:border-emerald-500 dark:hover:border-emerald-400 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden"
-        >
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#028825] to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-              4. Converted
-            </span>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#028825] to-emerald-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform font-bold shadow-xs">
-              <Award className="h-4 w-4" />
-            </div>
-          </div>
-
-          <div className="mt-4">
-            <div className="text-3xl font-black text-[#028825] dark:text-emerald-400 tracking-tight">
-              {summary.convertedLeads}
-            </div>
-            <div className="text-xs text-emerald-700 dark:text-emerald-400 font-bold mt-1.5">
-              {summary.conversionRate}% Conversion Rate
-            </div>
-          </div>
-        </Link>
-
-        {/* Card 5: Lost Leads */}
-        <Link
-          to="/crm/lost-leads"
-          className="group relative bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 hover:border-rose-500 dark:hover:border-rose-400 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden"
-        >
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-red-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-              5. Lost Leads
-            </span>
-            <div className="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center justify-center group-hover:scale-110 transition-transform font-bold">
-              <UserX className="h-4 w-4" />
-            </div>
-          </div>
-
-          <div className="mt-4">
-            <div className="text-3xl font-black text-rose-700 dark:text-rose-300 tracking-tight">
-              {summary.lostLeads}
-            </div>
-            <div className="text-xs text-rose-700 dark:text-rose-300 font-bold mt-1.5">
-              {summary.lossRate}% Lost Rate
-            </div>
-          </div>
-        </Link>
+                <div className={`mt-2 flex items-center gap-1 text-[11px] font-medium truncate ${card.subTone}`}>
+                  {TrendIcon && <TrendIcon className="h-3 w-3 flex-shrink-0" />}
+                  <span className="truncate">{card.subtext}</span>
+                </div>
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
-      {/* 3. Main Graphical Visualizations */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Cols: Main CRM Trend Area/Bar Graph */}
-        <div className="lg:col-span-2 bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 rounded-3xl p-6 md:p-7 shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* 2. Main Analytics Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {/* Left 2 Cols: CRM Lifecycle Velocity & Trends */}
+        <Card padding="lg" className="lg:col-span-2 flex flex-col justify-between space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="flex items-center space-x-2">
-                <div className="p-1.5 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
-                  <Target className="h-4 w-4" />
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-[7px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center">
+                  <Target className="h-3.5 w-3.5" />
                 </div>
-                <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
-                  CRM Lifecycle Velocity & Trends
+                <h3 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
+                  CRM Lifecycle Velocity &amp; Trends
                 </h3>
               </div>
-              <p className="text-xs text-slate-700 dark:text-slate-300 font-medium mt-1">
-                Monthly progression of Inbound Leads, Open Opportunities, Follow-ups, and Conversions.
+              <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-1">
+                6-month progression across inbound leads, open deals, follow-ups, and conversions.
               </p>
             </div>
 
-            {/* Chart View Switcher */}
-            <div className="flex items-center space-x-1 bg-slate-100 dark:bg-dark-800 p-1 rounded-xl text-xs font-bold border border-slate-200 dark:border-dark-700">
+            <div className="inline-flex items-center bg-[#F8F8F7] dark:bg-[#171B22] p-1 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] self-start sm:self-auto">
               <button
+                type="button"
                 onClick={() => setChartView('area')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${chartView === 'area'
-                  ? 'bg-white dark:bg-dark-900 text-blue-700 dark:text-white shadow-sm font-extrabold'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
-                  }`}
+                className={`px-3 py-1 rounded-[6px] text-xs font-semibold transition-colors ${
+                  chartView === 'area'
+                    ? 'bg-white dark:bg-[#20252E] text-[#20252E] dark:text-[#F8F8F7] shadow-xs border border-[#E5E5E3] dark:border-[#343B46]'
+                    : 'text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7]'
+                }`}
               >
                 Area Trend
               </button>
               <button
+                type="button"
                 onClick={() => setChartView('bar')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${chartView === 'bar'
-                  ? 'bg-white dark:bg-dark-900 text-blue-700 dark:text-white shadow-sm font-extrabold'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
-                  }`}
+                className={`px-3 py-1 rounded-[6px] text-xs font-semibold transition-colors ${
+                  chartView === 'bar'
+                    ? 'bg-white dark:bg-[#20252E] text-[#20252E] dark:text-[#F8F8F7] shadow-xs border border-[#E5E5E3] dark:border-[#343B46]'
+                    : 'text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7]'
+                }`}
               >
                 Column Bars
               </button>
             </div>
           </div>
 
-          {/* Graphical Display */}
-          <div className="h-80 w-full pt-2">
-            <ResponsiveContainer width="100%" height="100%">
-              {chartView === 'area' ? (
-                <AreaChart data={monthlyTrends} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="gradLeads" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0062d1" stopOpacity={0.4} />
-                      <stop offset="95%" stopColor="#0062d1" stopOpacity={0.0} />
-                    </linearGradient>
-                    <linearGradient id="gradOpen" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.0} />
-                    </linearGradient>
-                    <linearGradient id="gradFollowups" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#fe7c02" stopOpacity={0.4} />
-                      <stop offset="95%" stopColor="#fe7c02" stopOpacity={0.0} />
-                    </linearGradient>
-                    <linearGradient id="gradConverted" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#028825" stopOpacity={0.4} />
-                      <stop offset="95%" stopColor="#028825" stopOpacity={0.0} />
-                    </linearGradient>
-                    <linearGradient id="gradLost" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#ef4444" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#ef4444" stopOpacity={0.0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" className="dark:stroke-dark-800" vertical={false} />
-                  <XAxis dataKey="month" stroke="#475569" fontSize={11} fontWeight={600} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#475569" fontSize={11} fontWeight={600} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#ffffff',
-                      border: '1px solid #cbd5e1',
-                      borderRadius: '12px',
-                      color: '#0f172a',
-                      fontSize: '12px',
-                      fontWeight: 600,
-                      boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)'
-                    }}
-                  />
-                  <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', fontWeight: 600, paddingTop: '12px', color: '#1e293b' }} />
-                  <Area type="monotone" dataKey="leads" name="1. Total Leads" stroke="#0062d1" strokeWidth={2.5} fillOpacity={1} fill="url(#gradLeads)" />
-                  <Area type="monotone" dataKey="open" name="2. Open Leads" stroke="#2563eb" strokeWidth={2} fillOpacity={1} fill="url(#gradOpen)" />
-                  <Area type="monotone" dataKey="followups" name="3. Follow-ups" stroke="#fe7c02" strokeWidth={2.5} fillOpacity={1} fill="url(#gradFollowups)" />
-                  <Area type="monotone" dataKey="converted" name="4. Converted" stroke="#028825" strokeWidth={2} fillOpacity={1} fill="url(#gradConverted)" />
-                  <Area type="monotone" dataKey="lost" name="5. Lost Leads" stroke="#dc2626" strokeWidth={2} fillOpacity={1} fill="url(#gradLost)" />
-                </AreaChart>
-              ) : (
-                <BarChart data={monthlyTrends} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" className="dark:stroke-dark-800" vertical={false} />
-                  <XAxis dataKey="month" stroke="#475569" fontSize={11} fontWeight={600} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#475569" fontSize={11} fontWeight={600} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#ffffff',
-                      border: '1px solid #cbd5e1',
-                      borderRadius: '12px',
-                      color: '#0f172a',
-                      fontSize: '12px',
-                      fontWeight: 600,
-                      boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)'
-                    }}
-                  />
-                  <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', fontWeight: 600, paddingTop: '12px', color: '#1e293b' }} />
-                  <Bar dataKey="leads" name="1. Total Leads" fill="#2563eb" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="open" name="2. Open Leads" fill="#4f46e5" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="followups" name="3. Follow-ups" fill="#d97706" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="converted" name="4. Converted" fill="#059669" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="lost" name="5. Lost Leads" fill="#dc2626" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              )}
-            </ResponsiveContainer>
+          <div className="h-72 sm:h-80 w-full rounded-[10px] bg-[#F8F8F7]/60 dark:bg-[#171B22]/50 border border-[#E5E5E3]/70 dark:border-[#343B46]/70 p-3">
+            {isLoading ? (
+              <LoadingState label="Loading trend analytics..." />
+            ) : monthlyTrends.length === 0 ? (
+              <EmptyState
+                icon={<Target className="h-5 w-5" />}
+                title="No trend data available"
+                description="Monthly lead activity will appear here once leads are recorded."
+              />
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                {chartView === 'area' ? (
+                  <AreaChart data={monthlyTrends} margin={{ top: 10, right: 12, left: -18, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="gradOrangePrimary" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#EA580C" stopOpacity={0.25} />
+                        <stop offset="95%" stopColor="#EA580C" stopOpacity={0.0} />
+                      </linearGradient>
+                      <linearGradient id="gradGraphite" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#20252E" stopOpacity={0.18} />
+                        <stop offset="95%" stopColor="#20252E" stopOpacity={0.0} />
+                      </linearGradient>
+                      <linearGradient id="gradOrangeSoft" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#FB923C" stopOpacity={0.2} />
+                        <stop offset="95%" stopColor="#FB923C" stopOpacity={0.0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="#E5E5E3"
+                      className="dark:opacity-20"
+                      vertical={false}
+                    />
+                    <XAxis
+                      dataKey="month"
+                      stroke="#667085"
+                      fontSize={11}
+                      fontWeight={500}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis
+                      stroke="#667085"
+                      fontSize={11}
+                      fontWeight={500}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <Tooltip content={<ChartTooltipContent />} />
+                    <Legend
+                      iconType="circle"
+                      iconSize={8}
+                      wrapperStyle={{ fontSize: '11px', fontWeight: 500, paddingTop: '10px' }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="leads"
+                      name="Total Leads"
+                      stroke="#EA580C"
+                      strokeWidth={2.2}
+                      fillOpacity={1}
+                      fill="url(#gradOrangePrimary)"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="open"
+                      name="Open Leads"
+                      stroke="#343B46"
+                      strokeWidth={2}
+                      fillOpacity={1}
+                      fill="url(#gradGraphite)"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="followups"
+                      name="Follow-ups"
+                      stroke="#FB923C"
+                      strokeWidth={2}
+                      fillOpacity={1}
+                      fill="url(#gradOrangeSoft)"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="converted"
+                      name="Converted"
+                      stroke="#16A34A"
+                      strokeWidth={2}
+                      fillOpacity={0}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="lost"
+                      name="Lost"
+                      stroke="#DC2626"
+                      strokeWidth={1.75}
+                      strokeDasharray="4 4"
+                      fillOpacity={0}
+                    />
+                  </AreaChart>
+                ) : (
+                  <BarChart data={monthlyTrends} margin={{ top: 10, right: 12, left: -18, bottom: 0 }}>
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="#E5E5E3"
+                      className="dark:opacity-20"
+                      vertical={false}
+                    />
+                    <XAxis
+                      dataKey="month"
+                      stroke="#667085"
+                      fontSize={11}
+                      fontWeight={500}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis
+                      stroke="#667085"
+                      fontSize={11}
+                      fontWeight={500}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <Tooltip content={<ChartTooltipContent />} />
+                    <Legend
+                      iconType="circle"
+                      iconSize={8}
+                      wrapperStyle={{ fontSize: '11px', fontWeight: 500, paddingTop: '10px' }}
+                    />
+                    <Bar dataKey="leads" name="Total Leads" fill="#EA580C" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="open" name="Open Leads" fill="#343B46" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="followups" name="Follow-ups" fill="#FB923C" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="converted" name="Converted" fill="#16A34A" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="lost" name="Lost" fill="#DC2626" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                )}
+              </ResponsiveContainer>
+            )}
           </div>
-        </div>
+        </Card>
 
-        {/* Right 1 Col: Status Distribution & Funnel Donut */}
-        <div className="bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 rounded-3xl p-6 md:p-7 shadow-sm flex flex-col justify-between space-y-4">
+        {/* Right 1 Col: Pipeline Distribution Donut */}
+        <Card padding="lg" className="flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
                 Pipeline Distribution
               </h3>
-              <span className="text-[10px] bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 font-extrabold px-2.5 py-1 rounded-full border border-blue-300 dark:border-blue-800">
-                Active Funnel
-              </span>
+              <Badge tone="orange">Active Funnel</Badge>
             </div>
-            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium mt-1">
-              Breakdown across all qualification and deal stages.
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-1">
+              Breakdown across qualification and deal stages.
             </p>
           </div>
 
-          {/* Donut Chart */}
           <div className="h-52 w-full flex items-center justify-center relative">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={statusBreakdown}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={58}
-                  outerRadius={86}
-                  paddingAngle={3}
-                  dataKey="value"
-                >
-                  {statusBreakdown.map((entry: any, index: number) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      fill={STATUS_COLORS[entry.name] || '#94a3b8'}
-                    />
-                  ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#ffffff',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: '12px',
-                    color: '#0f172a',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)'
-                  }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
+            {isLoading ? (
+              <LoadingState label="Loading funnel..." />
+            ) : (
+              <>
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={statusBreakdown}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={58}
+                      outerRadius={84}
+                      paddingAngle={2.5}
+                      dataKey="value"
+                      stroke="none"
+                    >
+                      {statusBreakdown.map((entry: any, index: number) => (
+                        <Cell
+                          key={`cell-${index}`}
+                          fill={STATUS_COLORS[entry.name] || '#98A2B3'}
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip content={<ChartTooltipContent />} />
+                  </PieChart>
+                </ResponsiveContainer>
 
-            {/* Inner Center Label */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Total</span>
-              <span className="text-xl font-black text-slate-950 dark:text-white">
-                {summary.totalLeads}
-              </span>
-            </div>
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span className="text-[11px] font-medium text-[#667085] dark:text-[#98A2B3]">
+                    Total Leads
+                  </span>
+                  <span className="text-2xl font-bold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">
+                    {summary.totalLeads}
+                  </span>
+                </div>
+              </>
+            )}
           </div>
 
-          {/* Legend Badges */}
-          <div className="grid grid-cols-2 gap-2 text-xs pt-3 border-t border-slate-200 dark:border-dark-800">
-            {statusBreakdown.slice(0, 6).map((st: any) => (
-              <div key={st.name} className="flex items-center space-x-2">
-                <span
-                  className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                  style={{ backgroundColor: STATUS_COLORS[st.name] || '#94a3b8' }}
-                ></span>
-                <span className="text-slate-700 dark:text-slate-200 truncate font-semibold text-xs">{st.name}:</span>
-                <span className="font-extrabold text-slate-950 dark:text-white font-mono text-xs">{st.value}</span>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs pt-3 border-t border-[#E5E5E3] dark:border-[#343B46]">
+            {statusBreakdown.slice(0, 8).map((st: any) => (
+              <div key={st.name} className="flex items-center justify-between gap-2 min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className="w-2 h-2 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: STATUS_COLORS[st.name] || '#98A2B3' }}
+                  />
+                  <span className="text-[#667085] dark:text-[#98A2B3] truncate font-medium">
+                    {st.name}
+                  </span>
+                </div>
+                <span className="font-semibold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">
+                  {st.value}
+                </span>
               </div>
             ))}
           </div>
-        </div>
+        </Card>
       </div>
 
-      {/* Employee Performance & Conversion Velocity Table (Super Admin & Manager only) */}
+      {/* 3. Sales Team Performance Table (Admin & Manager) */}
       {isPrivileged && (
-        <div className="bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 rounded-3xl p-6 md:p-7 shadow-sm space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-200 dark:border-dark-800 pb-4">
+        <Card padding="lg" className="space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 border-b border-[#E5E5E3] dark:border-[#343B46]">
             <div>
-              <h3 className="text-base font-extrabold text-slate-950 dark:text-white flex items-center space-x-2">
-                <div className="p-1 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
-                  <Users className="h-4 w-4" />
-                </div>
-                <span>Sales Team Performance & Conversion Velocity</span>
+              <h3 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7] flex items-center gap-2">
+                <Users className="h-4 w-4 text-[#EA580C]" />
+                <span>Sales Team Performance &amp; Conversion Velocity</span>
               </h3>
-              <p className="text-xs text-slate-700 dark:text-slate-300 font-medium mt-1">
-                Live breakdown of leads assigned, pipeline in progress, deals converted, and closing velocity.
+              <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+                Live breakdown of assigned leads, active pipeline, conversions, and win rate.
               </p>
             </div>
 
             <Link
               to="/admin/assignment"
-              className="text-xs font-bold text-blue-700 dark:text-blue-300 hover:text-blue-800 dark:hover:text-blue-200 inline-flex items-center"
+              className="text-xs font-semibold text-[#EA580C] hover:text-[#C2410C] dark:text-[#FB923C] inline-flex items-center gap-0.5"
             >
               <span>Manage Allocation Rules</span>
-              <ChevronRight className="h-4 w-4 ml-0.5" />
+              <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="overflow-x-auto border border-slate-300 dark:border-dark-800 rounded-2xl">
-            <table className="w-full text-left text-xs text-slate-800 dark:text-slate-100">
-              <thead className="bg-slate-200/90 dark:bg-dark-800 text-slate-900 dark:text-white font-extrabold text-[10px] uppercase tracking-wider border-b border-slate-300 dark:border-dark-700">
+          <div className="overflow-x-auto border border-[#E5E5E3] dark:border-[#343B46] rounded-[10px]">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] font-semibold text-[11px] uppercase tracking-wider border-b border-[#E5E5E3] dark:border-[#343B46]">
                 <tr>
-                  <th className="p-3.5">Employee Name</th>
-                  <th className="p-3.5">Role</th>
-                  <th className="p-3.5 text-center">Leads Assigned</th>
-                  <th className="p-3.5 text-center">Open (Active)</th>
-                  <th className="p-3.5 text-center">Converted (Won)</th>
-                  <th className="p-3.5 text-center">Lost</th>
-                  <th className="p-3.5 text-right">Conversion Rate</th>
+                  <th className="py-3 px-4">Employee</th>
+                  <th className="py-3 px-4">Role</th>
+                  <th className="py-3 px-4 text-center">Assigned</th>
+                  <th className="py-3 px-4 text-center">Open</th>
+                  <th className="py-3 px-4 text-center">Converted</th>
+                  <th className="py-3 px-4 text-center">Lost</th>
+                  <th className="py-3 px-4 text-right">Win Rate</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-dark-800">
-                {(((dashboardData as any)?.reps || [
-                  { user: { firstName: 'Rahul', lastName: 'Verma' }, role: 'Manager', workload: { totalAssigned: 31, openLeads: 19, convertedLeads: 8, lostLeads: 4, conversionRate: 26 } },
-                  { user: { firstName: 'Aman', lastName: 'Gupta' }, role: 'Sale Executive', workload: { totalAssigned: 24, openLeads: 14, convertedLeads: 7, lostLeads: 3, conversionRate: 29 } },
-                  { user: { firstName: 'Pooja', lastName: 'Sharma' }, role: 'Sale Executive', workload: { totalAssigned: 28, openLeads: 16, convertedLeads: 9, lostLeads: 3, conversionRate: 32 } }
-                ]).filter((rep: any) => isAdmin || !['Admin', 'Super Admin'].includes(rep.role))).map((rep: any, idx: number) => (
-                  <tr key={idx} className="hover:bg-slate-100/70 dark:hover:bg-dark-800/40 transition font-medium">
-                    <td className="p-3.5 font-bold text-slate-950 dark:text-white flex items-center space-x-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-xs">
-                        {rep.user?.firstName?.charAt(0)}{rep.user?.lastName?.charAt(0)}
-                      </div>
-                      <span>{rep.user?.firstName} {rep.user?.lastName}</span>
-                    </td>
-                    <td className="p-3.5">{getRoleBadge(rep.role)}</td>
-                    <td className="p-3.5 text-center font-bold text-slate-900 dark:text-white">{rep.workload?.totalAssigned || 0}</td>
-                    <td className="p-3.5 text-center font-bold text-blue-700 dark:text-blue-300">{rep.workload?.openLeads || 0}</td>
-                    <td className="p-3.5 text-center font-bold text-emerald-700 dark:text-emerald-300">{rep.workload?.convertedLeads || 0}</td>
-                    <td className="p-3.5 text-center font-bold text-rose-600 dark:text-rose-400">{rep.workload?.lostLeads || 0}</td>
-                    <td className="p-3.5 text-right">
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-bold text-[10px]">
-                        {rep.workload?.conversionRate || 0}%
-                      </span>
+              <tbody className="divide-y divide-[#E5E5E3] dark:divide-[#343B46]">
+                {isLoading ? (
+                  <tr>
+                    <td colSpan={7}>
+                      <LoadingState label="Loading team metrics..." />
                     </td>
                   </tr>
-                ))}
+                ) : reps.length === 0 ? (
+                  <tr>
+                    <td colSpan={7}>
+                      <EmptyState
+                        icon={<Users className="h-5 w-5" />}
+                        title="No team performance records yet"
+                        description="Assigned rep statistics will appear once leads are allocated."
+                      />
+                    </td>
+                  </tr>
+                ) : (
+                  reps.map((rep: any, idx: number) => (
+                    <tr
+                      key={rep.user?._id || idx}
+                      className="hover:bg-[#F8F8F7]/80 dark:hover:bg-[#272D37]/50 transition-colors"
+                    >
+                      <td className="py-3 px-4 font-semibold text-[#20252E] dark:text-[#F8F8F7]">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-full bg-[#20252E] dark:bg-[#343B46] text-white flex items-center justify-center font-semibold text-[11px] flex-shrink-0">
+                            {rep.user?.firstName?.charAt(0)}
+                            {rep.user?.lastName?.charAt(0)}
+                          </div>
+                          <span>
+                            {rep.user?.firstName} {rep.user?.lastName}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-3 px-4">{getRoleBadge(rep.role)}</td>
+                      <td className="py-3 px-4 text-center font-semibold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">
+                        {rep.workload?.totalAssigned || 0}
+                      </td>
+                      <td className="py-3 px-4 text-center font-semibold text-[#EA580C] dark:text-[#FB923C] tabular-nums">
+                        {rep.workload?.openLeads || 0}
+                      </td>
+                      <td className="py-3 px-4 text-center font-semibold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                        {rep.workload?.convertedLeads || 0}
+                      </td>
+                      <td className="py-3 px-4 text-center font-semibold text-[#DC2626] dark:text-[#F87171] tabular-nums">
+                        {rep.workload?.lostLeads || 0}
+                      </td>
+                      <td className="py-3 px-4 text-right">
+                        <Badge tone="success" className="tabular-nums">
+                          {rep.workload?.conversionRate || 0}%
+                        </Badge>
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>
-        </div>
+        </Card>
       )}
 
-      {/* 4. Multi-Channel Follow-up & Lost Leads Analytics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Follow-up Channels Breakdown */}
-        <div className="bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 rounded-3xl p-6 md:p-7 shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
+      {/* 4. Secondary Analytics Row */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* Follow-up Channel Execution */}
+        <Card padding="lg" className="space-y-4">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <h3 className="text-base font-extrabold text-slate-950 dark:text-white flex items-center space-x-2">
-                <div className="p-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700">
-                  <PhoneCall className="h-4 w-4" />
-                </div>
-                <span>3. Follow-up Channel Execution</span>
+              <h3 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7] flex items-center gap-2">
+                <PhoneCall className="h-4 w-4 text-[#EA580C]" />
+                <span>Follow-up Channel Execution</span>
               </h3>
-              <p className="text-xs text-slate-700 dark:text-slate-300 font-medium mt-1">
-                Communications executed across verified channels.
+              <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+                Touchpoints logged across verified communication channels.
               </p>
             </div>
             <Link
               to="/crm/followups"
-              className="text-xs font-bold text-blue-700 dark:text-blue-300 hover:underline inline-flex items-center"
+              className="text-xs font-semibold text-[#EA580C] hover:text-[#C2410C] dark:text-[#FB923C] inline-flex items-center gap-0.5"
             >
               <span>Planner</span>
-              <ChevronRight className="h-4 w-4 ml-0.5" />
+              <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="h-48 w-full pt-2">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={channelBreakdown} layout="vertical" margin={{ top: 5, right: 20, left: 30, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e2e8f0" className="dark:stroke-dark-800" />
-                <XAxis type="number" stroke="#475569" fontSize={11} fontWeight={600} tickLine={false} axisLine={false} />
-                <YAxis type="category" dataKey="channel" stroke="#475569" fontSize={11} fontWeight={600} tickLine={false} axisLine={false} width={85} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#ffffff',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: '12px',
-                    color: '#0f172a',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)'
-                  }}
-                />
-                <Bar dataKey="count" name="Touchpoints" radius={[0, 6, 6, 0]}>
-                  {channelBreakdown.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.fill} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+          <div className="h-52 w-full rounded-[10px] bg-[#F8F8F7]/60 dark:bg-[#171B22]/50 border border-[#E5E5E3]/70 dark:border-[#343B46]/70 p-3">
+            {isLoading ? (
+              <LoadingState label="Loading channel data..." />
+            ) : channelBreakdown.length === 0 ? (
+              <EmptyState
+                icon={<PhoneCall className="h-5 w-5" />}
+                title="No outreach touchpoints"
+                description="Follow-up logs by channel will appear here."
+              />
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={channelBreakdown}
+                  layout="vertical"
+                  margin={{ top: 5, right: 20, left: 24, bottom: 5 }}
+                >
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    horizontal={false}
+                    stroke="#E5E5E3"
+                    className="dark:opacity-20"
+                  />
+                  <XAxis
+                    type="number"
+                    stroke="#667085"
+                    fontSize={11}
+                    fontWeight={500}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <YAxis
+                    type="category"
+                    dataKey="channel"
+                    stroke="#667085"
+                    fontSize={11}
+                    fontWeight={500}
+                    tickLine={false}
+                    axisLine={false}
+                    width={95}
+                  />
+                  <Tooltip content={<ChartTooltipContent />} />
+                  <Bar dataKey="count" name="Touchpoints" radius={[0, 6, 6, 0]} barSize={20}>
+                    {channelBreakdown.map((entry: any, index: number) => (
+                      <Cell key={`cell-${index}`} fill={entry.fill} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            )}
           </div>
-        </div>
+        </Card>
 
-        {/* Lost Leads Reason & Drop-Off Diagnostic */}
-        <div className="bg-white dark:bg-dark-900 border border-slate-300 dark:border-dark-700 rounded-3xl p-6 md:p-7 shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
+        {/* Pipeline Health & Lost Leads Diagnostics */}
+        <Card padding="lg" className="space-y-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <h3 className="text-base font-extrabold text-slate-950 dark:text-white flex items-center space-x-2">
-                <div className="p-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700">
-                  <UserX className="h-4 w-4" />
-                </div>
-                <span>5. Lost Leads Diagnostics</span>
+              <h3 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7] flex items-center gap-2">
+                <UserX className="h-4 w-4 text-[#DC2626]" />
+                <span>Lost Leads &amp; Revenue Recovery</span>
               </h3>
-              <p className="text-xs text-slate-700 dark:text-slate-300 font-medium mt-1">
-                Archived opportunities available for automated re-engagement.
+              <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+                Closed-lost volume and live revenue performance indicators.
               </p>
             </div>
             <Link
               to="/crm/lost-leads"
-              className="text-xs font-bold text-rose-700 dark:text-rose-400 hover:underline inline-flex items-center"
+              className="text-xs font-semibold text-[#EA580C] hover:text-[#C2410C] dark:text-[#FB923C] inline-flex items-center gap-0.5"
             >
               <span>View Lost</span>
-              <ChevronRight className="h-4 w-4 ml-0.5" />
+              <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="space-y-3 pt-1">
-            <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-rose-200 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 flex items-center justify-center font-extrabold text-sm">
+          <div className="space-y-3">
+            <div className="p-4 rounded-[10px] bg-[#FEF2F2]/70 dark:bg-[#DC2626]/10 border border-[#FECACA] dark:border-[#DC2626]/30 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-[8px] bg-white dark:bg-[#20252E] border border-[#FECACA] dark:border-[#DC2626]/30 text-[#DC2626] dark:text-[#F87171] flex items-center justify-center font-bold text-sm tabular-nums">
                   {summary.lostLeads}
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-950 dark:text-white">Total Lost Prospects</h4>
-                  <p className="text-[10px] text-slate-700 dark:text-slate-300 font-medium">Overall pipeline drop-off rate is {summary.lossRate}%</p>
+                  <h4 className="text-xs font-semibold text-[#20252E] dark:text-[#F8F8F7]">
+                    Archived Lost Prospects
+                  </h4>
+                  <p className="text-[11px] text-[#667085] dark:text-[#98A2B3] mt-0.5">
+                    Pipeline drop-off rate is {summary.lossRate}% across {summary.totalLeads} leads
+                  </p>
                 </div>
               </div>
               <Link
                 to="/crm/lost-leads"
-                className="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition shadow-sm"
+                className="h-8 px-3 rounded-[8px] bg-[#20252E] hover:bg-[#343B46] dark:bg-[#EA580C] dark:hover:bg-[#C2410C] text-white font-semibold text-xs inline-flex items-center transition-colors flex-shrink-0"
               >
-                Reactivate
+                Review
               </Link>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-2xl bg-slate-100 dark:bg-dark-800 border border-slate-300 dark:border-dark-700">
-                <span className="text-[10px] text-slate-700 dark:text-slate-300 font-bold uppercase tracking-wider">Pricing Sensitivity</span>
-                <div className="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">42% of Lost</div>
+              <div className="p-3.5 rounded-[10px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                <span className="text-[11px] text-[#667085] dark:text-[#98A2B3] font-medium">
+                  Won Revenue
+                </span>
+                <div className="text-base font-bold text-[#20252E] dark:text-[#F8F8F7] mt-1 tabular-nums">
+                  ₹{Number(summary.wonRevenue || 0).toLocaleString('en-IN')}
+                </div>
               </div>
-              <div className="p-3 rounded-2xl bg-slate-100 dark:bg-dark-800 border border-slate-300 dark:border-dark-700">
-                <span className="text-[10px] text-slate-700 dark:text-slate-300 font-bold uppercase tracking-wider">No Requirement</span>
-                <div className="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">35% of Lost</div>
+              <div className="p-3.5 rounded-[10px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                <span className="text-[11px] text-[#667085] dark:text-[#98A2B3] font-medium">
+                  Completed Follow-ups
+                </span>
+                <div className="text-base font-bold text-[#20252E] dark:text-[#F8F8F7] mt-1 tabular-nums">
+                  {summary.completedFollowups || 0}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </Card>
       </div>
     </div>
   );
 };
-

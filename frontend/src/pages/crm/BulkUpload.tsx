@@ -171,28 +171,32 @@ export const BulkUpload: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-6 rounded-3xl shadow-sm">
-        <div>
-          <h1 className="text-xl font-black text-slate-800 dark:text-white flex items-center space-x-2">
-            <FileSpreadsheet className="h-6 w-6 text-primary-600" />
-            <span>Bulk Excel / CSV Lead Import</span>
-          </h1>
-          <p className="text-xs text-slate-500 dark:text-dark-400 mt-1">
-            Import hundreds of leads simultaneously with locked header mapping, row-by-row validation, and duplicate detection.
-          </p>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-5 rounded-xl shadow-clean">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] border border-[#FFC299]/60 dark:border-[#EA580C]/25 flex items-center justify-center flex-shrink-0">
+            <FileSpreadsheet className="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h1 className="text-base font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
+              Bulk Excel / CSV Lead Import
+            </h1>
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+              Import leads simultaneously with column mapping, row validation, and duplicate detection.
+            </p>
+          </div>
         </div>
 
         <button
           onClick={handleDownloadTemplate}
-          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-dark-800 dark:hover:bg-dark-700 text-slate-700 dark:text-dark-200 font-bold text-xs transition"
+          className="inline-flex items-center space-x-2 h-9 px-3.5 rounded-[8px] bg-white hover:bg-[#F8F8F7] dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#F8F8F7] border border-[#E5E5E3] dark:border-[#343B46] font-semibold text-xs transition-colors"
         >
-          <Download className="h-4 w-4 text-primary-500" />
-          <span>Download Standard Template (.CSV)</span>
+          <Download className="h-3.5 w-3.5 text-[#EA580C]" />
+          <span>Download Template (.CSV)</span>
         </button>
       </div>
 
       {/* Workflow Step Tracker */}
-      <div className="grid grid-cols-4 gap-2 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-2 rounded-2xl">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-1.5 rounded-xl">
         {[
           { id: 'upload', name: '1. Select File' },
           { id: 'mapping', name: '2. Column Mapping' },
@@ -201,10 +205,10 @@ export const BulkUpload: React.FC = () => {
         ].map(s => (
           <div
             key={s.id}
-            className={`py-2 px-3 text-center rounded-xl text-xs font-bold transition ${
-              step === s.id 
-                ? 'btn-blue-45 text-white shadow-sm' 
-                : 'text-slate-400 dark:text-dark-500'
+            className={`py-2 px-3 text-center rounded-[8px] text-xs font-semibold transition-colors ${
+              step === s.id
+                ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+                : 'text-[#667085] dark:text-[#98A2B3]'
             }`}
           >
             {s.name}
@@ -214,31 +218,31 @@ export const BulkUpload: React.FC = () => {
 
       {/* STEP 1: UPLOAD BOX */}
       {step === 'upload' && (
-        <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl p-8 shadow-sm">
-          <div className="border-2 border-dashed border-slate-300 dark:border-dark-700 hover:border-primary-500 dark:hover:border-primary-500 rounded-2xl p-12 text-center transition flex flex-col items-center justify-center space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 flex items-center justify-center">
-              <Upload className="h-8 w-8" />
+        <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-6 sm:p-8 shadow-clean">
+          <div className="border-2 border-dashed border-[#E5E5E3] dark:border-[#343B46] hover:border-[#EA580C] dark:hover:border-[#FB923C] rounded-xl p-10 text-center transition-colors flex flex-col items-center justify-center space-y-4">
+            <div className="w-12 h-12 rounded-xl bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center">
+              <Upload className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-sm font-bold text-slate-800 dark:text-white">
-                Drag and drop your Excel / CSV file here, or click to browse
+              <p className="text-sm font-semibold text-[#20252E] dark:text-[#F8F8F7]">
+                Select your Excel or CSV file to upload
               </p>
-              <p className="text-xs text-slate-400 dark:text-dark-500 mt-1">
+              <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-1">
                 Supported formats: .CSV, .XLSX (Max file size: 10MB)
               </p>
             </div>
-            <label className="cursor-pointer px-5 py-2.5 rounded-xl btn-tri-45 font-bold text-xs transition shadow-md active:scale-95">
+            <label className="cursor-pointer inline-flex items-center h-9 px-4 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors">
               Choose File
               <input type="file" accept=".csv, .xlsx" onChange={handleFileChange} className="hidden" />
             </label>
           </div>
 
-          <div className="mt-6 flex items-start space-x-3 p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900/40 text-xs text-blue-700 dark:text-blue-300">
-            <Info className="h-5 w-5 flex-shrink-0 mt-0.5" />
+          <div className="mt-5 flex items-start space-x-3 p-4 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-xs text-[#20252E] dark:text-[#E5E5E3]">
+            <Info className="h-4 w-4 text-[#EA580C] flex-shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold">Required Columns in CSV:</p>
-              <p className="mt-0.5 text-[11px] text-blue-600 dark:text-blue-400">
-                • <strong>Name</strong> (mandatory) • <strong>Phone</strong> (mandatory 10-digit number) • <strong>Email</strong> (optional) • <strong>Source</strong> (Website, WhatsApp, JustDial, IndiaMART, etc.) • <strong>ServiceInterested</strong> • <strong>Notes</strong>
+              <p className="font-semibold">Required Columns in CSV:</p>
+              <p className="mt-0.5 text-[11px] text-[#667085] dark:text-[#98A2B3]">
+                <strong>Name</strong> (mandatory) · <strong>Phone</strong> (mandatory 10-digit number) · <strong>Email</strong> (optional) · <strong>Source</strong> (Website, WhatsApp, JustDial, IndiaMART, etc.) · <strong>ServiceInterested</strong> · <strong>Notes</strong>
               </p>
             </div>
           </div>
@@ -453,20 +457,20 @@ export const BulkUpload: React.FC = () => {
       )}
 
       {/* 30-Day Upload Log History Table */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl p-6 shadow-sm space-y-4">
-        <h2 className="text-sm font-black text-slate-800 dark:text-white flex items-center space-x-2">
-          <Layers className="h-4 w-4 text-primary-500" />
-          <span>Upload Archive & Import History (30-Day Retention)</span>
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-5 shadow-clean space-y-4">
+        <h2 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7] flex items-center space-x-2">
+          <Layers className="h-4 w-4 text-[#EA580C]" />
+          <span>Upload Archive &amp; Import History (30-Day Retention)</span>
         </h2>
 
         {isLoadingLogs ? (
-          <div className="py-8 text-center text-xs text-slate-400">Loading import logs...</div>
+          <div className="py-8 text-center text-xs text-[#667085] dark:text-[#98A2B3]">Loading import logs...</div>
         ) : !importLogs || importLogs.length === 0 ? (
-          <div className="py-8 text-center text-xs text-slate-400">No past uploads found.</div>
+          <div className="py-8 text-center text-xs text-[#667085] dark:text-[#98A2B3]">No past uploads found.</div>
         ) : (
-          <div className="overflow-x-auto border border-slate-200 dark:border-dark-800 rounded-2xl">
-            <table className="w-full text-left text-xs text-slate-600 dark:text-dark-300">
-              <thead className="bg-slate-50 dark:bg-dark-800 text-slate-700 dark:text-white font-bold text-[10px] uppercase tracking-wider">
+          <div className="overflow-x-auto border border-[#E5E5E3] dark:border-[#343B46] rounded-[10px]">
+            <table className="w-full text-left text-xs text-[#667085] dark:text-[#98A2B3]">
+              <thead className="bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] font-semibold text-[11px] uppercase tracking-wider border-b border-[#E5E5E3] dark:border-[#343B46]">
                 <tr>
                   <th className="p-3">Date</th>
                   <th className="p-3">File Name</th>

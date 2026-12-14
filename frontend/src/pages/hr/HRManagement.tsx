@@ -203,56 +203,50 @@ export const HRManagement: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* 1. Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border border-slate-800 p-6 sm:p-8 text-white shadow-xl btn-tri-45">
-        <div className="absolute -right-16 -top-16 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -left-16 -bottom-16 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center space-x-3">
-              <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-[#fe7c02] via-[#0062d1] to-[#028825] shadow-lg">
-                <PhoneCall className="h-6 w-6 text-white" />
-              </div>
-              <div className="flex items-center space-x-2">
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                  HR Calling & Recruitment
+      <div className="rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-5 shadow-clean">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="w-9 h-9 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] border border-[#FFC299]/60 dark:border-[#EA580C]/25 flex items-center justify-center flex-shrink-0">
+              <PhoneCall className="h-4.5 w-4.5" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-lg font-bold tracking-tight text-[#20252E] dark:text-[#F8F8F7]">
+                  HR Calling &amp; Recruitment
                 </h1>
-                <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-[#ECFDF3] text-[#16A34A] border border-[#BBF7D0] dark:bg-[#16A34A]/15 dark:text-[#4ADE80] dark:border-[#16A34A]/30">
                   Calling Only
                 </span>
               </div>
+              <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5 max-w-2xl">
+                Candidate leads pipeline for HR. Dial candidates directly or use Mobile SIM Sync to log calls and talk-time automatically.
+              </p>
             </div>
-            <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Dedicated candidate leads pipeline for HR. Click to call candidates directly or use the Artho Vista Mobile SIM Sync APK to automatically capture phone calls and talk-time duration in real time.
-            </p>
           </div>
 
-          {/* Right Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3">
-            {/* APK Sync Badge & Download */}
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href="/api/download/apk"
               download="ArthoVista-CRM-Sync-v1.0.1-FIXED.apk"
-              className="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 backdrop-blur-sm transition flex items-center space-x-2 shadow-sm"
+              className="h-9 px-3 rounded-[8px] bg-white hover:bg-[#F8F8F7] dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#F8F8F7] font-semibold text-xs border border-[#E5E5E3] dark:border-[#343B46] transition-colors inline-flex items-center gap-1.5"
               title="Download Android Mobile SIM Sync APK"
             >
-              <Smartphone className="h-4 w-4 text-emerald-400" />
+              <Smartphone className="h-3.5 w-3.5 text-[#16A34A]" />
               <span>Mobile Sync APK</span>
-              <Download className="h-3 w-3 text-slate-300" />
+              <Download className="h-3 w-3 text-[#667085]" />
             </a>
 
-            {/* Admin-only Add Lead Button */}
             {isAdmin ? (
               <button
                 onClick={() => setShowAddLeadModal(true)}
-                className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#fe7c02] to-[#0062d1] hover:opacity-95 text-white font-extrabold text-xs shadow-lg shadow-orange-500/20 transition flex items-center space-x-2"
+                className="h-9 px-3.5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors inline-flex items-center gap-1.5"
               >
-                <Plus className="h-4 w-4" />
-                <span>+ Add HR Lead</span>
+                <Plus className="h-3.5 w-3.5" />
+                <span>Add HR Lead</span>
               </button>
             ) : (
-              <div className="px-3.5 py-2 rounded-2xl bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-bold flex items-center space-x-1.5">
-                <CheckCircle className="h-3.5 w-3.5 text-blue-400" />
+              <div className="h-9 px-3 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#667085] dark:text-[#98A2B3] text-xs font-semibold inline-flex items-center gap-1.5">
+                <CheckCircle className="h-3.5 w-3.5 text-[#16A34A]" />
                 <span>Assigned Leads Only</span>
               </div>
             )}
@@ -262,96 +256,95 @@ export const HRManagement: React.FC = () => {
 
       {/* 2. Compact HR Calling KPI Metrics */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 rounded-3xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 shadow-sm flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold text-slate-500 dark:text-dark-400 uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
               Total HR Leads
             </span>
-            <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
+            <div className="w-8 h-8 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#667085] dark:text-[#98A2B3] flex items-center justify-center">
               <Briefcase className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2">
-            <div className="text-2xl font-black text-slate-900 dark:text-white">
+          <div className="mt-3">
+            <div className="text-2xl font-bold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">
               {statsData?.totalLeads ?? displayedLeads.length}
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-dark-400 mt-0.5">Separate Candidate Pipeline</p>
+            <p className="text-[11px] text-[#667085] dark:text-[#98A2B3] mt-0.5">Candidate pipeline</p>
           </div>
         </div>
 
-        <div className="p-4 rounded-3xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 shadow-sm flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold text-slate-500 dark:text-dark-400 uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
               {isAdmin ? 'Assigned to Callers' : 'Assigned to Me'}
             </span>
-            <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
+            <div className="w-8 h-8 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#16A34A] dark:text-[#4ADE80] flex items-center justify-center">
               <PhoneCall className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2">
-            <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
+          <div className="mt-3">
+            <div className="text-2xl font-bold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
               {isAdmin ? (statsData?.totalLeads - (statsData?.unassignedLeads || 0)) || 0 : (statsData?.myAssignedLeads || displayedLeads.length)}
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-dark-400 mt-0.5">
+            <p className="text-[11px] text-[#667085] dark:text-[#98A2B3] mt-0.5">
               {isAdmin ? `${statsData?.unassignedLeads || 0} unassigned` : 'Your calling quota'}
             </p>
           </div>
         </div>
 
-        <div className="p-4 rounded-3xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 shadow-sm flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold text-slate-500 dark:text-dark-400 uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
               Calls Made Today
             </span>
-            <div className="p-2 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400">
+            <div className="w-8 h-8 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 border border-[#FFC299]/60 dark:border-[#EA580C]/30 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center">
               <PhoneOutgoing className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2">
-            <div className="text-2xl font-black text-orange-600 dark:text-orange-400">
+          <div className="mt-3">
+            <div className="text-2xl font-bold text-[#EA580C] dark:text-[#FB923C] tabular-nums">
               {statsData?.callsToday ?? 0}
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-dark-400 mt-0.5">APK & Web Logged</p>
+            <p className="text-[11px] text-[#667085] dark:text-[#98A2B3] mt-0.5">APK &amp; Web logged</p>
           </div>
         </div>
 
-        <div className="p-4 rounded-3xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 shadow-sm flex flex-col justify-between">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] shadow-clean flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold text-slate-500 dark:text-dark-400 uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
               Interviews Scheduled
             </span>
-            <div className="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400">
+            <div className="w-8 h-8 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#20252E] dark:text-[#E5E5E3] flex items-center justify-center">
               <Calendar className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2">
-            <div className="text-2xl font-black text-purple-600 dark:text-purple-400">
+          <div className="mt-3">
+            <div className="text-2xl font-bold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">
               {statsData?.interviewsScheduled ?? 0}
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-dark-400 mt-0.5">Shortlisted Candidates</p>
+            <p className="text-[11px] text-[#667085] dark:text-[#98A2B3] mt-0.5">Shortlisted candidates</p>
           </div>
         </div>
       </div>
 
       {/* 3. Search & Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-dark-900 p-4 rounded-3xl border border-slate-200 dark:border-dark-800 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-[#20252E] p-3.5 rounded-xl border border-[#E5E5E3] dark:border-[#343B46] shadow-clean">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#98A2B3]" />
           <input
             type="text"
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
             placeholder="Search candidate by name, phone, role..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl text-xs bg-slate-50 dark:bg-dark-800 border border-slate-200 dark:border-dark-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full h-9 pl-9 pr-4 rounded-[8px] text-xs bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#20252E] dark:text-[#F8F8F7] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C]"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-dark-800 border border-slate-200 dark:border-dark-700 text-slate-700 dark:text-slate-300 focus:outline-none font-bold"
+            className="h-9 px-3 rounded-[8px] text-xs bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#20252E] dark:text-[#E5E5E3] focus:outline-none font-medium"
           >
             <option value="all">All Candidate Statuses</option>
             <option value="New">New Lead</option>

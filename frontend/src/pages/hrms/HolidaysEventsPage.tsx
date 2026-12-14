@@ -38,12 +38,12 @@ export const HolidaysEventsPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-dark-800 dark:bg-dark-900">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
             Holidays &amp; Events
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-dark-400">
+          <p className="mt-0.5 text-xs text-[#667085] dark:text-[#98A2B3]">
             Official company holiday calendar and upcoming ArthoVista team events.
           </p>
         </div>
@@ -52,7 +52,7 @@ export const HolidaysEventsPage: React.FC = () => {
           aria-label="Select holiday year"
           value={year}
           onChange={(e) => setYear(Number(e.target.value))}
-          className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold dark:border-dark-700 dark:bg-dark-800 dark:text-white"
+          className="h-9 rounded-[8px] border border-[#E5E5E3] bg-[#F8F8F7] px-3 text-xs font-semibold text-[#20252E] dark:border-[#343B46] dark:bg-[#171B22] dark:text-[#F8F8F7]"
         >
           {[year - 1, year, year + 1].map((y) => (
             <option key={y} value={y}>
@@ -68,10 +68,10 @@ export const HolidaysEventsPage: React.FC = () => {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4 dark:border-dark-800 dark:bg-dark-900">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900 dark:text-white">
-            <CalendarDays className="h-4 w-4 text-blue-600" />
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 sm:p-6 shadow-clean space-y-4 dark:border-[#343B46] dark:bg-[#20252E]">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">
+            <CalendarDays className="h-4 w-4 text-[#EA580C]" />
             Company Holidays ({holidays.length})
           </h2>
 
@@ -112,9 +112,9 @@ export const HolidaysEventsPage: React.FC = () => {
           )}
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4 dark:border-dark-800 dark:bg-dark-900">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900 dark:text-white">
-            <PartyPopper className="h-4 w-4 text-emerald-600" />
+        <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 sm:p-6 shadow-clean space-y-4 dark:border-[#343B46] dark:bg-[#20252E]">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">
+            <PartyPopper className="h-4 w-4 text-[#16A34A]" />
             Company Events ({events.length})
           </h2>
 

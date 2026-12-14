@@ -618,50 +618,51 @@ export const OTPipeline: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-16">
       {/* 1. Header Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 btn-tri-45 to-slate-950 border rounded-3xl p-6 md:p-8 text-white shadow-xl">
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-[#fe7c02]/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 right-1/3 -mb-16 w-64 h-64 bg-[#028825]/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center space-x-3">
-              <h1 className="text-2xl md:text-3xl font-black">
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-5 shadow-clean">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
                 OT Pipeline
               </h1>
               {isStrictFinance && (
-                <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold flex items-center space-x-1.5">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#ECFDF3] text-[#16A34A] border border-[#BBF7D0] dark:bg-[#16A34A]/15 dark:text-[#4ADE80] dark:border-[#16A34A]/30 text-[11px] font-semibold inline-flex items-center gap-1.5">
                   <CreditCard className="h-3.5 w-3.5" />
-                  <span>Finance Desk • Billing & Approval Operations</span>
+                  <span>Finance Desk · Billing &amp; Approval</span>
                 </span>
               )}
               {isStrictOperation && (
-                <span className="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40 text-[11px] font-bold flex items-center space-x-1.5">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#FFF1E8] text-[#EA580C] border border-[#FFC299]/70 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/30 text-[11px] font-semibold inline-flex items-center gap-1.5">
                   <Briefcase className="h-3.5 w-3.5" />
-                  <span>Operations Desk • Approved Handover Queue</span>
+                  <span>Operations Desk · Handover Queue</span>
                 </span>
               )}
               {(isAdmin || isManager) && (
-                <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40 text-[11px] font-bold flex items-center space-x-1.5">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#FFF1E8] text-[#EA580C] border border-[#FFC299]/70 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/30 text-[11px] font-semibold inline-flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>Admin & Manager Oversight</span>
+                  <span>Admin &amp; Manager Oversight</span>
                 </span>
               )}
             </div>
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3]">
+              Track operations handovers, approvals, and finance billing checkpoints.
+            </p>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center gap-2">
             <Link
               to="/accounting/quotations"
-              className="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 btn-tri-45 border border-white/20 text-white font-bold text-xs transition flex items-center space-x-2"
+              className="h-9 px-3.5 rounded-[8px] bg-white hover:bg-[#F8F8F7] dark:bg-[#171B22] dark:hover:bg-[#272D37] border border-[#E5E5E3] dark:border-[#343B46] text-[#20252E] dark:text-[#F8F8F7] font-semibold text-xs transition-colors inline-flex items-center gap-1.5"
             >
-              <FileText className="h-4 w-4" />
+              <FileText className="h-3.5 w-3.5 text-[#667085]" />
               <span>All Quotations</span>
             </Link>
             {(isAdmin || isManager) && (
               <Link
                 to="/accounting/quotations/new"
-                className="px-4 py-2.5 rounded-2xl btn-tri-45 font-black text-xs transition shadow-lg flex items-center space-x-2 active:scale-95"
+                className="h-9 px-3.5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors inline-flex items-center gap-1.5"
               >
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-3.5 w-3.5" />
                 <span>New Proposal</span>
               </Link>
             )}
@@ -670,13 +671,12 @@ export const OTPipeline: React.FC = () => {
       </div>
 
       {/* 2. Department Track Switcher Banner */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200/80 dark:border-dark-800 rounded-2xl p-2 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center space-x-2">
-          <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-dark-400 px-3 hidden sm:inline">
-            Department Track:
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-2 shadow-clean flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#667085] dark:text-[#98A2B3] px-2.5 hidden sm:inline">
+            Track
           </span>
-          <div className="flex bg-slate-100/90 dark:bg-dark-950 p-1 rounded-xl border border-slate-200/80 dark:border-dark-800 text-xs font-bold">
-            {/* Unified Pipeline Tab (Admin / Manager only) */}
+          <div className="flex flex-wrap bg-[#F8F8F7] dark:bg-[#171B22] p-1 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] text-xs font-semibold gap-1">
             {(isAdmin || isManager) && (
               <button
                 onClick={() => {
@@ -684,58 +684,56 @@ export const OTPipeline: React.FC = () => {
                   setOpsFilter('all');
                   setFinanceFilter('all');
                 }}
-                className={`px-3.5 py-1.5 rounded-lg transition flex items-center space-x-2 cursor-pointer ${departmentTrack === 'unified'
-                  ? 'btn-blue-45 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                className={`px-3 py-1.5 rounded-[6px] transition-colors flex items-center gap-2 cursor-pointer ${departmentTrack === 'unified'
+                  ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+                  : 'text-[#667085] dark:text-[#98A2B3] hover:text-[#20252E] dark:hover:text-[#F8F8F7]'
                   }`}
               >
                 <GitBranch className="h-3.5 w-3.5" />
                 <span>Unified Pipeline</span>
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${departmentTrack === 'unified' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-dark-800 text-slate-600 dark:text-slate-300'
+                <span className={`px-1.5 py-0.5 rounded text-[10px] tabular-nums ${departmentTrack === 'unified' ? 'bg-white/20 text-white' : 'bg-[#E5E5E3]/70 dark:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3]'
                   }`}>
                   {totalOrdersCount}
                 </span>
               </button>
             )}
 
-            {/* Operations Track Tab (Admin, Manager, or Operation) */}
             {(isAdmin || isManager || isStrictOperation) && (
               <button
                 onClick={() => {
                   setDepartmentTrack('operations');
                   setOpsFilter('all');
                 }}
-                className={`px-3.5 py-1.5 rounded-lg transition flex items-center space-x-2 cursor-pointer ${departmentTrack === 'operations'
-                  ? 'btn-orange-45 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                className={`px-3 py-1.5 rounded-[6px] transition-colors flex items-center gap-2 cursor-pointer ${departmentTrack === 'operations'
+                  ? 'bg-[#EA580C] text-white'
+                  : 'text-[#667085] dark:text-[#98A2B3] hover:text-[#20252E] dark:hover:text-[#F8F8F7]'
                   }`}
               >
                 <Settings2 className="h-3.5 w-3.5" />
                 <span>Operations Track</span>
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${departmentTrack === 'operations' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-dark-800 text-slate-600 dark:text-slate-300'
+                <span className={`px-1.5 py-0.5 rounded text-[10px] tabular-nums ${departmentTrack === 'operations' ? 'bg-white/20 text-white' : 'bg-[#E5E5E3]/70 dark:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3]'
                   }`}>
                   {opsApprovedCount} Approved
                 </span>
               </button>
             )}
 
-            {/* Finance Track Tab (Admin, Manager, or Finance) */}
             {(isAdmin || isManager || isStrictFinance) && (
               <button
                 onClick={() => {
                   setDepartmentTrack('finance');
                   setFinanceFilter('all');
                 }}
-                className={`px-3.5 py-1.5 rounded-lg transition flex items-center space-x-2 cursor-pointer ${departmentTrack === 'finance'
-                  ? 'btn-green-45 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                className={`px-3 py-1.5 rounded-[6px] transition-colors flex items-center gap-2 cursor-pointer ${departmentTrack === 'finance'
+                  ? 'bg-[#16A34A] text-white'
+                  : 'text-[#667085] dark:text-[#98A2B3] hover:text-[#20252E] dark:hover:text-[#F8F8F7]'
                   }`}
               >
                 <CreditCard className="h-3.5 w-3.5" />
                 <span>Finance Track</span>
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${departmentTrack === 'finance' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-dark-800 text-slate-600 dark:text-slate-300'
+                <span className={`px-1.5 py-0.5 rounded text-[10px] tabular-nums ${departmentTrack === 'finance' ? 'bg-white/20 text-white' : 'bg-[#E5E5E3]/70 dark:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3]'
                   }`}>
-                  {finBillingPendingCount > 0 ? `${finBillingPendingCount} Pending Action` : `${rawQuotations.length} Deals`}
+                  {finBillingPendingCount > 0 ? `${finBillingPendingCount} Pending` : `${rawQuotations.length} Deals`}
                 </span>
               </button>
             )}
@@ -744,12 +742,12 @@ export const OTPipeline: React.FC = () => {
 
         {/* View Mode Toggle */}
         <div className="flex items-center space-x-2 ml-auto">
-          <div className="flex bg-slate-100 dark:bg-dark-800 p-1 rounded-xl border border-slate-200 dark:border-dark-700 text-xs">
+          <div className="flex bg-[#F8F8F7] dark:bg-[#171B22] p-1 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] text-xs">
             <button
               onClick={() => setViewMode('list')}
-              className={`p-1.5 rounded-lg transition cursor-pointer ${viewMode === 'list'
-                ? 'bg-white dark:bg-dark-900 text-blue-600 dark:text-blue-400 shadow-sm'
-                : 'text-slate-400 hover:text-slate-700 dark:hover:text-white'
+              className={`p-1.5 rounded-[6px] transition-colors cursor-pointer ${viewMode === 'list'
+                ? 'bg-white dark:bg-[#20252E] text-[#EA580C] dark:text-[#FB923C] shadow-xs'
+                : 'text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7]'
                 }`}
               title="Table List View"
             >

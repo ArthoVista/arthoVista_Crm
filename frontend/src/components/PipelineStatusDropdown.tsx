@@ -124,11 +124,11 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
       id: 'leads',
       status: 'Open',
       label: 'Leads',
-      colorClass: 'text-blue-600 dark:text-blue-400',
-      badgeBg: 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
-      hoverBg: 'hover:bg-blue-50/80 dark:hover:bg-blue-950/30',
-      activeBorder: 'border-blue-500',
-      textColor: 'text-blue-600',
+      colorClass: 'text-[#EA580C] dark:text-[#FB923C]',
+      badgeBg: 'bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] border-[#FFC299]/70 dark:border-[#EA580C]/30',
+      hoverBg: 'hover:bg-[#FFF1E8]/70 dark:hover:bg-[#EA580C]/10',
+      activeBorder: 'border-[#EA580C]',
+      textColor: 'text-[#EA580C]',
       subOptions: [
         {
           id: 'new_leads',
@@ -379,16 +379,16 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
   const currentBadgeTheme = {
     badgeBg:
       rawStatus === 'new'
-        ? 'bg-orange-500/10 text-[#fe7c02] dark:text-orange-400 border border-orange-500/25'
+        ? 'bg-[#FFF1E8] text-[#EA580C] dark:bg-[#EA580C]/15 dark:text-[#FB923C] border-[#FFC299]/70 dark:border-[#EA580C]/30'
         : parentStatus === 'converted'
-          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25'
+          ? 'bg-[#ECFDF3] text-[#16A34A] dark:bg-[#16A34A]/15 dark:text-[#4ADE80] border-[#BBF7D0] dark:border-[#16A34A]/30'
           : parentStatus === 'lost'
-            ? 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/25'
+            ? 'bg-[#FEF2F2] text-[#DC2626] dark:bg-[#DC2626]/15 dark:text-[#F87171] border-[#FECACA] dark:border-[#DC2626]/30'
             : activeSubStage === 'Qualified'
-              ? 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/25'
+              ? 'bg-[#EFF6FF] text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA] border-[#BFDBFE] dark:border-[#2563EB]/30'
               : activeSubStage === 'Proposal Sent'
-                ? 'bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-500/25'
-                : 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25'
+                ? 'bg-[#FFF1E8] text-[#EA580C] dark:bg-[#EA580C]/15 dark:text-[#FB923C] border-[#FFC299]/70 dark:border-[#EA580C]/30'
+                : 'bg-[#F8F8F7] text-[#20252E] dark:bg-[#272D37] dark:text-[#F8F8F7] border-[#E5E5E3] dark:border-[#343B46]'
   };
 
   const activeLabel =
@@ -430,8 +430,8 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
     return (
       <div className="inline-flex items-center">
         <span
-          className={`inline-flex items-center rounded-xl font-black uppercase tracking-wider border select-none ${
-            size === 'md' ? 'px-3.5 py-1.5 text-xs' : 'px-2.5 py-1 text-[10px]'
+          className={`inline-flex items-center rounded-md font-semibold border select-none ${
+            size === 'md' ? 'px-3 py-1 text-xs' : 'px-2 py-0.5 text-[11px]'
           } ${currentBadgeTheme.badgeBg}`}
           title={`Status: ${activeLabel} • Open View Details to change position`}
         >
@@ -449,12 +449,12 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
         type="button"
         disabled={disabled}
         onClick={handleToggle}
-        className={`inline-flex items-center space-x-1.5 rounded-xl font-black uppercase tracking-wider border transition-all shadow-sm ${size === 'md' ? 'px-3.5 py-1.5 text-xs' : 'px-2.5 py-1 text-[10px]'
-          } ${currentBadgeTheme.badgeBg} hover:shadow hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer`}
+        className={`inline-flex items-center space-x-1.5 rounded-md font-semibold border transition-colors ${size === 'md' ? 'px-3 py-1 text-xs' : 'px-2 py-0.5 text-[11px]'
+          } ${currentBadgeTheme.badgeBg} disabled:opacity-50 disabled:pointer-events-none cursor-pointer`}
         title="Click to view & change Pipeline Stage"
       >
         <span className="truncate max-w-[110px]">{activeLabel}</span>
-        <ChevronDown className={`w-3 h-3 transition-transform duration-200 opacity-70 ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-3 h-3 transition-transform duration-150 opacity-75 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {/* 2. Fast 1-Click Advance Forward Button */}
@@ -482,7 +482,7 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
             }
           }}
           title={`Fast Advance: Move to ${nextFastStage.subStage || nextFastStage.status} (Add Handoff Notes)`}
-          className="p-1 rounded-lg bg-slate-100/80 hover:bg-amber-100/90 text-slate-500 hover:text-amber-700 dark:bg-dark-800 dark:hover:bg-amber-950/60 dark:text-dark-400 dark:hover:text-amber-300 border border-slate-200/60 dark:border-dark-700 transition shadow-xs hover:scale-105 active:scale-95 cursor-pointer"
+          className="p-1 rounded-md bg-[#F8F8F7] hover:bg-[#FFF1E8] text-[#667085] hover:text-[#EA580C] dark:bg-[#171B22] dark:hover:bg-[#EA580C]/15 dark:text-[#98A2B3] dark:hover:text-[#FB923C] border border-[#E5E5E3] dark:border-[#343B46] transition-colors cursor-pointer"
         >
           <ChevronRight className="h-3 w-3" />
         </button>
@@ -511,7 +511,7 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
                 left: `${coords.left}px`,
                 width: `${menuWidth}px`
               }}
-              className="pointer-events-auto bg-white/95 dark:bg-dark-900/95 backdrop-blur-md border border-slate-200/90 dark:border-dark-700 rounded-2xl shadow-2xl p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-150 text-xs select-none"
+              className="pointer-events-auto bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl shadow-clean-xl p-1.5 space-y-1 text-xs select-none"
             >
               {/* Main Stages List */}
               <div className="space-y-0.5">
@@ -573,7 +573,7 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
                   width: `${subMenuWidth}px`
                 }}
                 onMouseEnter={() => setHoveredStageId(hoveredStage.id)}
-                className="pointer-events-auto bg-white/95 dark:bg-dark-900/95 backdrop-blur-md border border-slate-200/90 dark:border-dark-700 rounded-2xl shadow-2xl p-2 space-y-1.5 animate-in fade-in slide-in-from-left-2 duration-150 text-xs select-none"
+                className="pointer-events-auto bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl shadow-clean-xl p-1.5 space-y-1 text-xs select-none"
               >
 
                 {/* Sub-options items */}
@@ -598,20 +598,20 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
                       <div
                         key={subOpt.id}
                         onClick={() => handleSelectOption(subOpt)}
-                        className={`group flex items-center justify-between p-2 rounded-xl cursor-pointer transition-all duration-150 border ${isSelected
-                          ? 'bg-primary-50/80 dark:bg-primary-950/40 border-primary-300 dark:border-primary-800/80 shadow-xs'
+                        className={`group flex items-center justify-between p-2 rounded-[8px] cursor-pointer transition-colors border ${isSelected
+                          ? 'bg-[#FFF1E8] dark:bg-[#EA580C]/15 border-[#FFC299]/70 dark:border-[#EA580C]/40'
                           : isInvoiceBlocked
-                            ? 'border-transparent bg-slate-50/50 dark:bg-dark-850/50 hover:bg-rose-50/50 dark:hover:bg-rose-950/20'
-                            : 'border-transparent hover:bg-slate-50 dark:hover:bg-dark-800/80 hover:border-slate-200/80 dark:hover:border-dark-700'
+                            ? 'border-transparent bg-[#F8F8F7] dark:bg-[#171B22] hover:bg-[#FEF2F2] dark:hover:bg-[#DC2626]/10'
+                            : 'border-transparent hover:bg-[#F8F8F7] dark:hover:bg-[#272D37]'
                           }`}
                         title={isInvoiceBlocked ? `Payment due must be ₹0 or less to invoice (Outstanding Due: ₹${effectiveDue.toLocaleString('en-IN')})` : undefined}
                       >
                         <div className="flex items-center space-x-2 min-w-0">
-                          <p className={`text-xs font-bold truncate ${isSelected ? 'text-primary-700 dark:text-primary-300' : isInvoiceBlocked ? 'text-slate-500 dark:text-slate-400' : 'text-slate-800 dark:text-slate-200 group-hover:text-primary-600 dark:group-hover:text-primary-400'}`}>
+                          <p className={`text-xs font-semibold truncate ${isSelected ? 'text-[#EA580C] dark:text-[#FB923C]' : isInvoiceBlocked ? 'text-[#667085] dark:text-[#98A2B3]' : 'text-[#20252E] dark:text-[#E5E5E3] group-hover:text-[#EA580C]'}`}>
                             {subOpt.label}
                           </p>
                           {isInvoiceBlocked && (
-                            <span className="text-[10px] font-bold text-rose-500 bg-rose-50 dark:bg-rose-950/60 px-1.5 py-0.5 rounded border border-rose-200 dark:border-rose-800 shrink-0">
+                            <span className="text-[10px] font-semibold text-[#DC2626] bg-[#FEF2F2] dark:bg-[#DC2626]/15 px-1.5 py-0.5 rounded border border-[#FECACA] dark:border-[#DC2626]/30 shrink-0">
                               Due: ₹{effectiveDue.toLocaleString('en-IN')}
                             </span>
                           )}
@@ -619,7 +619,7 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
 
                         {isSelected && (
                           <div className="ml-2 flex-shrink-0">
-                            <span className="flex items-center justify-center w-4 h-4 rounded-full btn-blue-45 text-white text-[10px] shadow-xs">
+                            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#EA580C] text-white text-[10px]">
                               <Check className="w-2.5 h-2.5 stroke-[3]" />
                             </span>
                           </div>
@@ -729,16 +729,16 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      onSelectStage({
+                      onSelectStage?.({
                         ...nextFastStage,
                         transitionNotes: advanceNotes.trim() || undefined
                       });
                       setShowAdvanceModal(false);
                     }}
-                    className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-black shadow-md shadow-amber-500/20 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+                    className="inline-flex items-center space-x-1.5 h-9 px-4 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    <span>Confirm & Advance</span>
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                    <span>Confirm &amp; Advance</span>
                   </button>
                 </div>
               </div>
@@ -908,10 +908,10 @@ export const PipelineStatusDropdown: React.FC<PipelineStatusDropdownProps> = ({
                     }
                     setShowConversionModal(false);
                   }}
-                  className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white text-xs font-black shadow-md shadow-emerald-500/20 active:scale-95 transition cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 h-9 px-4 rounded-[8px] bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                  <span>Confirm & Convert</span>
+                  <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <span>Confirm &amp; Convert</span>
                 </button>
               </div>
             </div>

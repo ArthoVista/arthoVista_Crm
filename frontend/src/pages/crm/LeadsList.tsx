@@ -586,7 +586,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
     setActiveActionModal(null);
   };
 
-  // STAGE THEME DEFINITIONS: Unified styling across parent pipeline & sub-pipeline
+  // STAGE THEME DEFINITIONS: Unified Graphite + Orange styling with restrained semantic accents
   const STAGE_THEMES: Record<string, {
     name: string;
     activeCard: string;
@@ -598,39 +598,39 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
   }> = {
     all: {
       name: 'Leads',
-      activeCard: 'btn-blue-45 text-white border-blue-500 shadow-md shadow-blue-500/30 ring-2 ring-blue-400/40',
-      activeBadge: 'bg-white/20 text-white backdrop-blur-xs border border-white/25',
-      inactiveBadge: 'bg-slate-200/60 dark:bg-dark-700 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-dark-600/50',
-      subActiveCard: 'btn-blue-45 text-white shadow-xs ring-1 ring-blue-400/30',
-      subInactiveHover: 'hover:border-blue-400/60 dark:hover:border-blue-700 hover:text-blue-600 dark:hover:text-blue-400',
-      buttonClass: 'btn-blue-45 text-white shadow-md'
+      activeCard: 'bg-[#20252E] text-white border-[#20252E] dark:bg-[#EA580C] dark:border-[#EA580C] shadow-clean',
+      activeBadge: 'bg-[#EA580C] text-white dark:bg-white/20 dark:text-white',
+      inactiveBadge: 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46]',
+      subActiveCard: 'bg-[#FFF1E8] text-[#EA580C] border-[#EA580C]/60 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/40',
+      subInactiveHover: 'hover:border-[#D0D5DD] dark:hover:border-[#475467] hover:text-[#20252E] dark:hover:text-[#F8F8F7]',
+      buttonClass: 'bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-xs'
     },
     followup: {
       name: 'Follow-Up',
-      activeCard: 'btn-blue-45 text-white border-blue-500 shadow-md shadow-blue-500/30 ring-2 ring-blue-400/40',
-      activeBadge: 'bg-white/20 text-white backdrop-blur-xs border border-white/25',
-      inactiveBadge: 'bg-slate-200/60 dark:bg-dark-700 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-dark-600/50',
-      subActiveCard: 'btn-blue-45 text-white shadow-xs ring-1 ring-blue-400/30',
-      subInactiveHover: 'hover:border-blue-400/60 dark:hover:border-blue-700 hover:text-blue-600 dark:hover:text-blue-400',
-      buttonClass: 'btn-blue-45 text-white shadow-md'
+      activeCard: 'bg-[#20252E] text-white border-[#20252E] dark:bg-[#EA580C] dark:border-[#EA580C] shadow-clean',
+      activeBadge: 'bg-[#EA580C] text-white dark:bg-white/20 dark:text-white',
+      inactiveBadge: 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46]',
+      subActiveCard: 'bg-[#FFF1E8] text-[#EA580C] border-[#EA580C]/60 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/40',
+      subInactiveHover: 'hover:border-[#D0D5DD] dark:hover:border-[#475467] hover:text-[#20252E] dark:hover:text-[#F8F8F7]',
+      buttonClass: 'bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-xs'
     },
     converted: {
       name: 'Converted',
-      activeCard: 'btn-green-45 text-white border-emerald-500 shadow-md shadow-emerald-500/30 ring-2 ring-emerald-400/40',
-      activeBadge: 'bg-white/20 text-white backdrop-blur-xs border border-white/25',
-      inactiveBadge: 'bg-slate-200/60 dark:bg-dark-700 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-dark-600/50',
-      subActiveCard: 'btn-green-45 text-white shadow-xs ring-1 ring-emerald-400/30',
-      subInactiveHover: 'hover:border-emerald-400/60 dark:hover:border-emerald-700 hover:text-emerald-600 dark:hover:text-emerald-400',
-      buttonClass: 'btn-green-45 text-white shadow-md'
+      activeCard: 'bg-[#20252E] text-white border-[#20252E] dark:bg-[#16A34A] dark:border-[#16A34A] shadow-clean',
+      activeBadge: 'bg-[#16A34A] text-white dark:bg-white/20 dark:text-white',
+      inactiveBadge: 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46]',
+      subActiveCard: 'bg-[#ECFDF3] text-[#16A34A] border-[#16A34A]/50 dark:bg-[#16A34A]/15 dark:text-[#4ADE80] dark:border-[#16A34A]/40',
+      subInactiveHover: 'hover:border-[#BBF7D0] dark:hover:border-[#16A34A]/40 hover:text-[#16A34A] dark:hover:text-[#4ADE80]',
+      buttonClass: 'bg-[#16A34A] hover:bg-[#15803D] text-white shadow-xs'
     },
     lost: {
       name: 'Lost Leads',
-      activeCard: 'bg-gradient-to-br from-rose-500 to-rose-700 text-white border-rose-500 shadow-md shadow-rose-500/30 ring-2 ring-rose-400/40',
-      activeBadge: 'bg-white/20 text-white backdrop-blur-xs border border-white/25',
-      inactiveBadge: 'bg-slate-200/60 dark:bg-dark-700 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-dark-600/50',
-      subActiveCard: 'bg-gradient-to-br from-rose-500 to-rose-700 text-white shadow-xs ring-1 ring-rose-400/30',
-      subInactiveHover: 'hover:border-rose-400/60 dark:hover:border-rose-700 hover:text-rose-600 dark:hover:text-rose-400',
-      buttonClass: 'bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-500/20'
+      activeCard: 'bg-[#20252E] text-white border-[#20252E] dark:bg-[#DC2626] dark:border-[#DC2626] shadow-clean',
+      activeBadge: 'bg-[#DC2626] text-white dark:bg-white/20 dark:text-white',
+      inactiveBadge: 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46]',
+      subActiveCard: 'bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]/50 dark:bg-[#DC2626]/15 dark:text-[#F87171] dark:border-[#DC2626]/40',
+      subInactiveHover: 'hover:border-[#FECACA] dark:hover:border-[#DC2626]/40 hover:text-[#DC2626] dark:hover:text-[#F87171]',
+      buttonClass: 'bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-xs'
     }
   };
 
@@ -741,25 +741,25 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
   return (
     <div className="w-full space-y-5">
       {/* 1. PIPELINE LIFECYCLE FUNNEL & SEGMENTED CONTROLS */}
-      <div className="bg-white/95 dark:bg-dark-900/90 border border-slate-200/80 dark:border-dark-800 rounded-2xl shadow-sm overflow-hidden backdrop-blur-xs">
-        <div className="p-3 sm:p-4 space-y-3.5">
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl shadow-clean overflow-hidden">
+        <div className="p-3.5 sm:p-4 space-y-3">
 
-          {/* Row 1: Pipeline Stage Tabs (Merged 4-tab grid: Leads, Follow-Up, Converted, Lost Leads) */}
-          <div className="w-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-2 sm:gap-2.5">
-            {/* 1. Leads (Merged from My Leads, New Leads & Open Leads) */}
+          {/* Row 1: Pipeline Stage Tabs */}
+          <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {/* 1. Leads */}
             <Link
               to="/crm/leads"
               onClick={() => { setSubFilter('all'); setPage(1); }}
-              className={`group relative flex items-center justify-between p-2.5 sm:px-3 sm:py-2.5 rounded-xl text-xs font-bold transition-colors duration-150 border cursor-pointer ${isLeadsMode
+              className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors border cursor-pointer ${isLeadsMode
                 ? STAGE_THEMES.all.activeCard
-                : 'bg-slate-50/70 hover:bg-white dark:bg-dark-800/60 dark:hover:bg-dark-750 text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-dark-700 hover:border-blue-400/60 dark:hover:border-blue-600/60 hover:text-blue-600 dark:hover:text-blue-400 shadow-2xs'
+                : 'bg-[#F8F8F7] hover:bg-white dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3] border-[#E5E5E3] dark:border-[#343B46] hover:border-[#EA580C]/50'
                 }`}
             >
               <div className="flex items-center space-x-2 truncate">
-                <Users className={`h-4 w-4 shrink-0 transition-colors ${isLeadsMode ? 'text-white' : 'text-blue-500 group-hover:scale-110'}`} />
+                <Users className={`h-4 w-4 shrink-0 ${isLeadsMode ? 'text-[#FB923C] dark:text-white' : 'text-[#EA580C]'}`} />
                 <span className="truncate">Leads</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-full text-xs font-black shrink-0 ml-1.5 transition-colors ${isLeadsMode ? STAGE_THEMES.all.activeBadge : STAGE_THEMES.all.inactiveBadge
+              <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 tabular-nums ${isLeadsMode ? STAGE_THEMES.all.activeBadge : STAGE_THEMES.all.inactiveBadge
                 }`}>
                 {counts.all ?? 0}
               </span>
@@ -768,16 +768,16 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
             {/* 2. Follow-Up */}
             <Link
               to="/crm/followups"
-              className={`group relative flex items-center justify-between p-2.5 sm:px-3 sm:py-2.5 rounded-xl text-xs font-bold transition-colors duration-150 border cursor-pointer ${currentMode === 'followup'
+              className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors border cursor-pointer ${currentMode === 'followup'
                 ? STAGE_THEMES.followup.activeCard
-                : 'bg-slate-50/70 hover:bg-white dark:bg-dark-800/60 dark:hover:bg-dark-750 text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-dark-700 hover:border-blue-400/60 dark:hover:border-blue-600/60 hover:text-blue-600 dark:hover:text-blue-400 shadow-2xs'
+                : 'bg-[#F8F8F7] hover:bg-white dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3] border-[#E5E5E3] dark:border-[#343B46] hover:border-[#EA580C]/50'
                 }`}
             >
               <div className="flex items-center space-x-2 truncate">
-                <Clock className={`h-4 w-4 shrink-0 transition-colors ${currentMode === 'followup' ? 'text-white' : 'text-blue-500 group-hover:scale-110'}`} />
+                <Clock className={`h-4 w-4 shrink-0 ${currentMode === 'followup' ? 'text-[#FB923C] dark:text-white' : 'text-[#EA580C]'}`} />
                 <span className="truncate">Follow-Up</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-full text-xs font-black shrink-0 ml-1.5 transition-colors ${currentMode === 'followup' ? STAGE_THEMES.followup.activeBadge : STAGE_THEMES.followup.inactiveBadge
+              <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 tabular-nums ${currentMode === 'followup' ? STAGE_THEMES.followup.activeBadge : STAGE_THEMES.followup.inactiveBadge
                 }`}>
                 {followupTotalCount}
               </span>
@@ -786,16 +786,16 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
             {/* 3. Converted */}
             <Link
               to="/crm/converted-leads"
-              className={`group relative flex items-center justify-between p-2.5 sm:px-3 sm:py-2.5 rounded-xl text-xs font-bold transition-colors duration-150 border cursor-pointer ${currentMode === 'converted'
+              className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors border cursor-pointer ${currentMode === 'converted'
                 ? STAGE_THEMES.converted.activeCard
-                : 'bg-slate-50/70 hover:bg-white dark:bg-dark-800/60 dark:hover:bg-dark-750 text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-dark-700 hover:border-emerald-400/60 dark:hover:border-emerald-600/60 hover:text-emerald-600 dark:hover:text-emerald-400 shadow-2xs'
+                : 'bg-[#F8F8F7] hover:bg-white dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3] border-[#E5E5E3] dark:border-[#343B46] hover:border-[#16A34A]/50'
                 }`}
             >
               <div className="flex items-center space-x-2 truncate">
-                <Trophy className={`h-4 w-4 shrink-0 transition-colors ${currentMode === 'converted' ? 'text-white' : 'text-[#028825] group-hover:scale-110'}`} />
+                <Trophy className={`h-4 w-4 shrink-0 ${currentMode === 'converted' ? 'text-[#4ADE80] dark:text-white' : 'text-[#16A34A]'}`} />
                 <span className="truncate">Converted</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-full text-xs font-black shrink-0 ml-1.5 transition-colors ${currentMode === 'converted' ? STAGE_THEMES.converted.activeBadge : STAGE_THEMES.converted.inactiveBadge
+              <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 tabular-nums ${currentMode === 'converted' ? STAGE_THEMES.converted.activeBadge : STAGE_THEMES.converted.inactiveBadge
                 }`}>
                 {counts.converted ?? 0}
               </span>
@@ -804,16 +804,16 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
             {/* 4. Lost Leads */}
             <Link
               to="/crm/lost-leads"
-              className={`group relative flex items-center justify-between p-2.5 sm:px-3 sm:py-2.5 rounded-xl text-xs font-bold transition-colors duration-150 border cursor-pointer ${currentMode === 'lost'
+              className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors border cursor-pointer ${currentMode === 'lost'
                 ? STAGE_THEMES.lost.activeCard
-                : 'bg-slate-50/70 hover:bg-white dark:bg-dark-800/60 dark:hover:bg-dark-750 text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-dark-700 hover:border-rose-400/60 dark:hover:border-rose-600/60 hover:text-rose-600 dark:hover:text-rose-400 shadow-2xs'
+                : 'bg-[#F8F8F7] hover:bg-white dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3] border-[#E5E5E3] dark:border-[#343B46] hover:border-[#DC2626]/50'
                 }`}
             >
               <div className="flex items-center space-x-2 truncate">
-                <XCircle className={`h-4 w-4 shrink-0 transition-colors ${currentMode === 'lost' ? 'text-white' : 'text-rose-500 group-hover:scale-110'}`} />
+                <XCircle className={`h-4 w-4 shrink-0 ${currentMode === 'lost' ? 'text-[#FCA5A5] dark:text-white' : 'text-[#DC2626]'}`} />
                 <span className="truncate">Lost Leads</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-full text-xs font-black shrink-0 ml-1.5 transition-colors ${currentMode === 'lost' ? STAGE_THEMES.lost.activeBadge : STAGE_THEMES.lost.inactiveBadge
+              <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 tabular-nums ${currentMode === 'lost' ? STAGE_THEMES.lost.activeBadge : STAGE_THEMES.lost.inactiveBadge
                 }`}>
                 {counts.lost ?? 0}
               </span>
@@ -1107,16 +1107,16 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
       </div>
 
       {/* 3. Search & Filters Bar */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-3.5 rounded-3xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-3.5 rounded-xl shadow-clean flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 w-full">
-          <Search className="h-4 w-4 absolute left-3.5 top-3 text-slate-400" />
+          <Search className="h-4 w-4 absolute left-3 top-2.5 text-[#98A2B3]" />
           <input
             type="text"
-            placeholder="Search by name, company, phone (e.g. 9876543210), email..."
+            placeholder="Search by name, company, phone, email..."
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-dark-700 bg-slate-50 dark:bg-dark-800 text-xs text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full h-9 pl-9 pr-4 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-[#F8F8F7] dark:bg-[#171B22] text-xs text-[#20252E] dark:text-[#F8F8F7] outline-none focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] transition-colors"
           />
         </div>
 
@@ -1125,7 +1125,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
           <select
             value={sourceFilter}
             onChange={(e) => { setSourceFilter(e.target.value); setPage(1); }}
-            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-dark-700 bg-slate-50 dark:bg-dark-800 text-xs font-semibold text-slate-700 dark:text-dark-200 outline-none cursor-pointer"
+            className="w-full h-9 px-3 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-[#F8F8F7] dark:bg-[#171B22] text-xs font-medium text-[#20252E] dark:text-[#E5E5E3] outline-none focus:border-[#EA580C] cursor-pointer"
           >
             <option value="">All Sources</option>
             <option value="Website">Website</option>
@@ -1146,7 +1146,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
             <select
               value={employeeFilter}
               onChange={(e) => { setEmployeeFilter(e.target.value); setPage(1); }}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-dark-700 bg-slate-50 dark:bg-dark-800 text-xs font-semibold text-slate-700 dark:text-dark-200 outline-none cursor-pointer"
+              className="w-full h-9 px-3 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-[#F8F8F7] dark:bg-[#171B22] text-xs font-medium text-[#20252E] dark:text-[#E5E5E3] outline-none focus:border-[#EA580C] cursor-pointer"
             >
               <option value="">All Team Members</option>
               {(employeesData || []).map((r: any) => (
@@ -1161,11 +1161,11 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
         {/* Page Size Selector & Add Lead Action */}
         <div className="flex items-center space-x-2.5 flex-shrink-0">
           <div className="flex items-center space-x-1.5">
-            <span className="text-[10px] text-slate-400 font-bold uppercase">ROWS:</span>
+            <span className="text-[10px] text-[#667085] dark:text-[#98A2B3] font-semibold uppercase">Rows</span>
             <select
               value={limit}
               onChange={(e) => { setLimit(Number(e.target.value)); setPage(1); }}
-              className="px-2 py-1 rounded-lg border border-slate-200 dark:border-dark-700 bg-slate-50 dark:bg-dark-800 text-xs font-bold outline-none cursor-pointer"
+              className="h-9 px-2.5 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-[#F8F8F7] dark:bg-[#171B22] text-xs font-semibold outline-none cursor-pointer"
             >
               <option value={25}>25 / page</option>
               <option value={50}>50 / page</option>
@@ -1179,7 +1179,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                 resetNewLeadForm();
                 setShowAddModal(true);
               }}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl btn-tri-45 font-bold text-xs shadow-sm hover:shadow transition active:scale-95 cursor-pointer"
+              className="inline-flex items-center space-x-1.5 h-9 px-3.5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs shadow-xs transition-colors cursor-pointer"
               title="Add New Lead"
             >
               <Plus className="h-3.5 w-3.5" />
@@ -1191,21 +1191,21 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
 
       {/* 4. Multi-Select Bulk Actions Floating Banner (Admins & Managers only) */}
       {isManager && selectedLeads.length > 0 && (
-        <div className="p-1 rounded-2xl bg-slate-900 text-white flex items-center justify-between shadow-xl animate-fade-in">
-          <div className="flex items-center space-x-3 text-xs font-bold">
-            <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#fe7c02] via-[#0062d1] to-[#028825] flex items-center justify-center text-xs text-white font-black shadow-xs">
+        <div className="px-4 py-2.5 rounded-xl bg-[#20252E] dark:bg-[#171B22] border border-[#343B46] text-white flex flex-wrap items-center justify-between gap-2 shadow-clean-lg">
+          <div className="flex items-center space-x-2.5 text-xs font-semibold">
+            <span className="px-2 py-0.5 rounded-md bg-[#EA580C] text-white font-bold tabular-nums">
               {selectedLeads.length}
             </span>
-            <span>Leads Selected</span>
+            <span>Lead(s) selected</span>
           </div>
 
           <div className="flex items-center space-x-2">
             <button
               onClick={() => setBulkAssignModal(true)}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl btn-tri-45 text-xs font-bold transition active:scale-95"
+              className="inline-flex items-center space-x-1.5 h-8 px-3 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors"
             >
               <ArrowRightLeft className="h-3.5 w-3.5" />
-              <span>Assign To...</span>
+              <span>Assign To</span>
             </button>
 
             <button
@@ -1213,7 +1213,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                 const tag = prompt('Enter tag to add (e.g. "High Intent", "VIP"):');
                 if (tag) bulkActionMutation.mutate({ action: 'add_tag', tag });
               }}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold transition"
+              className="inline-flex items-center space-x-1.5 h-8 px-3 rounded-[8px] bg-[#343B46] hover:bg-[#475467] text-xs font-semibold transition-colors"
             >
               <Tag className="h-3.5 w-3.5" />
               <span>Add Tag</span>
@@ -1225,7 +1225,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                   bulkActionMutation.mutate({ action: 'delete' });
                 }
               }}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-red-600/80 hover:bg-red-600 text-xs font-bold transition"
+              className="inline-flex items-center space-x-1.5 h-8 px-3 rounded-[8px] bg-[#DC2626] hover:bg-[#B91C1C] text-xs font-semibold transition-colors"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Delete</span>
@@ -1233,7 +1233,8 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
 
             <button
               onClick={() => setSelectedLeads([])}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white"
+              className="p-1.5 rounded-[8px] text-[#98A2B3] hover:text-white"
+              aria-label="Clear selection"
             >
               <X className="h-4 w-4" />
             </button>
@@ -1242,109 +1243,110 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
       )}
 
       {/* 5. Main Leads Table (with Skeleton Loaders) */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl p-3.5 sm:p-5 shadow-sm">
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-4 sm:p-5 shadow-clean">
         {isLoading ? (
-          /* SKELETON LOADER ROWS */
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {[...Array(6)].map((_, idx) => (
-              <div key={idx} className="h-12 bg-slate-100 dark:bg-dark-800/60 rounded-xl animate-pulse flex items-center justify-between px-4">
-                <div className="h-4 w-32 bg-slate-200 dark:bg-dark-700 rounded"></div>
-                <div className="h-4 w-24 bg-slate-200 dark:bg-dark-700 rounded"></div>
-                <div className="h-4 w-28 bg-slate-200 dark:bg-dark-700 rounded"></div>
-                <div className="h-4 w-20 bg-slate-200 dark:bg-dark-700 rounded"></div>
+              <div key={idx} className="h-12 bg-[#F8F8F7] dark:bg-[#171B22] rounded-[8px] animate-pulse flex items-center justify-between px-4">
+                <div className="h-3.5 w-32 bg-[#E5E5E3] dark:bg-[#343B46] rounded"></div>
+                <div className="h-3.5 w-24 bg-[#E5E5E3] dark:bg-[#343B46] rounded"></div>
+                <div className="h-3.5 w-28 bg-[#E5E5E3] dark:bg-[#343B46] rounded"></div>
+                <div className="h-3.5 w-20 bg-[#E5E5E3] dark:bg-[#343B46] rounded"></div>
               </div>
             ))}
           </div>
         ) : filteredLeads.length === 0 ? (
-          <div className="py-16 text-center space-y-3">
-            <Users className="h-12 w-12 text-slate-300 dark:text-dark-600 mx-auto" />
-            <p className="text-base font-bold text-slate-800 dark:text-white">No Leads Found</p>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
-              No lead records match your active subpipeline or filter criteria.
+          <div className="py-14 text-center space-y-3">
+            <div className="w-11 h-11 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#667085] flex items-center justify-center mx-auto">
+              <Users className="h-5 w-5" />
+            </div>
+            <p className="text-sm font-semibold text-[#20252E] dark:text-[#F8F8F7]">No Leads Found</p>
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] max-w-sm mx-auto">
+              No lead records match your active pipeline or filter criteria.
             </p>
             {isManager && (
               <button
                 onClick={() => { resetNewLeadForm(); setShowAddModal(true); }}
-                className={`inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl ${currentTheme.buttonClass} font-bold text-xs`}
+                className="inline-flex items-center space-x-1.5 h-9 px-4 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-3.5 w-3.5" />
                 <span>Add First Lead</span>
               </button>
             )}
           </div>
         ) : (
-          <div className="overflow-x-auto border border-slate-200 dark:border-dark-800 rounded-2xl">
-            <table className="w-full text-left text-xs text-slate-600 dark:text-dark-300">
-              <thead className="bg-slate-50 dark:bg-dark-800 text-slate-700 dark:text-white font-bold text-[10px] uppercase tracking-wider border-b border-slate-200/80 dark:border-dark-700">
+          <div className="overflow-x-auto border border-[#E5E5E3] dark:border-[#343B46] rounded-[10px]">
+            <table className="w-full text-left text-xs text-[#667085] dark:text-[#98A2B3]">
+              <thead className="bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] font-semibold text-[11px] uppercase tracking-wider border-b border-[#E5E5E3] dark:border-[#343B46]">
                 <tr>
                   {isManager && (
-                    <th className="px-3 py-2.5 w-8 whitespace-nowrap">
+                    <th className="px-3 py-3 w-8 whitespace-nowrap">
                       <input
                         type="checkbox"
                         onChange={handleSelectAll}
                         checked={selectedLeads.length === filteredLeads.length && filteredLeads.length > 0}
-                        className="rounded text-primary-600 outline-none"
+                        className="rounded border-[#E5E5E3] accent-[#EA580C] outline-none"
                       />
                     </th>
                   )}
-                  <th className="px-2.5 py-2.5 whitespace-nowrap">LEAD ID</th>
-                  <th className="px-2.5 py-2.5 whitespace-nowrap">LEAD DETAILS</th>
-                  <th className="px-2.5 py-2.5 whitespace-nowrap">CONTACT</th>
-                  <th className="px-2.5 py-2.5 whitespace-nowrap">SOURCE</th>
-                  <th className="px-2.5 py-2.5 whitespace-nowrap">STATUS</th>
+                  <th className="px-3 py-3 whitespace-nowrap">Lead ID</th>
+                  <th className="px-3 py-3 whitespace-nowrap">Lead Details</th>
+                  <th className="px-3 py-3 whitespace-nowrap">Contact</th>
+                  <th className="px-3 py-3 whitespace-nowrap">Source</th>
+                  <th className="px-3 py-3 whitespace-nowrap">Status</th>
                   {showPaymentColumns && (
                     <>
-                      <th className="px-2.5 py-2.5 whitespace-nowrap text-amber-600 dark:text-amber-400">PAYMENT EXPECTED</th>
-                      <th className="px-2.5 py-2.5 whitespace-nowrap text-emerald-600 dark:text-emerald-400">COMPLETED</th>
-                      <th className="px-2.5 py-2.5 whitespace-nowrap text-rose-600 dark:text-rose-400">DUE</th>
+                      <th className="px-3 py-3 whitespace-nowrap">Expected</th>
+                      <th className="px-3 py-3 whitespace-nowrap">Paid</th>
+                      <th className="px-3 py-3 whitespace-nowrap">Due</th>
                     </>
                   )}
-                  <th className="px-2.5 py-2.5 whitespace-nowrap">NEXT FOLLOW-UP</th>
-                  <th className="px-2.5 py-2.5 whitespace-nowrap text-center">ELIGIBILITY</th>
-                  <th className={`px-2.5 py-2.5 whitespace-nowrap ${currentMode === 'converted' ? 'text-center w-14' : 'text-right'}`}>ACTIONS</th>
+                  <th className="px-3 py-3 whitespace-nowrap">Next Follow-Up</th>
+                  <th className="px-3 py-3 whitespace-nowrap text-center">Eligibility</th>
+                  <th className={`px-3 py-3 whitespace-nowrap ${currentMode === 'converted' ? 'text-center w-14' : 'text-right'}`}>Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
+              <tbody className="divide-y divide-[#E5E5E3] dark:divide-[#343B46]">
                 {filteredLeads.map((lead: any) => (
-                  <tr key={lead._id} className="hover:bg-slate-50/60 dark:hover:bg-dark-800/30 transition">
+                  <tr key={lead._id} className="hover:bg-[#F8F8F7]/80 dark:hover:bg-[#272D37]/50 transition-colors">
                     {isManager && (
-                      <td className="px-3 py-2.5 whitespace-nowrap">
+                      <td className="px-3 py-3 whitespace-nowrap">
                         <input
                           type="checkbox"
                           checked={selectedLeads.includes(lead._id)}
                           onChange={() => handleToggleSelect(lead._id)}
-                          className="rounded text-primary-600 outline-none"
+                          className="rounded border-[#E5E5E3] accent-[#EA580C] outline-none"
                         />
                       </td>
                     )}
-                    <td className="px-3 py-2.5 font-mono font-bold text-blue-600 dark:text-blue-400 whitespace-nowrap">
+                    <td className="px-3 py-3 font-mono font-semibold text-[#EA580C] dark:text-[#FB923C] whitespace-nowrap">
                       <Link to={`/crm/leads/${lead._id}`} className="hover:underline">
                         {lead.leadId}
                       </Link>
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className="px-3 py-3">
                       <div className="flex items-center space-x-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-black text-xs flex items-center justify-center shrink-0 border border-blue-200/60 dark:border-blue-800/40">
+                        <div className="w-7 h-7 rounded-[7px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] font-semibold text-[11px] flex items-center justify-center shrink-0 border border-[#FFC299]/60 dark:border-[#EA580C]/30">
                           {(lead.name || 'L').split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <Link to={`/crm/leads/${lead._id}`} className="font-bold text-slate-800 dark:text-white hover:text-blue-600 block truncate max-w-[150px]">
+                          <Link to={`/crm/leads/${lead._id}`} className="font-semibold text-[#20252E] dark:text-[#F8F8F7] hover:text-[#EA580C] block truncate max-w-[160px]">
                             {lead.name}
                           </Link>
-                          <span className="text-[11px] text-slate-400 block truncate max-w-[150px]">{lead.company || '—'}</span>
+                          <span className="text-[11px] text-[#667085] dark:text-[#98A2B3] block truncate max-w-[160px]">{lead.company || '—'}</span>
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 space-y-0.5 font-mono whitespace-nowrap">
-                      <p className="font-semibold text-slate-700 dark:text-dark-200 text-xs">{lead.phone}</p>
-                      {lead.email && <p className="text-[10px] text-slate-400 truncate max-w-[130px]">{lead.email}</p>}
+                    <td className="px-3 py-3 space-y-0.5 font-mono whitespace-nowrap">
+                      <p className="font-medium text-[#20252E] dark:text-[#E5E5E3] text-xs">{lead.phone}</p>
+                      {lead.email && <p className="text-[11px] text-[#667085] dark:text-[#98A2B3] truncate max-w-[140px]">{lead.email}</p>}
                     </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap">
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-dark-800 font-bold text-[10px] text-slate-600 dark:text-slate-300">
+                    <td className="px-3 py-3 whitespace-nowrap">
+                      <span className="px-2 py-0.5 rounded-md bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] font-medium text-[11px] text-[#20252E] dark:text-[#E5E5E3]">
                         {lead.source}
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap">
+                    <td className="px-3 py-3 whitespace-nowrap">
                       <PipelineStatusDropdown
                         leadId={lead._id}
                         currentStatus={lead.status || 'New'}
@@ -1369,21 +1371,21 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                     </td>
                     {showPaymentColumns && (
                       <>
-                        <td className="px-3 py-2.5 whitespace-nowrap font-mono font-semibold text-slate-800 dark:text-slate-200">
+                        <td className="px-3 py-3 whitespace-nowrap font-mono font-semibold text-[#20252E] dark:text-[#F8F8F7]">
                           {lead.paymentExpected !== undefined && lead.paymentExpected !== null && Number(lead.paymentExpected) > 0 ? (
                             <span>₹{Number(lead.paymentExpected).toLocaleString('en-IN')}</span>
                           ) : (
-                            <span className="text-slate-400">—</span>
+                            <span className="text-[#98A2B3]">—</span>
                           )}
                         </td>
-                        <td className="px-3 py-2.5 whitespace-nowrap font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                        <td className="px-3 py-3 whitespace-nowrap font-mono font-semibold text-[#16A34A] dark:text-[#4ADE80]">
                           {lead.paymentReceived !== undefined && lead.paymentReceived !== null && Number(lead.paymentReceived) > 0 ? (
                             <span>₹{Number(lead.paymentReceived).toLocaleString('en-IN')}</span>
                           ) : (
-                            <span className="text-slate-400 font-normal">₹0</span>
+                            <span className="text-[#98A2B3] font-normal">₹0</span>
                           )}
                         </td>
-                        <td className="px-3 py-2.5 whitespace-nowrap font-mono font-bold">
+                        <td className="px-3 py-3 whitespace-nowrap font-mono font-semibold">
                           {(() => {
                             const expected = Number(lead.paymentExpected || 0);
                             const received = Number(lead.paymentReceived || 0);
@@ -1391,26 +1393,26 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                               ? Number(lead.paymentDue)
                               : Math.max(0, expected - received);
                             if (due <= 0 && expected > 0) {
-                              return <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Paid in Full</span>;
+                              return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#ECFDF3] text-[#16A34A] border border-[#BBF7D0] dark:bg-[#16A34A]/15 dark:text-[#4ADE80] dark:border-[#16A34A]/30">Paid in Full</span>;
                             }
                             return due > 0 ? (
-                              <span className="text-rose-600 dark:text-rose-400">₹{due.toLocaleString('en-IN')}</span>
+                              <span className="text-[#DC2626] dark:text-[#F87171]">₹{due.toLocaleString('en-IN')}</span>
                             ) : (
-                              <span className="text-slate-400 font-normal">—</span>
+                              <span className="text-[#98A2B3] font-normal">—</span>
                             );
                           })()}
                         </td>
                       </>
                     )}
-                    <td className="px-3 py-2.5 whitespace-nowrap">
+                    <td className="px-3 py-3 whitespace-nowrap">
                       {lead.nextFollowUp ? (
                         <button
                           type="button"
                           onClick={() => handleOpenScheduleModal(lead)}
                           title="Click to reschedule Follow-up"
-                          className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:bg-amber-900/60 border border-amber-200/80 dark:border-amber-800/80 transition hover:scale-105 active:scale-95 shadow-xs cursor-pointer"
+                          className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#FFF1E8] hover:bg-[#FFE0CC] text-[#EA580C] dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:hover:bg-[#EA580C]/25 border border-[#FFC299]/70 dark:border-[#EA580C]/30 transition-colors cursor-pointer"
                         >
-                          <Clock className="w-3 h-3 text-amber-500" />
+                          <Clock className="w-3 h-3" />
                           <span>{new Date(lead.nextFollowUp).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}</span>
                         </button>
                       ) : (lead.status === 'Open' || currentMode === 'open') ? (
@@ -1418,39 +1420,39 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                           type="button"
                           onClick={() => handleOpenScheduleModal(lead)}
                           title="Click to schedule Follow-up date & time"
-                          className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-xl text-[11px] font-medium text-slate-400 dark:text-dark-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-950/40 border border-dashed border-slate-200 dark:border-dark-700 hover:border-primary-300 transition cursor-pointer"
+                          className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-md text-[11px] font-medium text-[#667085] dark:text-[#98A2B3] hover:text-[#EA580C] hover:bg-[#FFF1E8]/60 dark:hover:bg-[#EA580C]/10 border border-dashed border-[#E5E5E3] dark:border-[#343B46] hover:border-[#EA580C]/50 transition-colors cursor-pointer"
                         >
-                          <Plus className="w-3 h-3 text-slate-400 group-hover:text-primary-500" />
+                          <Plus className="w-3 h-3" />
                           <span>Set Follow-up</span>
                         </button>
                       ) : (
-                        <span className="text-slate-300 dark:text-dark-600 text-xs font-semibold pl-2">—</span>
+                        <span className="text-[#98A2B3] text-xs pl-2">—</span>
                       )}
                     </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap text-center">
+                    <td className="px-3 py-3 whitespace-nowrap text-center">
                       {hasEligibilityData(lead) ? (
                         <button
                           type="button"
                           onClick={() => handleOpenEligibilityModal(lead)}
                           title="View Eligibility Assessment Details"
-                          className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/60 font-bold text-[11px] transition hover:scale-105 active:scale-95 shadow-xs cursor-pointer"
+                          className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-md bg-[#F8F8F7] hover:bg-[#FFF1E8] text-[#20252E] hover:text-[#EA580C] dark:bg-[#171B22] dark:text-[#E5E5E3] dark:hover:text-[#FB923C] border border-[#E5E5E3] dark:border-[#343B46] font-semibold text-[11px] transition-colors cursor-pointer"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View</span>
                         </button>
                       ) : (
-                        <span className="text-slate-300 dark:text-dark-600 text-xs font-semibold">—</span>
+                        <span className="text-[#98A2B3] text-xs">—</span>
                       )}
                     </td>
-                    <td className={`px-2.5 py-2 whitespace-nowrap ${currentMode === 'converted' ? 'text-center' : 'text-right'}`}>
+                    <td className={`px-3 py-3 whitespace-nowrap ${currentMode === 'converted' ? 'text-center' : 'text-right'}`}>
                       <div className={`inline-flex items-center ${currentMode === 'converted' ? 'justify-center' : 'justify-end'} space-x-1`}>
                         {currentMode !== 'converted' && (
                           <>
                             <button
                               type="button"
                               onClick={() => handleOpenCallModal(lead)}
-                              title="Call Lead & Log Outcome (No Answer, Busy, etc.)"
-                              className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition hover:scale-105 active:scale-95 shadow-xs"
+                              title="Call Lead & Log Outcome"
+                              className="p-1.5 rounded-[7px] bg-[#F8F8F7] text-[#20252E] hover:bg-[#FFF1E8] hover:text-[#EA580C] dark:bg-[#171B22] dark:text-[#E5E5E3] dark:hover:bg-[#EA580C]/15 dark:hover:text-[#FB923C] border border-[#E5E5E3] dark:border-[#343B46] transition-colors"
                             >
                               <Phone className="h-3.5 w-3.5" />
                             </button>
@@ -1458,7 +1460,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                               type="button"
                               onClick={() => handleOpenWhatsAppModal(lead)}
                               title="Send WhatsApp"
-                              className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 hover:bg-emerald-100 transition hover:scale-105 active:scale-95 shadow-xs"
+                              className="p-1.5 rounded-[7px] bg-[#F8F8F7] text-[#16A34A] hover:bg-[#ECFDF3] dark:bg-[#171B22] dark:text-[#4ADE80] dark:hover:bg-[#16A34A]/15 border border-[#E5E5E3] dark:border-[#343B46] transition-colors"
                             >
                               <MessageSquare className="h-3.5 w-3.5" />
                             </button>
@@ -1466,7 +1468,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                               type="button"
                               onClick={() => handleOpenEmailModal(lead)}
                               title="Send Email"
-                              className="p-1.5 rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400 hover:bg-blue-100 transition hover:scale-105 active:scale-95 shadow-xs"
+                              className="p-1.5 rounded-[7px] bg-[#F8F8F7] text-[#2563EB] hover:bg-[#EFF6FF] dark:bg-[#171B22] dark:text-[#60A5FA] dark:hover:bg-[#2563EB]/15 border border-[#E5E5E3] dark:border-[#343B46] transition-colors"
                             >
                               <Mail className="h-3.5 w-3.5" />
                             </button>
@@ -1475,7 +1477,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                         <Link
                           to={`/crm/leads/${lead._id}`}
                           title="View Lead Details"
-                          className="p-1.5 rounded-lg bg-slate-100 text-slate-600 dark:bg-dark-800 dark:text-slate-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950/40 dark:hover:text-blue-400 transition hover:scale-105 active:scale-95 shadow-xs"
+                          className="p-1.5 rounded-[7px] bg-[#F8F8F7] text-[#667085] hover:text-[#20252E] hover:bg-[#F1F1EF] dark:bg-[#171B22] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7] border border-[#E5E5E3] dark:border-[#343B46] transition-colors"
                         >
                           <Eye className="h-3.5 w-3.5" />
                         </Link>
@@ -1488,7 +1490,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                               }
                             }}
                             title="Delete Lead"
-                            className="p-1.5 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition hover:scale-105 active:scale-95 shadow-xs cursor-pointer"
+                            className="p-1.5 rounded-[7px] bg-[#F8F8F7] text-[#DC2626] hover:bg-[#FEF2F2] dark:bg-[#171B22] dark:text-[#F87171] dark:hover:bg-[#DC2626]/15 border border-[#E5E5E3] dark:border-[#343B46] transition-colors cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -1504,22 +1506,22 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
 
         {/* Pagination Footer */}
         {pagination.pages > 1 && (
-          <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-dark-800 text-xs">
-            <p className="text-slate-400">
-              Showing page {pagination.page} of {pagination.pages} ({pagination.total} total leads)
+          <div className="flex items-center justify-between pt-4 mt-4 border-t border-[#E5E5E3] dark:border-[#343B46] text-xs">
+            <p className="text-[#667085] dark:text-[#98A2B3]">
+              Page <span className="font-semibold text-[#20252E] dark:text-[#F8F8F7]">{pagination.page}</span> of <span className="font-semibold text-[#20252E] dark:text-[#F8F8F7]">{pagination.pages}</span> ({pagination.total} total leads)
             </p>
             <div className="flex items-center space-x-2">
               <button
                 disabled={page <= 1}
                 onClick={() => setPage(p => Math.max(1, p - 1))}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-dark-700 text-slate-600 dark:text-dark-300 disabled:opacity-40"
+                className="h-8 px-3 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-white dark:bg-[#171B22] text-[#20252E] dark:text-[#F8F8F7] font-medium hover:bg-[#F8F8F7] disabled:opacity-40"
               >
                 Previous
               </button>
               <button
                 disabled={page >= pagination.pages}
                 onClick={() => setPage(p => Math.min(pagination.pages, p + 1))}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-dark-700 text-slate-600 dark:text-dark-300 disabled:opacity-40"
+                className="h-8 px-3 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-white dark:bg-[#171B22] text-[#20252E] dark:text-[#F8F8F7] font-medium hover:bg-[#F8F8F7] disabled:opacity-40"
               >
                 Next
               </button>
@@ -1530,12 +1532,12 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
 
       {/* 6. Quick-Add Lead Modal (with Duplicate Detection) */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-dark-800 pb-3">
-              <h3 className="text-base font-black text-slate-800 dark:text-white">Quick-Add Single Lead</h3>
-              <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-600">
-                <X className="h-5 w-5" />
+        <div className="fixed inset-0 z-50 bg-[#171B22]/60 flex items-center justify-center p-4 backdrop-blur-[2px]">
+          <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl max-w-lg w-full p-6 shadow-clean-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E3] dark:border-[#343B46] pb-3">
+              <h3 className="text-base font-bold text-[#20252E] dark:text-[#F8F8F7]">Add New Lead</h3>
+              <button onClick={() => setShowAddModal(false)} className="p-1 rounded-lg text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7]">
+                <X className="h-4 w-4" />
               </button>
             </div>
 
@@ -1714,18 +1716,18 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                 />
               </div>
 
-              <div className="flex justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-dark-800">
+              <div className="flex justify-end space-x-2 pt-3 border-t border-[#E5E5E3] dark:border-[#343B46]">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 dark:text-dark-300 font-bold"
+                  className="h-9 px-4 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] text-[#20252E] dark:text-[#E5E5E3] hover:bg-[#F8F8F7] dark:hover:bg-[#272D37] font-semibold text-xs transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={createLeadMutation.isPending}
-                  className="px-5 py-2 rounded-xl btn-tri-45 text-white font-bold transition disabled:opacity-50 active:scale-95"
+                  className="h-9 px-5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors disabled:opacity-50"
                 >
                   {createLeadMutation.isPending ? 'Saving...' : 'Create Lead'}
                 </button>
@@ -1737,17 +1739,17 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
 
       {/* 7. Bulk Reassign Modal */}
       {bulkAssignModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <h3 className="text-base font-black text-slate-800 dark:text-white">
+        <div className="fixed inset-0 z-50 bg-[#171B22]/60 flex items-center justify-center p-4 backdrop-blur-[2px]">
+          <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl max-w-md w-full p-6 shadow-clean-xl space-y-4">
+            <h3 className="text-base font-bold text-[#20252E] dark:text-[#F8F8F7]">
               Bulk Reassign ({selectedLeads.length} Leads)
             </h3>
-            <p className="text-xs text-slate-400">Select target sales representative to reallocate selected leads:</p>
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3]">Select target sales representative to reallocate selected leads:</p>
 
             <select
               value={targetRepId}
               onChange={(e) => setTargetRepId(e.target.value)}
-              className="w-full p-3 rounded-xl border border-slate-200 dark:border-dark-700 bg-slate-50 dark:bg-dark-800 text-xs font-bold outline-none"
+              className="w-full h-10 px-3 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-[#F8F8F7] dark:bg-[#171B22] text-xs font-medium outline-none focus:border-[#EA580C]"
             >
               <option value="">-- Choose Team Member --</option>
               {(employeesData || []).map((r: any) => (
@@ -1757,17 +1759,17 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
               ))}
             </select>
 
-            <div className="flex justify-end space-x-2 pt-3">
+            <div className="flex justify-end space-x-2 pt-3 border-t border-[#E5E5E3] dark:border-[#343B46]">
               <button
                 onClick={() => setBulkAssignModal(false)}
-                className="px-4 py-2 rounded-xl text-slate-600 font-bold text-xs"
+                className="h-9 px-4 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] text-[#20252E] dark:text-[#E5E5E3] font-semibold text-xs"
               >
                 Cancel
               </button>
               <button
                 disabled={!targetRepId || bulkAssignMutation.isPending}
                 onClick={() => bulkAssignMutation.mutate()}
-                className="px-5 py-2 rounded-xl btn-tri-45 text-white font-bold text-xs disabled:opacity-50 active:scale-95"
+                className="h-9 px-5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs disabled:opacity-50"
               >
                 {bulkAssignMutation.isPending ? 'Assigning...' : 'Confirm Assignment'}
               </button>
@@ -1778,15 +1780,15 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
 
       {/* 8. WhatsApp Launcher Modal */}
       {activeActionModal === 'whatsapp' && selectedLeadForAction && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-dark-800 pb-3">
-              <h3 className="text-base font-black text-slate-800 dark:text-white flex items-center space-x-2">
-                <MessageSquare className="h-5 w-5 text-emerald-500" />
+        <div className="fixed inset-0 z-50 bg-[#171B22]/60 flex items-center justify-center p-4 backdrop-blur-[2px]">
+          <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl max-w-lg w-full p-6 shadow-clean-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E3] dark:border-[#343B46] pb-3">
+              <h3 className="text-base font-bold text-[#20252E] dark:text-[#F8F8F7] flex items-center space-x-2">
+                <MessageSquare className="h-4 w-4 text-[#16A34A]" />
                 <span>WhatsApp Message Launcher</span>
               </h3>
-              <button onClick={() => setActiveActionModal(null)} className="text-slate-400">
-                <X className="h-5 w-5" />
+              <button onClick={() => setActiveActionModal(null)} className="p-1 rounded-lg text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7]">
+                <X className="h-4 w-4" />
               </button>
             </div>
 
@@ -1836,18 +1838,18 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
 
       {/* 9. Email Composer Modal */}
       {activeActionModal === 'email' && selectedLeadForAction && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-dark-800 pb-3">
-              <h3 className="text-base font-black text-slate-800 dark:text-white flex items-center space-x-2">
-                <Mail className="h-5 w-5 text-blue-500" />
+        <div className="fixed inset-0 z-50 bg-[#171B22]/60 flex items-center justify-center p-4 backdrop-blur-[2px]">
+          <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl max-w-lg w-full p-6 shadow-clean-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E3] dark:border-[#343B46] pb-3">
+              <h3 className="text-base font-bold text-[#20252E] dark:text-[#F8F8F7] flex items-center space-x-2">
+                <Mail className="h-4 w-4 text-[#EA580C]" />
                 <span>Compose Follow-Up Email</span>
               </h3>
               <button
                 onClick={() => { setActiveActionModal(null); setEmailErrorMsg(null); setEmailSuccessMsg(null); }}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition"
+                className="p-1 rounded-lg text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7] transition-colors"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
@@ -1949,25 +1951,25 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
 
       {/* 10. Quick Call Outcome & Follow-Up Modal */}
       {callModalLead && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-dark-800 pb-3">
+        <div className="fixed inset-0 z-50 bg-[#171B22]/60 flex items-center justify-center p-4 backdrop-blur-[2px]">
+          <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl max-w-lg w-full p-6 shadow-clean-xl space-y-4 max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#E5E5E3] dark:border-[#343B46] pb-3">
               <div className="flex items-center space-x-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-xs">
-                  <Phone className="h-5 w-5" />
+                <div className="w-8 h-8 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center">
+                  <Phone className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-slate-800 dark:text-white">Log Call Outcome & Follow-Up</h3>
-                  <p className="text-xs text-slate-400 font-medium">
-                    {callModalLead.name} • <span className="font-mono font-bold text-slate-600 dark:text-slate-300">{callModalLead.phone}</span>
+                  <h3 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">Log Call Outcome &amp; Follow-Up</h3>
+                  <p className="text-xs text-[#667085] dark:text-[#98A2B3]">
+                    {callModalLead.name} · <span className="font-mono font-semibold text-[#20252E] dark:text-[#E5E5E3]">{callModalLead.phone}</span>
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setCallModalLead(null)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition p-1"
+                className="p-1 rounded-lg text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7]"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
@@ -2175,23 +2177,23 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
 
       {/* 11. Quick Direct Schedule Follow-Up Modal */}
       {scheduleModalLead && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-dark-800 pb-3">
+        <div className="fixed inset-0 z-50 bg-[#171B22]/60 flex items-center justify-center p-4 backdrop-blur-[2px]">
+          <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl max-w-md w-full p-6 shadow-clean-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5E3] dark:border-[#343B46] pb-3">
               <div className="flex items-center space-x-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-xs">
-                  <Clock className="h-5 w-5" />
+                <div className="w-8 h-8 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center">
+                  <Clock className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-slate-800 dark:text-white">Schedule Next Follow-Up</h3>
-                  <p className="text-xs text-slate-400 font-medium">{scheduleModalLead.name}</p>
+                  <h3 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">Schedule Next Follow-Up</h3>
+                  <p className="text-xs text-[#667085] dark:text-[#98A2B3]">{scheduleModalLead.name}</p>
                 </div>
               </div>
               <button
                 onClick={() => setScheduleModalLead(null)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition p-1"
+                className="p-1 rounded-lg text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7]"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 

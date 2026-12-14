@@ -60,8 +60,8 @@ export const HrmsCalendarGrid: React.FC<HrmsCalendarGridProps> = ({
   }
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-dark-800 dark:bg-dark-900">
-      <div className="mb-3 grid grid-cols-7 gap-2 text-center text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+    <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
+      <div className="mb-3 grid grid-cols-7 gap-2 text-center text-[11px] font-semibold uppercase tracking-wide text-[#667085] dark:text-[#98A2B3]">
         {WEEK_HEADERS.map((h) => (
           <div key={h}>{h}</div>
         ))}
@@ -91,12 +91,12 @@ export const HrmsCalendarGrid: React.FC<HrmsCalendarGridProps> = ({
                 hol
                   ? 'border-violet-200 bg-violet-50/70 dark:border-violet-900/50 dark:bg-violet-950/20'
                   : isToday
-                    ? 'border-blue-500 bg-blue-50/50 ring-1 ring-blue-500/30 dark:border-blue-500 dark:bg-blue-950/20'
+                    ? 'border-[#EA580C] bg-[#FFF1E8]/60 ring-1 ring-[#EA580C]/25 dark:border-[#FB923C] dark:bg-[#EA580C]/10'
                     : rec
-                      ? 'border-slate-200 bg-white dark:border-dark-700 dark:bg-dark-800/60'
+                      ? 'border-[#E5E5E3] bg-white dark:border-[#343B46] dark:bg-[#171B22]'
                       : isFuture
-                        ? 'border-slate-100 bg-slate-50/40 opacity-65 dark:border-dark-800 dark:bg-dark-900'
-                        : 'border-slate-100 bg-slate-50/50 dark:border-dark-800 dark:bg-dark-800/30'
+                        ? 'border-[#E5E5E3]/60 bg-[#F8F8F7]/60 opacity-65 dark:border-[#343B46]/50 dark:bg-[#171B22]/40'
+                        : 'border-[#E5E5E3]/70 bg-[#F8F8F7] dark:border-[#343B46]/60 dark:bg-[#171B22]/60'
               }`}
               title={
                 hol
@@ -126,7 +126,7 @@ export const HrmsCalendarGrid: React.FC<HrmsCalendarGridProps> = ({
                     {cell.day}
                   </span>
                   {isToday && (
-                    <span className="rounded bg-blue-600 px-1.5 py-px text-[9px] font-extrabold text-white">
+                    <span className="rounded bg-[#EA580C] px-1.5 py-px text-[9px] font-semibold text-white">
                       Today
                     </span>
                   )}

@@ -40,11 +40,8 @@ const Onboarding = lazy(() => import('./pages/auth/Onboarding').then(m => ({ def
 const PageLoader: React.FC = () => (
   <div className="flex items-center justify-center min-h-[50vh] w-full py-16">
     <div className="flex flex-col items-center space-y-3">
-      <div className="relative w-10 h-10">
-        <div className="absolute inset-0 rounded-full border-2 border-brand-500/20"></div>
-        <div className="absolute inset-0 rounded-full border-2 border-brand-500 border-t-transparent animate-spin"></div>
-      </div>
-      <p className="text-xs font-medium text-slate-400 dark:text-dark-400">Loading module...</p>
+      <div className="w-8 h-8 rounded-full border-2 border-[#E5E5E3] dark:border-[#343B46] border-t-[#EA580C] animate-spin" />
+      <p className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">Loading module...</p>
     </div>
   </div>
 );
@@ -149,29 +146,29 @@ const App: React.FC = () => {
 
               {/* Workspace Settings */}
               <Route path="/settings" element={
-                <div className="max-w-4xl mx-auto p-6 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl shadow-sm space-y-6">
+                <div className="max-w-4xl mx-auto p-6 bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl shadow-clean space-y-5">
                   <div>
-                    <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Workspace Settings</h1>
-                    <p className="text-xs text-slate-500 dark:text-dark-400 mt-1">
+                    <h1 className="text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">Workspace Settings</h1>
+                    <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-1">
                       Manage lead assignment preferences, VoIP dialer settings, WhatsApp business configuration, and email dispatch relay.
                     </p>
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-dark-800">
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-dark-800/50 border border-slate-200 dark:border-dark-700 space-y-2">
-                      <h3 className="text-sm font-bold text-slate-800 dark:text-white flex items-center space-x-2">
-                        <span>💬 WhatsApp Integration</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 font-semibold">Active</span>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#E5E5E3] dark:border-[#343B46]">
+                    <div className="p-4 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] space-y-1.5">
+                      <h3 className="text-xs font-semibold text-[#20252E] dark:text-[#F8F8F7] flex items-center justify-between">
+                        <span>WhatsApp Integration</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#ECFDF3] text-[#16A34A] border border-[#BBF7D0] dark:bg-[#16A34A]/15 dark:text-[#4ADE80] dark:border-[#16A34A]/30 font-semibold">Active</span>
                       </h3>
-                      <p className="text-xs text-slate-500 dark:text-dark-400">
+                      <p className="text-xs text-[#667085] dark:text-[#98A2B3]">
                         Standard pre-approved WhatsApp templates and direct wa.me launchers are configured.
                       </p>
                     </div>
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-dark-800/50 border border-slate-200 dark:border-dark-700 space-y-2">
-                      <h3 className="text-sm font-bold text-slate-800 dark:text-white flex items-center space-x-2">
-                        <span>✉️ Email Integration</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-400 font-semibold">Active</span>
+                    <div className="p-4 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] space-y-1.5">
+                      <h3 className="text-xs font-semibold text-[#20252E] dark:text-[#F8F8F7] flex items-center justify-between">
+                        <span>Email Integration</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] dark:bg-[#2563EB]/15 dark:text-[#60A5FA] dark:border-[#2563EB]/30 font-semibold">Active</span>
                       </h3>
-                      <p className="text-xs text-slate-500 dark:text-dark-400">
+                      <p className="text-xs text-[#667085] dark:text-[#98A2B3]">
                         Transactional emails are connected with MailerCloud / SMTP delivery.
                       </p>
                     </div>

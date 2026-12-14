@@ -638,12 +638,12 @@ export const LeadDetail: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* 1. Header Banner with Profile, ID & Actions */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark+-800 p-6 rounded-3xl shadow-sm space-y-4">
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-5 sm:p-6 rounded-xl shadow-clean space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start space-x-3.5">
             <Link
               to="/crm/leads"
-              className="mt-1 p-2 rounded-xl bg-slate-100 dark:bg-dark-800 text-slate-600 dark:text-dark-300 hover:bg-slate-200 transition"
+              className="mt-0.5 p-2 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#667085] dark:text-[#98A2B3] hover:text-[#20252E] dark:hover:text-[#F8F8F7] transition-colors"
               title="Back to Leads"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -651,10 +651,10 @@ export const LeadDetail: React.FC = () => {
 
             <div className="space-y-1.5">
               <div className="flex items-center flex-wrap gap-2">
-                <span className="font-mono text-xs font-black text-blue-700 bg-blue-50 dark:bg-blue-950/40 dark:text-blue-300 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-900/40">
+                <span className="font-mono text-xs font-semibold text-[#EA580C] bg-[#FFF1E8] dark:bg-[#EA580C]/15 dark:text-[#FB923C] px-2 py-0.5 rounded-md border border-[#FFC299]/70 dark:border-[#EA580C]/30">
                   #{lead.leadId}
                 </span>
-                <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">{lead.name}</h1>
+                <h1 className="text-xl font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">{lead.name}</h1>
                 <PipelineStatusDropdown
                   leadId={lead._id || lead.id || id}
                   currentStatus={lead.status || 'New'}
@@ -721,7 +721,7 @@ export const LeadDetail: React.FC = () => {
               {!isCalling ? (
                 <button
                   onClick={handleStartCall}
-                  className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-md"
+                  className="inline-flex items-center space-x-1.5 h-9 px-3.5 rounded-[8px] bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-xs transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>Call {lead.phone}</span>
@@ -729,7 +729,7 @@ export const LeadDetail: React.FC = () => {
               ) : (
                 <button
                   onClick={handleEndCall}
-                  className="inline-flex items-center space-x-2 px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition shadow-md animate-pulse"
+                  className="inline-flex items-center space-x-2 h-9 px-4 rounded-[8px] bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold text-xs transition-colors animate-pulse"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>End Call ({callDuration}s)</span>
@@ -739,7 +739,7 @@ export const LeadDetail: React.FC = () => {
               {/* WhatsApp Button */}
               <button
                 onClick={handleOpenWhatsApp}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 hover:bg-emerald-100 font-bold text-xs transition border border-emerald-200/60 dark:border-emerald-800/60"
+                className="inline-flex items-center space-x-1.5 h-9 px-3 rounded-[8px] bg-[#ECFDF3] text-[#16A34A] dark:bg-[#16A34A]/15 dark:text-[#4ADE80] hover:bg-[#DCFCE7] font-semibold text-xs transition-colors border border-[#BBF7D0] dark:border-[#16A34A]/30"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>WhatsApp</span>
@@ -748,9 +748,9 @@ export const LeadDetail: React.FC = () => {
               {/* Email Button */}
               <button
                 onClick={handleOpenEmail}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400 hover:bg-blue-100 font-bold text-xs transition border border-blue-200/60 dark:border-blue-800/60"
+                className="inline-flex items-center space-x-1.5 h-9 px-3 rounded-[8px] bg-[#F8F8F7] text-[#20252E] dark:bg-[#171B22] dark:text-[#E5E5E3] hover:bg-[#F1F1EF] font-semibold text-xs transition-colors border border-[#E5E5E3] dark:border-[#343B46]"
               >
-                <Mail className="h-3.5 w-3.5" />
+                <Mail className="h-3.5 w-3.5 text-[#667085]" />
                 <span>Email</span>
               </button>
 
@@ -758,17 +758,17 @@ export const LeadDetail: React.FC = () => {
               <button
                 type="button"
                 onClick={handleOpenScheduleModal}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs transition shadow-md shadow-purple-500/20 active:scale-95 group"
+                className="inline-flex items-center space-x-1.5 h-9 px-3.5 rounded-[8px] bg-[#FFF1E8] hover:bg-[#FFE0CC] text-[#EA580C] dark:bg-[#EA580C]/15 dark:text-[#FB923C] border border-[#FFC299]/70 dark:border-[#EA580C]/30 font-semibold text-xs transition-colors"
                 title="Schedule Next Follow-Up"
               >
-                <Calendar className="h-3.5 w-3.5 text-purple-200 group-hover:rotate-6 transition-transform" />
+                <Calendar className="h-3.5 w-3.5" />
                 <span>Schedule Follow-Up</span>
               </button>
 
               {/* Create Quotation Button */}
               <Link
                 to={`/accounting/quotations/new?leadId=${lead._id}`}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl btn-blue-45 text-white font-bold text-xs transition shadow-md active:scale-95"
+                className="inline-flex items-center space-x-1.5 h-9 px-3.5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors"
               >
                 <FileText className="h-3.5 w-3.5" />
                 <span>Create Quotation</span>
@@ -778,10 +778,10 @@ export const LeadDetail: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowQuickNoteModal(true)}
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:hover:bg-amber-900/60 dark:text-amber-300 font-bold text-xs transition border border-amber-200 dark:border-amber-800 shadow-2xs cursor-pointer"
+                className="inline-flex items-center space-x-1.5 h-9 px-3 rounded-[8px] bg-white hover:bg-[#F8F8F7] text-[#20252E] dark:bg-[#171B22] dark:hover:bg-[#272D37] dark:text-[#E5E5E3] font-semibold text-xs transition-colors border border-[#E5E5E3] dark:border-[#343B46] cursor-pointer"
                 title="Add a quick note to this lead"
               >
-                <StickyNote className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                <StickyNote className="h-3.5 w-3.5 text-[#EA580C]" />
                 <span>Quick Note</span>
               </button>
             </div>
@@ -838,29 +838,29 @@ export const LeadDetail: React.FC = () => {
       </div>
 
       {/* 2. Commercial & Payment Tracking Card */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl p-5 shadow-sm space-y-3">
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-5 shadow-clean space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
 
           {/* Metrics and Action */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center space-x-3 bg-slate-50 dark:bg-dark-800 border border-slate-200/80 dark:border-dark-700 rounded-2xl px-4 py-2.5">
+            <div className="flex items-center space-x-4 bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] rounded-[10px] px-4 py-2.5">
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Expected</span>
-                <span className="text-sm font-mono font-black text-amber-600 dark:text-amber-400">
+                <span className="text-[10px] font-semibold text-[#667085] dark:text-[#98A2B3] uppercase tracking-wider block">Expected</span>
+                <span className="text-sm font-mono font-bold text-[#EA580C] dark:text-[#FB923C]">
                   ₹{Number(lead.paymentExpected ?? lead.expectedValue ?? 0).toLocaleString('en-IN')}
                 </span>
               </div>
-              <div className="w-px h-7 bg-slate-200 dark:bg-dark-700"></div>
+              <div className="w-px h-7 bg-[#E5E5E3] dark:bg-[#343B46]"></div>
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Completed</span>
-                <span className="text-sm font-mono font-black text-emerald-600 dark:text-emerald-400">
+                <span className="text-[10px] font-semibold text-[#667085] dark:text-[#98A2B3] uppercase tracking-wider block">Completed</span>
+                <span className="text-sm font-mono font-bold text-[#16A34A] dark:text-[#4ADE80]">
                   ₹{Number(lead.paymentReceived ?? 0).toLocaleString('en-IN')}
                 </span>
               </div>
-              <div className="w-px h-7 bg-slate-200 dark:bg-dark-700"></div>
+              <div className="w-px h-7 bg-[#E5E5E3] dark:bg-[#343B46]"></div>
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Due Balance</span>
-                <span className="text-sm font-mono font-black text-rose-600 dark:text-rose-400">
+                <span className="text-[10px] font-semibold text-[#667085] dark:text-[#98A2B3] uppercase tracking-wider block">Due Balance</span>
+                <span className="text-sm font-mono font-bold text-[#DC2626] dark:text-[#F87171]">
                   ₹{(lead.paymentDue !== undefined && lead.paymentDue !== null
                     ? Number(lead.paymentDue)
                     : Math.max(0, Number(lead.paymentExpected ?? lead.expectedValue ?? 0) - Number(lead.paymentReceived ?? 0))
@@ -878,7 +878,7 @@ export const LeadDetail: React.FC = () => {
                 setPaymentUpdateNotes('');
                 setShowPaymentModal(true);
               }}
-              className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-2xl btn-tri-45 text-white font-bold text-xs shadow-md transition hover:scale-105 active:scale-95 cursor-pointer"
+              className="inline-flex items-center space-x-1.5 h-9 px-3.5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors cursor-pointer"
               title="Update Payment Expected or Received amount"
             >
               <Edit3 className="h-3.5 w-3.5" />
@@ -888,37 +888,35 @@ export const LeadDetail: React.FC = () => {
         </div>
       </div>
 
-
-
       {/* 3. Sub-Tabs Bar */}
-      <div className="flex space-x-2 border-b border-slate-200 dark:border-dark-800 pb-2">
+      <div className="flex flex-wrap gap-2 border-b border-[#E5E5E3] dark:border-[#343B46] pb-3">
         <button
           onClick={() => setActiveTab('timeline')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 ${activeTab === 'timeline'
-            ? 'btn-blue-45 text-white shadow-sm'
-            : 'text-slate-600 dark:text-dark-400 hover:bg-slate-100 dark:hover:bg-dark-800'
+          className={`h-9 px-3.5 rounded-[8px] text-xs font-semibold transition-colors flex items-center space-x-2 ${activeTab === 'timeline'
+            ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+            : 'text-[#667085] dark:text-[#98A2B3] hover:bg-white dark:hover:bg-[#20252E] border border-transparent hover:border-[#E5E5E3] dark:hover:border-[#343B46]'
             }`}
         >
           <History className="h-3.5 w-3.5" />
-          <span>Follow-Up & Activity Timeline ({activities.length})</span>
+          <span>Follow-Up &amp; Activity Timeline ({activities.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('quotations')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 ${activeTab === 'quotations'
-            ? 'btn-blue-45 text-white shadow-sm'
-            : 'text-slate-600 dark:text-dark-400 hover:bg-slate-100 dark:hover:bg-dark-800'
+          className={`h-9 px-3.5 rounded-[8px] text-xs font-semibold transition-colors flex items-center space-x-2 ${activeTab === 'quotations'
+            ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+            : 'text-[#667085] dark:text-[#98A2B3] hover:bg-white dark:hover:bg-[#20252E] border border-transparent hover:border-[#E5E5E3] dark:hover:border-[#343B46]'
             }`}
         >
           <FileText className="h-3.5 w-3.5" />
-          <span>Quotations & Invoices ({quotations.length})</span>
+          <span>Quotations &amp; Invoices ({quotations.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('assignment')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 ${activeTab === 'assignment'
-            ? 'btn-blue-45 text-white shadow-sm'
-            : 'text-slate-600 dark:text-dark-400 hover:bg-slate-100 dark:hover:bg-dark-800'
+          className={`h-9 px-3.5 rounded-[8px] text-xs font-semibold transition-colors flex items-center space-x-2 ${activeTab === 'assignment'
+            ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+            : 'text-[#667085] dark:text-[#98A2B3] hover:bg-white dark:hover:bg-[#20252E] border border-transparent hover:border-[#E5E5E3] dark:hover:border-[#343B46]'
             }`}
         >
           <ArrowRightLeft className="h-3.5 w-3.5" />
@@ -927,9 +925,9 @@ export const LeadDetail: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('schedule')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 ${activeTab === 'schedule'
-            ? 'btn-blue-45 text-white shadow-sm'
-            : 'text-slate-600 dark:text-dark-400 hover:bg-slate-100 dark:hover:bg-dark-800'
+          className={`h-9 px-3.5 rounded-[8px] text-xs font-semibold transition-colors flex items-center space-x-2 ${activeTab === 'schedule'
+            ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+            : 'text-[#667085] dark:text-[#98A2B3] hover:bg-white dark:hover:bg-[#20252E] border border-transparent hover:border-[#E5E5E3] dark:hover:border-[#343B46]'
             }`}
         >
           <Calendar className="h-3.5 w-3.5" />
@@ -939,7 +937,7 @@ export const LeadDetail: React.FC = () => {
 
       {/* TAB 1: SIM CALL HISTORY & ACTIVITY TIMELINE */}
       {activeTab === 'timeline' && (
-        <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl p-6 shadow-sm space-y-6">
+        <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-5 sm:p-6 shadow-clean space-y-5">
           {/* Card Header with Live SIM Sync Badge & Refresh Button */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-dark-800 pb-4">
             <div className="flex items-center space-x-2.5">
@@ -988,9 +986,9 @@ export const LeadDetail: React.FC = () => {
                   key={chip.key}
                   type="button"
                   onClick={() => setTimelineFilter(chip.key as any)}
-                  className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${isActive
-                    ? 'btn-blue-45 text-white shadow-sm'
-                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-dark-800 dark:hover:bg-dark-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-dark-700'
+                  className={`inline-flex items-center space-x-1.5 h-8 px-3 rounded-[8px] text-xs font-semibold transition-colors cursor-pointer ${isActive
+                    ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+                    : 'bg-[#F8F8F7] hover:bg-[#F1F1EF] dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46]'
                     }`}
                 >
                   {Icon && <Icon className="h-3 w-3 opacity-70" />}

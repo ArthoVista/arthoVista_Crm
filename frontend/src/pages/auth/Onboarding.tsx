@@ -5,10 +5,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { api } from '../../services/api';
 import { useAuthStore } from '../../store/authStore';
-import { 
-  Building2, Briefcase, FileSignature, Wallet, ChevronRight, 
+import {
+  Building2, Briefcase, FileSignature, Wallet, ChevronRight,
   ChevronLeft, CheckCircle, Loader2, AlertCircle
 } from 'lucide-react';
+import { inputBaseClass, labelBaseClass } from '../../components/ui';
 
 const onboardingSchema = z.object({
   name: z.string().min(1, 'Company name is required'),
@@ -18,14 +19,15 @@ const onboardingSchema = z.object({
   website: z.string().url('Invalid website URL').optional().or(z.literal('')),
   gstin: z.string().length(15, 'GSTIN must be exactly 15 characters').optional().or(z.literal('')),
   pan: z.string().length(10, 'PAN must be exactly 10 characters').optional().or(z.literal('')),
-  template: z.string().default('general_sales')
+  template: z.string().default('general_sales'),
 });
 
 type OnboardingFields = z.infer<typeof onboardingSchema>;
 
 export const Onboarding: React.FC = () => {
   const navigate = useNavigate();
-  const { user, organizations, isAuthenticated, setOrganizations, setActiveOrganizationId } = useAuthStore();
+  const { user, organizations, isAuthenticated, setOrganizations, setActiveOrganizationId } =
+    useAuthStore();
   const [step, setStep] = useState(1);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -37,7 +39,14 @@ export const Onboarding: React.FC = () => {
     return <Navigate to="/dashboard" replace />;
   }
 
-  const { register, handleSubmit, watch, setValue, trigger, formState: { errors, isSubmitting } } = useForm<OnboardingFields>({
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    trigger,
+    formState: { errors, isSubmitting },
+  } = useForm<OnboardingFields>({
     resolver: zodResolver(onboardingSchema),
     defaultValues: {
       name: '',
@@ -47,13 +56,12 @@ export const Onboarding: React.FC = () => {
       website: '',
       gstin: '',
       pan: '',
-      template: 'general_sales'
-    }
+      template: 'general_sales',
+    },
   });
 
   const selectedBusinessType = watch('businessType');
 
-  // Sync template choice based on business category choice
   React.useEffect(() => {
     if (selectedBusinessType === 'loan') {
       setValue('template', 'business_loan');
@@ -73,18 +81,17 @@ export const Onboarding: React.FC = () => {
       }
     }
     setErrorMsg(null);
-    setStep(prev => prev + 1);
+    setStep((prev) => prev + 1);
   };
 
   const handlePrevStep = () => {
     setErrorMsg(null);
-    setStep(prev => prev - 1);
+    setStep((prev) => prev - 1);
   };
 
   const onSubmit = async (data: OnboardingFields) => {
     setErrorMsg(null);
     try {
-      // 1. Onboard organization API request
       const response = await api.post('/organizations/onboard', {
         name: data.name,
         businessType: data.businessType,
@@ -92,142 +99,185 @@ export const Onboarding: React.FC = () => {
         email: data.email,
         website: data.website,
         gstin: data.gstin,
-        pan: data.pan
+        pan: data.pan,
       });
 
-      // 2. Fetch fresh user context to load the newly affiliated organization
       const meResponse = await api.get('/auth/me');
-      const { organizations } = meResponse.data.data;
-      
-      setOrganizations(organizations);
-      
+      const { organizations: updatedOrgs } = meResponse.data.data;
+
+      setOrganizations(updatedOrgs);
       const newOrgId = response.data.data._id;
       setActiveOrganizationId(newOrgId);
-
-      // Redirect to dashboard
       navigate('/dashboard');
     } catch (err: any) {
-      const msg = err.response?.data?.message || 'Failed to complete onboarding. Please verify details.';
+      const msg =
+        err.response?.data?.message || 'Failed to complete onboarding. Please verify details.';
       setErrorMsg(msg);
     }
   };
 
   const businessTypes = [
-    { value: 'general', label: 'General Sales & Service', icon: Building2, desc: 'For general trade, product sales, and custom consulting.' },
-    { value: 'loan', label: 'Business Loan Consultancy', icon: Wallet, desc: 'Auto-configures document checklists and bank processing workflows.' },
-    { value: 'registration', label: 'Business Registration Services', icon: FileSignature, desc: 'Configures government processing and company filing tracking.' },
-    { value: 'certification', label: 'Certification Services', icon: CheckCircle, desc: 'Configures audit, verification, and certificate dispatch stages.' },
-    { value: 'custom', label: 'Other Consulting Business', icon: Briefcase, desc: 'A blank canvas setup to map your custom pipelines.' }
+    {
+      value: 'general',
+      label: 'General Sales & Service',
+      icon: Building2,
+      desc: 'For general trade, product sales, and custom consulting.',
+    },
+    {
+      value: 'loan',
+      label: 'Business Loan Consultancy',
+      icon: Wallet,
+      desc: 'Auto-configures document checklists and bank processing workflows.',
+    },
+    {
+      value: 'registration',
+      label: 'Business Registration Services',
+      icon: FileSignature,
+      desc: 'Configures government processing and company filing tracking.',
+    },
+    {
+      value: 'certification',
+      label: 'Certification Services',
+      icon: CheckCircle,
+      desc: 'Configures audit, verification, and certificate dispatch stages.',
+    },
+    {
+      value: 'custom',
+      label: 'Other Consulting Business',
+      icon: Briefcase,
+      desc: 'A clean setup to map your custom sales pipelines.',
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-dark-950 flex items-center justify-center p-6 transition-colors duration-200">
-      <div className="w-full max-w-3xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl p-8 md:p-12 shadow-2xl space-y-8">
-        
-        {/* Progress Tracker bar */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-dark-800">
+    <div className="min-h-screen bg-[#F8F8F7] dark:bg-[#171B22] flex items-center justify-center p-6">
+      <div className="w-full max-w-3xl bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-8 md:p-10 shadow-clean-lg space-y-6">
+        <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E3] dark:border-[#343B46]">
           <div>
-            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Workspace Configuration Wizard</h1>
-            <p className="text-sm text-slate-500 dark:text-dark-400">Configure your company settings and service templates.</p>
+            <h1 className="text-xl font-bold text-[#20252E] dark:text-[#F8F8F7]">
+              Workspace Configuration
+            </h1>
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+              Configure your organization profile and service templates.
+            </p>
           </div>
-          <div className="text-sm font-semibold text-slate-400 dark:text-dark-500">
+          <span className="px-2.5 py-1 rounded-md bg-[#FFF1E8] text-[#EA580C] dark:bg-[#EA580C]/15 dark:text-[#FB923C] text-xs font-semibold">
             Step {step} of 3
-          </div>
+          </span>
         </div>
 
         {errorMsg && (
-          <div className="p-3 bg-red-50 border border-red-200 dark:bg-red-950/20 dark:border-red-900/50 rounded-xl flex items-start space-x-2 text-red-700 dark:text-red-400 text-xs">
-            <AlertCircle className="h-4.5 w-4.5 flex-shrink-0 mt-0.5" />
+          <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] dark:bg-[#DC2626]/15 dark:border-[#DC2626]/30 rounded-[8px] flex items-start gap-2 text-[#DC2626] dark:text-[#F87171] text-xs font-medium">
+            <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-          
-          {/* STEP 1: Basic Company Info */}
           {step === 1 && (
             <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-slate-800 dark:text-white">1. Company Profile</h2>
+              <h2 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">
+                1. Company Profile
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-dark-300 uppercase tracking-wider mb-1">
-                    Company / Organization Name <span className="text-red-500">*</span>
+                  <label className={labelBaseClass}>
+                    Company Name <span className="text-[#EA580C]">*</span>
                   </label>
                   <input
                     type="text"
                     placeholder="ArthaVenture Consultants"
                     {...register('name')}
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-dark-800 bg-slate-50 dark:bg-dark-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-500"
+                    className={`${inputBaseClass} h-10 text-sm`}
                   />
-                  {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
+                  {errors.name && (
+                    <p className="mt-1 text-xs text-[#DC2626]">{errors.name.message}</p>
+                  )}
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-dark-300 uppercase tracking-wider mb-1">
-                    Company Phone <span className="text-red-500">*</span>
+                  <label className={labelBaseClass}>
+                    Company Phone <span className="text-[#EA580C]">*</span>
                   </label>
                   <input
                     type="text"
                     placeholder="9999999999"
                     {...register('phone')}
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-dark-800 bg-slate-50 dark:bg-dark-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-500"
+                    className={`${inputBaseClass} h-10 text-sm`}
                   />
-                  {errors.phone && <p className="mt-1 text-xs text-red-500">{errors.phone.message}</p>}
+                  {errors.phone && (
+                    <p className="mt-1 text-xs text-[#DC2626]">{errors.phone.message}</p>
+                  )}
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-dark-300 uppercase tracking-wider mb-1">
-                    Company Email <span className="text-red-500">*</span>
+                  <label className={labelBaseClass}>
+                    Company Email <span className="text-[#EA580C]">*</span>
                   </label>
                   <input
                     type="email"
                     placeholder="info@arthaventure.com"
                     {...register('email')}
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-dark-800 bg-slate-50 dark:bg-dark-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-500"
+                    className={`${inputBaseClass} h-10 text-sm`}
                   />
-                  {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>}
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-[#DC2626]">{errors.email.message}</p>
+                  )}
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-dark-300 uppercase tracking-wider mb-1">
-                    Website URL (Optional)
-                  </label>
+                  <label className={labelBaseClass}>Website URL (Optional)</label>
                   <input
                     type="text"
                     placeholder="https://www.arthaventure.com"
                     {...register('website')}
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-dark-800 bg-slate-50 dark:bg-dark-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-500"
+                    className={`${inputBaseClass} h-10 text-sm`}
                   />
-                  {errors.website && <p className="mt-1 text-xs text-red-500">{errors.website.message}</p>}
+                  {errors.website && (
+                    <p className="mt-1 text-xs text-[#DC2626]">{errors.website.message}</p>
+                  )}
                 </div>
               </div>
             </div>
           )}
 
-          {/* STEP 2: Business Type selection */}
           {step === 2 && (
             <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-slate-800 dark:text-white">2. Select Business Operations Category</h2>
-              <p className="text-xs text-slate-400 dark:text-dark-500">This pre-configures custom status pipelines, CRM checklists, and tax settings.</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {businessTypes.map(t => {
+              <div>
+                <h2 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">
+                  2. Business Operations Category
+                </h2>
+                <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+                  Pre-configures custom status pipelines, checklists, and tax settings.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {businessTypes.map((t) => {
                   const Icon = t.icon;
                   const isSelected = selectedBusinessType === t.value;
                   return (
                     <div
                       key={t.value}
                       onClick={() => setValue('businessType', t.value as any)}
-                      className={`flex items-start p-4 rounded-2xl border-2 cursor-pointer transition-all ${
-                        isSelected 
-                          ? 'border-primary-500 bg-primary-50/20 dark:bg-primary-950/10' 
-                          : 'border-slate-100 dark:border-dark-800 hover:bg-slate-50 dark:hover:bg-dark-800/40'
+                      className={`flex items-start p-4 rounded-xl border cursor-pointer transition-colors ${
+                        isSelected
+                          ? 'border-[#EA580C] bg-[#FFF1E8]/60 dark:bg-[#EA580C]/10'
+                          : 'border-[#E5E5E3] dark:border-[#343B46] hover:bg-[#F8F8F7] dark:hover:bg-[#272D37]'
                       }`}
                     >
-                      <div className={`p-2 rounded-xl mr-3 ${
-                        isSelected ? 'bg-primary-100 text-primary-600 dark:bg-primary-900' : 'bg-slate-100 text-slate-500 dark:bg-dark-800'
-                      }`}>
-                        <Icon className="h-5 w-5" />
+                      <div
+                        className={`p-2 rounded-[8px] mr-3 ${
+                          isSelected
+                            ? 'bg-[#EA580C] text-white'
+                            : 'bg-[#F8F8F7] text-[#667085] dark:bg-[#272D37] dark:text-[#98A2B3]'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-semibold text-slate-800 dark:text-white">{t.label}</h3>
-                        <p className="text-[11px] text-slate-400 dark:text-dark-500 mt-0.5 leading-relaxed">{t.desc}</p>
+                        <h3 className="text-xs font-semibold text-[#20252E] dark:text-[#F8F8F7]">
+                          {t.label}
+                        </h3>
+                        <p className="text-[11px] text-[#667085] dark:text-[#98A2B3] mt-0.5 leading-relaxed">
+                          {t.desc}
+                        </p>
                       </div>
                     </div>
                   );
@@ -236,65 +286,69 @@ export const Onboarding: React.FC = () => {
             </div>
           )}
 
-          {/* STEP 3: Indian Tax & GST configuration */}
           {step === 3 && (
             <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-slate-800 dark:text-white">3. Tax and Statutory Details (India)</h2>
-              <p className="text-xs text-slate-400 dark:text-dark-500">Configure Indian GST tax profiles to generate professional billing receipts.</p>
+              <div>
+                <h2 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">
+                  3. Tax & Statutory Details (India)
+                </h2>
+                <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+                  Configure Indian GST tax profiles to generate compliant billing receipts.
+                </p>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-dark-300 uppercase tracking-wider mb-1">
-                    GSTIN Number (Optional)
-                  </label>
+                  <label className={labelBaseClass}>GSTIN Number (Optional)</label>
                   <input
                     type="text"
                     placeholder="27AAAAA1111A1Z1"
                     maxLength={15}
                     {...register('gstin')}
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-dark-800 bg-slate-50 dark:bg-dark-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-500"
+                    className={`${inputBaseClass} h-10 text-sm`}
                   />
-                  {errors.gstin && <p className="mt-1 text-xs text-red-500">{errors.gstin.message}</p>}
+                  {errors.gstin && (
+                    <p className="mt-1 text-xs text-[#DC2626]">{errors.gstin.message}</p>
+                  )}
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-dark-300 uppercase tracking-wider mb-1">
-                    Company PAN (Optional)
-                  </label>
+                  <label className={labelBaseClass}>Company PAN (Optional)</label>
                   <input
                     type="text"
                     placeholder="ABCDE1234F"
                     maxLength={10}
                     {...register('pan')}
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-dark-800 bg-slate-50 dark:bg-dark-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-500"
+                    className={`${inputBaseClass} h-10 text-sm`}
                   />
-                  {errors.pan && <p className="mt-1 text-xs text-red-500">{errors.pan.message}</p>}
+                  {errors.pan && (
+                    <p className="mt-1 text-xs text-[#DC2626]">{errors.pan.message}</p>
+                  )}
                 </div>
               </div>
-              <div className="p-4 bg-slate-50 dark:bg-dark-950/40 rounded-2xl flex items-center justify-between text-xs text-slate-500">
-                <span>By finalizing, we will pre-configure GST components (CGST, SGST, IGST) with standard 18% tax rates.</span>
+              <div className="p-3.5 bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] rounded-[8px] text-xs text-[#667085] dark:text-[#98A2B3]">
+                By finalizing, standard GST components (CGST, SGST, IGST) with 18% rates will be pre-configured.
               </div>
             </div>
           )}
 
-          {/* Form Actions footer */}
-          <div className="flex justify-between items-center border-t border-slate-100 dark:border-dark-800 pt-6">
+          <div className="flex justify-between items-center border-t border-[#E5E5E3] dark:border-[#343B46] pt-5">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={handlePrevStep}
-                className="flex items-center space-x-2 text-slate-600 hover:text-slate-800 dark:text-dark-300 text-sm font-semibold"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] text-xs font-semibold text-[#20252E] dark:text-[#F8F8F7] hover:bg-[#F8F8F7] dark:hover:bg-[#272D37]"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Back</span>
               </button>
             ) : (
-              <div></div>
+              <div />
             )}
 
             {step < 3 ? (
               <button
                 type="button"
                 onClick={handleNextStep}
-                className="btn-tri-45 font-bold py-2 px-5 rounded-xl text-sm shadow-md transition flex items-center space-x-2 active:scale-95"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors"
               >
                 <span>Continue</span>
                 <ChevronRight className="h-4 w-4" />
@@ -303,7 +357,7 @@ export const Onboarding: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-green-45 font-bold py-2 px-5 rounded-xl text-sm shadow-md transition flex items-center space-x-2 active:scale-95 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
@@ -319,7 +373,6 @@ export const Onboarding: React.FC = () => {
               </button>
             )}
           </div>
-
         </form>
       </div>
     </div>

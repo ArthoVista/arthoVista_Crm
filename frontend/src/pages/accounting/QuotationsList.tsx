@@ -2,9 +2,8 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../../services/api';
-import {
-  FileText, Plus, Search, Eye
-} from 'lucide-react';
+import { FileText, Plus, Search, Eye } from 'lucide-react';
+import { Badge, Card, EmptyState, LoadingState, PageHeader } from '../../components/ui';
 
 export const QuotationsList: React.FC = () => {
   const navigate = useNavigate();
@@ -13,7 +12,6 @@ export const QuotationsList: React.FC = () => {
   const [search, setSearch] = useState<string>('');
   const [page, setPage] = useState(1);
 
-  // Fetch quotations
   const { data: quotationsData, isLoading } = useQuery({
     queryKey: ['quotations', statusFilter, search, page],
     queryFn: async () => {
@@ -22,14 +20,13 @@ export const QuotationsList: React.FC = () => {
           status: statusFilter || undefined,
           search: search || undefined,
           page,
-          limit: 25
-        }
+          limit: 25,
+        },
       });
       return res.data.data;
-    }
+    },
   });
 
-  // Quick Convert to Invoice Mutation
   const convertMutation = useMutation({
     mutationFn: async (quoteId: string) => {
       const res = await api.post(`/quotations/${quoteId}/convert-to-invoice`, {});
@@ -45,168 +42,162 @@ export const QuotationsList: React.FC = () => {
     },
     onError: (err: any) => {
       alert(err.response?.data?.message || 'Conversion failed.');
-    }
+    },
   });
 
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'draft':
-        return <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-dark-800 dark:text-dark-300 text-[10px] font-bold uppercase">Draft</span>;
+        return <Badge tone="neutral">Draft</Badge>;
       case 'sent':
-        return <span className="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-400 text-[10px] font-bold uppercase">Sent</span>;
+        return <Badge tone="info">Sent</Badge>;
       case 'accepted':
-        return <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 text-[10px] font-bold uppercase">Accepted</span>;
+        return <Badge tone="success">Accepted</Badge>;
       case 'rejected':
-        return <span className="px-2.5 py-1 rounded-full bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-400 text-[10px] font-bold uppercase">Rejected</span>;
+        return <Badge tone="danger">Rejected</Badge>;
       case 'converted':
-        return <span className="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-400 text-[10px] font-bold uppercase">Converted</span>;
+        return <Badge tone="orange">Converted</Badge>;
       default:
-        return <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold uppercase">{status}</span>;
+        return <Badge tone="neutral">{status}</Badge>;
     }
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-6 rounded-3xl shadow-sm btn-tri-45">
-        {/* Subtle Ambient 45-deg orbs */}
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-[#fe7c02]/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 right-1/3 -mb-16 w-64 h-64 bg-[#028825]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="max-w-[1400px] mx-auto space-y-5 pb-8">
+      <PageHeader
+        title="Quotations & Deal Proposals"
+        subtitle="Create client proposals, track approvals, and convert accepted quotes into invoices."
+        badge="Proposals"
+        icon={<FileText className="h-4 w-4" />}
+        actions={
+          <Link
+            to="/accounting/quotations/new"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors shadow-xs"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Create Quotation</span>
+          </Link>
+        }
+      />
 
-        <div className="flex items-center space-x-3.5 z-10">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#fe7c02] via-[#0062d1] to-[#028825] p-0.5 shadow-sm flex items-center justify-center flex-shrink-0">
-            <div className="w-full h-full rounded-[14px] flex items-center justify-center">
-              <FileText className="h-5 w-5 text-white dark:text-white" />
-            </div>
-          </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <h1 className="text-xl font-black text-slate-900 dark:text-white leading-tight">
-                Quotations & Deal Proposals
-              </h1>
-              <span className="text-[10px] font-black bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300 px-1.5 py-0.5 rounded border border-orange-300">
-                PROPOSALS
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <Link
-          to="/accounting/quotations/new"
-          className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl btn-tri-45 font-bold text-xs transition shadow-md active:scale-95 z-10"
-        >
-          <Plus className="h-4 w-4" />
-          <span>Create New Quotation</span>
-        </Link>
-      </div>
-
-      {/* Filter Tabs */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex space-x-1 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-1.5 rounded-2xl">
+      {/* Filter Tabs & Search */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1 bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-1 rounded-[10px]">
           {[
             { id: '', name: 'All Quotations' },
             { id: 'draft', name: 'Drafts' },
             { id: 'sent', name: 'Sent' },
             { id: 'accepted', name: 'Accepted' },
             { id: 'converted', name: 'Converted' },
-            { id: 'rejected', name: 'Rejected' }
-          ].map(tab => (
+            { id: 'rejected', name: 'Rejected' },
+          ].map((tab) => (
             <button
               key={tab.id}
-              onClick={() => { setStatusFilter(tab.id); setPage(1); }}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${statusFilter === tab.id
-                ? 'btn-blue-45 text-white shadow-sm'
-                : 'text-slate-600 dark:text-dark-400 hover:bg-slate-100 dark:hover:bg-dark-800'
-                }`}
+              onClick={() => {
+                setStatusFilter(tab.id);
+                setPage(1);
+              }}
+              className={`h-8 px-3 rounded-[7px] text-xs font-semibold transition-colors ${
+                statusFilter === tab.id
+                  ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+                  : 'text-[#667085] dark:text-[#98A2B3] hover:text-[#20252E] dark:hover:text-[#F8F8F7] hover:bg-[#F8F8F7] dark:hover:bg-[#272D37]'
+              }`}
             >
               {tab.name}
             </button>
           ))}
         </div>
 
-        {/* Search */}
         <div className="relative min-w-[260px]">
-          <Search className="h-4 w-4 absolute left-3.5 top-3 text-slate-400" />
+          <Search className="h-4 w-4 absolute left-3 top-2.5 text-[#98A2B3]" />
           <input
             type="text"
-            placeholder="Search quotation ID or item..."
+            placeholder="Search quotation ID or client..."
             value={search}
-            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-dark-800 bg-white dark:bg-dark-900 text-xs text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+            className="w-full h-9 pl-9 pr-4 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-white dark:bg-[#20252E] text-xs text-[#20252E] dark:text-[#F8F8F7] outline-none focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] transition-colors"
           />
         </div>
       </div>
 
       {/* Table */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 rounded-3xl p-6 shadow-sm">
+      <Card padding="md">
         {isLoading ? (
-          <div className="py-12 text-center text-xs text-slate-400">Loading quotations...</div>
+          <LoadingState label="Loading quotations..." />
         ) : !quotationsData?.quotations || quotationsData.quotations.length === 0 ? (
-          <div className="py-16 text-center space-y-3">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#fe7c02]/10 via-[#0062d1]/10 to-[#028825]/10 border border-blue-200/60 dark:border-blue-900/40 mx-auto flex items-center justify-center">
-              <FileText className="h-7 w-7 text-blue-600 dark:text-blue-400" />
-            </div>
-            <p className="text-sm font-bold text-slate-800 dark:text-white">No Quotations Found</p>
-            <p className="text-xs text-slate-400">Create your first client proposal to get started.</p>
-            <Link
-              to="/accounting/quotations/new"
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl btn-tri-45 text-white text-xs font-bold shadow-md active:scale-95"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span>New Quotation</span>
-            </Link>
-          </div>
+          <EmptyState
+            icon={<FileText className="h-5 w-5" />}
+            title="No Quotations Found"
+            description="Create your first client proposal to get started."
+            action={
+              <Link
+                to="/accounting/quotations/new"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>New Quotation</span>
+              </Link>
+            }
+          />
         ) : (
-          <div className="overflow-x-auto border border-slate-200 dark:border-dark-800 rounded-2xl">
-            <table className="w-full text-left text-xs text-slate-600 dark:text-dark-300">
-              <thead className="bg-slate-50 dark:bg-dark-800 text-slate-700 dark:text-white font-bold text-[10px] uppercase tracking-wider">
+          <div className="overflow-x-auto border border-[#E5E5E3] dark:border-[#343B46] rounded-[10px]">
+            <table className="w-full text-left text-xs text-[#667085] dark:text-[#98A2B3]">
+              <thead className="bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] font-semibold text-[11px] uppercase tracking-wider border-b border-[#E5E5E3] dark:border-[#343B46]">
                 <tr>
-                  <th className="p-3">Quotation #</th>
-                  <th className="p-3">Client / Lead</th>
-                  <th className="p-3">Items</th>
-                  <th className="p-3">Date</th>
-                  <th className="p-3">Valid Until</th>
-                  <th className="p-3">Total Amount</th>
-                  <th className="p-3">Status</th>
-                  <th className="p-3 text-right">Actions</th>
+                  <th className="py-3 px-4">Quotation #</th>
+                  <th className="py-3 px-4">Client / Lead</th>
+                  <th className="py-3 px-4">Items</th>
+                  <th className="py-3 px-4">Date</th>
+                  <th className="py-3 px-4">Valid Until</th>
+                  <th className="py-3 px-4">Total Amount</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
+              <tbody className="divide-y divide-[#E5E5E3] dark:divide-[#343B46]">
                 {quotationsData.quotations.map((q: any) => (
-                  <tr key={q._id} className="hover:bg-slate-50/50 dark:hover:bg-dark-800/30">
-                    <td className="p-3 font-mono font-bold text-blue-600 dark:text-blue-400">
-                      <Link to={`/accounting/quotations/${q._id || q.id}`} className="hover:underline">
-                        {q.quotationId || `QT-${(q._id || q.id || 'DRAFT').substring(0, 8).toUpperCase()}`}
+                  <tr
+                    key={q._id}
+                    className="hover:bg-[#F8F8F7]/80 dark:hover:bg-[#272D37]/50 transition-colors"
+                  >
+                    <td className="py-3 px-4 font-mono font-semibold text-[#EA580C] dark:text-[#FB923C]">
+                      <Link
+                        to={`/accounting/quotations/${q._id || q.id}`}
+                        className="hover:underline"
+                      >
+                        {q.quotationId ||
+                          `QT-${(q._id || q.id || 'DRAFT').substring(0, 8).toUpperCase()}`}
                       </Link>
                     </td>
-                    <td className="p-3">
-                      <p className="font-bold text-slate-800 dark:text-white">
+                    <td className="py-3 px-4">
+                      <p className="font-semibold text-[#20252E] dark:text-[#F8F8F7]">
                         {q.leadId?.name || q.customerId?.name || 'Walk-in Client'}
                       </p>
-                      <p className="text-[11px] text-slate-400">{q.leadId?.company || q.customerId?.companyName || '—'}</p>
+                      <p className="text-[11px] text-[#667085] dark:text-[#98A2B3]">
+                        {q.leadId?.company || q.customerId?.companyName || '—'}
+                      </p>
                     </td>
-                    <td className="p-3 text-slate-500">
-                      {q.items?.length || 0} item(s)
-                    </td>
-                    <td className="p-3 text-slate-400">
+                    <td className="py-3 px-4">{q.items?.length || 0} item(s)</td>
+                    <td className="py-3 px-4 tabular-nums">
                       {q.date ? new Date(q.date).toLocaleDateString('en-IN') : '—'}
                     </td>
-                    <td className="p-3 text-slate-400">
+                    <td className="py-3 px-4 tabular-nums">
                       {q.validUntil ? new Date(q.validUntil).toLocaleDateString('en-IN') : '—'}
                     </td>
-                    <td className="p-3 font-bold text-slate-900 dark:text-white">
+                    <td className="py-3 px-4 font-semibold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">
                       ₹{(Number(q.totalAmount) || 0).toLocaleString('en-IN')}
                     </td>
-                    <td className="p-3">
-                      {getStatusBadge(q.status)}
-                    </td>
-                    <td className="p-3 text-right">
-                      <div className="inline-flex items-center space-x-2">
+                    <td className="py-3 px-4">{getStatusBadge(q.status)}</td>
+                    <td className="py-3 px-4 text-right">
+                      <div className="inline-flex items-center gap-2">
                         {q.status === 'accepted' && !q.invoiceId && (
                           <button
                             onClick={() => convertMutation.mutate(q._id)}
                             disabled={convertMutation.isPending}
-                            className="px-2.5 py-1 rounded-lg btn-green-45 text-white font-bold text-[10px] transition shadow-xs"
+                            className="h-7 px-2.5 rounded-[7px] bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[11px] transition-colors"
                           >
                             Convert to Invoice
                           </button>
@@ -214,16 +205,17 @@ export const QuotationsList: React.FC = () => {
                         {q.invoiceId && (
                           <Link
                             to={`/accounting/invoices/${q.invoiceId._id || q.invoiceId}`}
-                            className="px-2 py-1 rounded-lg bg-purple-100 text-purple-700 font-bold text-[10px]"
+                            className="px-2 py-1 rounded-md bg-[#FFF1E8] text-[#EA580C] dark:bg-[#EA580C]/15 dark:text-[#FB923C] font-semibold text-[11px]"
                           >
                             Invoice #{q.invoiceId.invoiceId || 'INV'}
                           </Link>
                         )}
                         <Link
                           to={`/accounting/quotations/${q._id}`}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-dark-800"
+                          className="p-1.5 rounded-[7px] border border-[#E5E5E3] dark:border-[#343B46] text-[#667085] hover:text-[#20252E] hover:bg-[#F8F8F7] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7] dark:hover:bg-[#272D37]"
+                          title="Open quotation"
                         >
-                          <Eye className="h-4 w-4" />
+                          <Eye className="h-3.5 w-3.5" />
                         </Link>
                       </div>
                     </td>
@@ -233,7 +225,7 @@ export const QuotationsList: React.FC = () => {
             </table>
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 };

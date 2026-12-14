@@ -127,19 +127,18 @@ export const InvoiceDetail: React.FC = () => {
       <div className="flex justify-between items-center no-print">
         <Link 
           to="/accounting/invoices" 
-          className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-dark-400 dark:hover:text-dark-200 transition"
+          className="inline-flex items-center text-xs font-semibold text-[#667085] hover:text-[#20252E] dark:text-[#98A2B3] dark:hover:text-[#F8F8F7] transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-1.5" />
           <span>Back to Invoices</span>
         </Link>
 
-        <div className="flex space-x-2">
-          {/* Transition Status Options */}
+        <div className="flex flex-wrap gap-2">
           {invoice.status === 'draft' && (
             <button
               onClick={() => updateStatusMutation.mutate('sent')}
               disabled={updateStatusMutation.isPending}
-              className="px-3.5 py-2 btn-blue-45 text-white font-semibold text-xs rounded-xl shadow transition active:scale-95"
+              className="h-9 px-3.5 bg-[#20252E] hover:bg-[#343B46] dark:bg-[#EA580C] dark:hover:bg-[#C2410C] text-white font-semibold text-xs rounded-[8px] transition-colors"
             >
               Issue Invoice (Mark Sent)
             </button>
@@ -148,7 +147,7 @@ export const InvoiceDetail: React.FC = () => {
           {invoice.status !== 'void' && invoice.status !== 'paid' && invoice.status !== 'draft' && (
             <button
               onClick={() => setShowPaymentModal(true)}
-              className="px-3.5 py-2 btn-green-45 text-white font-semibold text-xs rounded-xl shadow transition flex items-center space-x-1.5 active:scale-95"
+              className="h-9 px-3.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-xs rounded-[8px] transition-colors flex items-center space-x-1.5"
             >
               <CreditCard className="h-4 w-4" />
               <span>Record Payment</span>
@@ -163,7 +162,7 @@ export const InvoiceDetail: React.FC = () => {
                 }
               }}
               disabled={updateStatusMutation.isPending}
-              className="px-3.5 py-2 border border-red-200 text-red-600 dark:border-red-950 hover:bg-red-50 dark:hover:bg-red-950/20 font-semibold text-xs rounded-xl transition"
+              className="h-9 px-3.5 border border-[#FECACA] text-[#DC2626] dark:border-[#DC2626]/30 hover:bg-[#FEF2F2] dark:hover:bg-[#DC2626]/15 font-semibold text-xs rounded-[8px] transition-colors"
             >
               Void Invoice
             </button>
@@ -171,7 +170,7 @@ export const InvoiceDetail: React.FC = () => {
 
           <button
             onClick={handlePrint}
-            className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-dark-800 text-slate-700 dark:text-dark-200 font-semibold text-xs rounded-xl transition flex items-center space-x-1.5 shadow-xs"
+            className="h-9 px-3.5 bg-white hover:bg-[#F8F8F7] border border-[#E5E5E3] dark:border-[#343B46] dark:bg-[#20252E] text-[#20252E] dark:text-[#F8F8F7] font-semibold text-xs rounded-[8px] transition-colors flex items-center space-x-1.5"
           >
             <Printer className="h-4 w-4" />
             <span>Print / PDF</span>

@@ -99,47 +99,40 @@ export const IntegrationHub: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Header */}
-      <div className="relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-6 rounded-3xl shadow-sm">
-        {/* Subtle Ambient 45-deg orbs */}
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-[#fe7c02]/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 right-1/3 -mb-16 w-64 h-64 bg-[#028825]/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div className="flex items-center space-x-3.5 z-10">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#fe7c02] via-[#0062d1] to-[#028825] p-0.5 shadow-sm flex items-center justify-center flex-shrink-0">
-            <div className="w-full h-full bg-white dark:bg-dark-900 rounded-[14px] flex items-center justify-center">
-              <Radio className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-            </div>
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-5 rounded-xl shadow-clean flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-center space-x-3">
+          <div className="w-9 h-9 rounded-[8px] bg-[#FFF1E8] dark:bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FB923C] border border-[#FFC299]/60 dark:border-[#EA580C]/25 flex items-center justify-center flex-shrink-0">
+            <Radio className="h-4.5 w-4.5" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h1 className="text-xl font-black text-slate-800 dark:text-white leading-tight">
-                Integrations & Telephony Hub
+              <h1 className="text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
+                Integrations &amp; Telephony Hub
               </h1>
-              <span className="text-[10px] font-black bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300 px-1.5 py-0.5 rounded border border-orange-300">
-                CONNECTORS
+              <span className="text-[10px] font-semibold uppercase tracking-wider bg-[#FFF1E8] text-[#EA580C] dark:bg-[#EA580C]/15 dark:text-[#FB923C] px-2 py-0.5 rounded-md border border-[#FFC299]/70 dark:border-[#EA580C]/30">
+                Connectors
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-dark-400 mt-1">
-              Real-time webhook connectors for JustDial, IndiaMART Push API, click-to-call dialers (Exotel/Knowlarity), WhatsApp, and Email.
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-0.5">
+              Real-time webhook connectors for JustDial, IndiaMART Push API, VoIP dialers, WhatsApp, and Email.
             </p>
           </div>
         </div>
 
-        {/* Quick Health Pills */}
         <div className="flex items-center space-x-2">
-          <div className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 text-xs font-bold">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-[#ECFDF3] text-[#16A34A] border border-[#BBF7D0] dark:bg-[#16A34A]/15 dark:text-[#4ADE80] dark:border-[#16A34A]/30 text-xs font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
             <span>JustDial: Active</span>
           </div>
-          <div className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 text-xs font-bold">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-[#ECFDF3] text-[#16A34A] border border-[#BBF7D0] dark:bg-[#16A34A]/15 dark:text-[#4ADE80] dark:border-[#16A34A]/30 text-xs font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
             <span>IndiaMART: Active</span>
           </div>
         </div>
       </div>
 
       {/* Navigation Sub-Tabs */}
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-2 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-800 p-1.5 rounded-2xl">
+      <div className="grid grid-cols-2 md:grid-cols-6 gap-1.5 bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-1.5 rounded-[10px]">
         {[
           { id: 'justdial', name: 'JustDial Webhook' },
           { id: 'indiamart', name: 'IndiaMART Push API' },
@@ -151,9 +144,9 @@ export const IntegrationHub: React.FC = () => {
           <button
             key={tab.id}
             onClick={() => { setActiveChannel(tab.id as any); setTestResult(null); }}
-            className={`py-2 px-3 text-center rounded-xl text-xs font-bold transition ${activeChannel === tab.id
-                ? 'btn-blue-45 text-white shadow-sm'
-                : 'text-slate-600 dark:text-dark-400 hover:bg-slate-100 dark:hover:bg-dark-800'
+            className={`py-2 px-3 text-center rounded-[7px] text-xs font-semibold transition-colors ${activeChannel === tab.id
+                ? 'bg-[#20252E] text-white dark:bg-[#EA580C] dark:text-white'
+                : 'text-[#667085] dark:text-[#98A2B3] hover:bg-[#F8F8F7] dark:hover:bg-[#272D37]'
               }`}
           >
             {tab.name}

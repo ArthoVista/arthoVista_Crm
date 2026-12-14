@@ -522,26 +522,23 @@ export const FollowUpPlanner: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-4 pb-12">
+    <div className="max-w-7xl mx-auto space-y-5 pb-12">
       {/* 1. PIPELINE LIFECYCLE FUNNEL & SEGMENTED CONTROLS */}
-      <div className="bg-white/95 dark:bg-dark-900/90 border border-slate-200/80 dark:border-dark-800 rounded-2xl shadow-sm overflow-hidden backdrop-blur-xs">
-        {/* Sleek 45-degree Brand Gradient Accent Line on Top */}
-        <div className="h-[2px] w-full brand-tri-45" />
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl shadow-clean overflow-hidden">
+        <div className="p-3.5 sm:p-4 space-y-3">
 
-        <div className="p-3 sm:p-4 space-y-3.5">
-
-          {/* Row 1: Pipeline Stage Tabs (Merged 4-tab grid: Leads, Follow-Up, Converted, Lost Leads) */}
-          <div className="w-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-2 sm:gap-2.5">
-            {/* 1. Leads (Merged from My Leads, New Leads & Open Leads) */}
+          {/* Row 1: Pipeline Stage Tabs */}
+          <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {/* 1. Leads */}
             <Link
               to="/crm/leads"
-              className="group relative flex items-center justify-between p-2.5 sm:px-3 sm:py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border cursor-pointer bg-slate-50/70 hover:bg-white dark:bg-dark-800/60 dark:hover:bg-dark-750 text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-dark-700 hover:border-blue-400/60 dark:hover:border-blue-600/60 hover:text-blue-600 dark:hover:text-blue-400 shadow-2xs"
+              className="group relative flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors border cursor-pointer bg-[#F8F8F7] hover:bg-white dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3] border-[#E5E5E3] dark:border-[#343B46] hover:border-[#EA580C]/50"
             >
               <div className="flex items-center space-x-2 truncate">
-                <Users className="h-4 w-4 shrink-0 transition-colors text-blue-500 group-hover:scale-110" />
+                <Users className="h-4 w-4 shrink-0 text-[#EA580C]" />
                 <span className="truncate">Leads</span>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-xs font-black shrink-0 ml-1.5 transition-colors bg-slate-200/60 dark:bg-dark-700 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-dark-600/50">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 bg-white dark:bg-[#20252E] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46] tabular-nums">
                 {leadCounts.all ?? 0}
               </span>
             </Link>
@@ -549,13 +546,13 @@ export const FollowUpPlanner: React.FC = () => {
             {/* 2. Follow-Up (ACTIVE) */}
             <Link
               to="/crm/followups"
-              className="group relative flex items-center justify-between p-2.5 sm:px-3 sm:py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border cursor-pointer btn-blue-45 text-white border-blue-500 shadow-md shadow-blue-500/30 ring-2 ring-blue-400/40"
+              className="group relative flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors border cursor-pointer bg-[#20252E] text-white border-[#20252E] dark:bg-[#EA580C] dark:border-[#EA580C] shadow-clean"
             >
               <div className="flex items-center space-x-2 truncate">
-                <Clock className="h-4 w-4 shrink-0 text-white" />
+                <Clock className="h-4 w-4 shrink-0 text-[#FB923C] dark:text-white" />
                 <span className="truncate">Follow-Up</span>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-xs font-black shrink-0 ml-1.5 bg-white/20 text-white backdrop-blur-xs border border-white/25">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 bg-[#EA580C] text-white dark:bg-white/20 tabular-nums">
                 {(stats.pending ?? 0) + (stats.upcoming ?? 0)}
               </span>
             </Link>
@@ -563,13 +560,13 @@ export const FollowUpPlanner: React.FC = () => {
             {/* 3. Converted */}
             <Link
               to="/crm/converted-leads"
-              className="group relative flex items-center justify-between p-2.5 sm:px-3 sm:py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border cursor-pointer bg-slate-50/70 hover:bg-white dark:bg-dark-800/60 dark:hover:bg-dark-750 text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-dark-700 hover:border-emerald-400/60 dark:hover:border-emerald-600/60 hover:text-emerald-600 dark:hover:text-emerald-400 shadow-2xs"
+              className="group relative flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors border cursor-pointer bg-[#F8F8F7] hover:bg-white dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3] border-[#E5E5E3] dark:border-[#343B46] hover:border-[#16A34A]/50"
             >
               <div className="flex items-center space-x-2 truncate">
-                <Trophy className="h-4 w-4 shrink-0 transition-colors text-[#028825] group-hover:scale-110" />
+                <Trophy className="h-4 w-4 shrink-0 text-[#16A34A]" />
                 <span className="truncate">Converted</span>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-xs font-black shrink-0 ml-1.5 transition-colors bg-slate-200/60 dark:bg-dark-700 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-dark-600/50">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 bg-white dark:bg-[#20252E] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46] tabular-nums">
                 {leadCounts.converted}
               </span>
             </Link>
@@ -577,78 +574,70 @@ export const FollowUpPlanner: React.FC = () => {
             {/* 4. Lost Leads */}
             <Link
               to="/crm/lost-leads"
-              className="group relative flex items-center justify-between p-2.5 sm:px-3 sm:py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border cursor-pointer bg-slate-50/70 hover:bg-white dark:bg-dark-800/60 dark:hover:bg-dark-750 text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-dark-700 hover:border-rose-400/60 dark:hover:border-rose-600/60 hover:text-rose-600 dark:hover:text-rose-400 shadow-2xs"
+              className="group relative flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors border cursor-pointer bg-[#F8F8F7] hover:bg-white dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#20252E] dark:text-[#E5E5E3] border-[#E5E5E3] dark:border-[#343B46] hover:border-[#DC2626]/50"
             >
               <div className="flex items-center space-x-2 truncate">
-                <XCircle className="h-4 w-4 shrink-0 transition-colors text-rose-500 group-hover:scale-110" />
+                <XCircle className="h-4 w-4 shrink-0 text-[#DC2626]" />
                 <span className="truncate">Lost Leads</span>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-xs font-black shrink-0 ml-1.5 transition-colors bg-slate-200/60 dark:bg-dark-700 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-dark-600/50">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 bg-white dark:bg-[#20252E] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46] tabular-nums">
                 {leadCounts.lost}
               </span>
             </Link>
           </div>
 
-          {/* Row 2: Follow-Up Sub-Pipeline Filter Strip (Only 2 sub pipelines: Pending and Upcoming) */}
-          <div className="pt-2 border-t border-slate-100 dark:border-dark-800/80">
-            <div className="bg-slate-50/80 dark:bg-dark-950/70 rounded-xl p-2 sm:p-2.5 border border-slate-200/70 dark:border-dark-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div className="flex items-center space-x-2 shrink-0">
-                <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">
-                  <Filter className="h-3.5 w-3.5 text-blue-500" />
-                  <span className="uppercase text-[11px] tracking-wider text-slate-500 dark:text-slate-400">
-                    Follow-Up Views:
-                  </span>
-                </div>
+          {/* Row 2: Follow-Up Sub-Pipeline Filter Strip */}
+          <div className="pt-2.5 border-t border-[#E5E5E3] dark:border-[#343B46]">
+            <div className="bg-[#F8F8F7] dark:bg-[#171B22] rounded-[10px] p-2 border border-[#E5E5E3] dark:border-[#343B46] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex items-center space-x-1.5 px-1 text-xs font-semibold text-[#667085] dark:text-[#98A2B3] shrink-0">
+                <Filter className="h-3.5 w-3.5 text-[#EA580C]" />
+                <span className="uppercase text-[10px] tracking-wider">Views</span>
               </div>
 
-              <div className="w-full">
-                <div className="w-full grid grid-cols-2 gap-2 sm:gap-3">
-                  {/* Subpipeline 1: Pending */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubPipeline('pending');
-                      setPeriodFilter('pending');
-                      setStatusFilter('pending');
-                    }}
-                    className={`flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${subPipeline === 'pending'
-                        ? 'btn-blue-45 text-white shadow-xs ring-1 ring-blue-400/30'
-                        : 'bg-white dark:bg-dark-800/90 hover:bg-slate-100 dark:hover:bg-dark-750 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-dark-700 hover:border-blue-400/60'
-                      }`}
-                  >
-                    <div className="flex items-center space-x-2 truncate">
-                      <Clock className="h-4 w-4 shrink-0" />
-                      <span className="truncate">Pending</span>
-                    </div>
-                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subPipeline === 'pending' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
-                      }`}>
-                      {stats.pending ?? 0}
-                    </span>
-                  </button>
+              <div className="w-full grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubPipeline('pending');
+                    setPeriodFilter('pending');
+                    setStatusFilter('pending');
+                  }}
+                  className={`flex items-center justify-between px-3.5 py-2 rounded-[8px] text-xs font-semibold transition-colors border cursor-pointer ${subPipeline === 'pending'
+                    ? 'bg-[#FFF1E8] text-[#EA580C] border-[#EA580C]/60 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/40'
+                    : 'bg-white dark:bg-[#20252E] text-[#667085] dark:text-[#98A2B3] border-[#E5E5E3] dark:border-[#343B46] hover:text-[#20252E] dark:hover:text-[#F8F8F7]'
+                    }`}
+                >
+                  <div className="flex items-center space-x-2 truncate">
+                    <Clock className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">Pending</span>
+                  </div>
+                  <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 tabular-nums ${subPipeline === 'pending' ? 'bg-[#EA580C] text-white' : 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3]'
+                    }`}>
+                    {stats.pending ?? 0}
+                  </span>
+                </button>
 
-                  {/* Subpipeline 2: Upcoming */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubPipeline('upcoming');
-                      setPeriodFilter('upcoming');
-                      setStatusFilter('pending');
-                    }}
-                    className={`flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${subPipeline === 'upcoming'
-                        ? 'bg-gradient-to-br from-amber-500 to-amber-600 text-white shadow-xs ring-1 ring-amber-400/30'
-                        : 'bg-white dark:bg-dark-800/90 hover:bg-slate-100 dark:hover:bg-dark-750 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-dark-700 hover:border-amber-400/60'
-                      }`}
-                  >
-                    <div className="flex items-center space-x-2 truncate">
-                      <Calendar className="h-4 w-4 shrink-0" />
-                      <span className="truncate">Upcoming</span>
-                    </div>
-                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subPipeline === 'upcoming' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
-                      }`}>
-                      {stats.upcoming ?? 0}
-                    </span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubPipeline('upcoming');
+                    setPeriodFilter('upcoming');
+                    setStatusFilter('pending');
+                  }}
+                  className={`flex items-center justify-between px-3.5 py-2 rounded-[8px] text-xs font-semibold transition-colors border cursor-pointer ${subPipeline === 'upcoming'
+                    ? 'bg-[#FFF1E8] text-[#EA580C] border-[#EA580C]/60 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/40'
+                    : 'bg-white dark:bg-[#20252E] text-[#667085] dark:text-[#98A2B3] border-[#E5E5E3] dark:border-[#343B46] hover:text-[#20252E] dark:hover:text-[#F8F8F7]'
+                    }`}
+                >
+                  <div className="flex items-center space-x-2 truncate">
+                    <Calendar className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">Upcoming</span>
+                  </div>
+                  <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ml-1.5 tabular-nums ${subPipeline === 'upcoming' ? 'bg-[#EA580C] text-white' : 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3]'
+                    }`}>
+                    {stats.upcoming ?? 0}
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -656,22 +645,22 @@ export const FollowUpPlanner: React.FC = () => {
       </div>
 
       {/* 2. CONTROLS, SEARCH & ACTION BAR */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200/80 dark:border-dark-800 p-3 sm:p-3.5 rounded-2xl shadow-xs space-y-2.5">
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] p-3.5 rounded-xl shadow-clean">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
           {/* Search Input */}
           <div className="relative flex-1 max-w-md">
-            <Search className="h-4 w-4 absolute left-3 top-2.5 text-slate-400" />
+            <Search className="h-4 w-4 absolute left-3 top-2.5 text-[#98A2B3]" />
             <input
               type="text"
               placeholder="Search contact, company, phone, purpose or notes..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-8 py-1.5 rounded-xl bg-slate-50 dark:bg-dark-800 border border-slate-200/80 dark:border-dark-700 text-xs font-medium text-slate-900 dark:text-white placeholder-slate-400 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
+              className="w-full h-9 pl-9 pr-8 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-xs text-[#20252E] dark:text-[#F8F8F7] outline-none focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="absolute right-2.5 top-2.5 text-[#98A2B3] hover:text-[#20252E] dark:hover:text-[#F8F8F7]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -683,12 +672,12 @@ export const FollowUpPlanner: React.FC = () => {
             <select
               value={channelFilter}
               onChange={(e) => setChannelFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-dark-800 border border-slate-200/80 dark:border-dark-700 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none cursor-pointer"
+              className="h-9 px-3 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-xs font-medium text-[#20252E] dark:text-[#E5E5E3] outline-none focus:border-[#EA580C] cursor-pointer"
             >
               <option value="all">All Channels</option>
-              <option value="whatsapp">💬 WhatsApp</option>
-              <option value="phone">📞 Phone Call</option>
-              <option value="email">✉️ Email</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="phone">Phone Call</option>
+              <option value="email">Email</option>
             </select>
 
             <select
@@ -702,19 +691,19 @@ export const FollowUpPlanner: React.FC = () => {
                   setSubPipeline('pending');
                 }
               }}
-              className="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-dark-800 border border-slate-200/80 dark:border-dark-700 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none cursor-pointer"
+              className="h-9 px-3 rounded-[8px] bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-xs font-medium text-[#20252E] dark:text-[#E5E5E3] outline-none focus:border-[#EA580C] cursor-pointer"
             >
               {subPipeline === 'pending' ? (
                 <>
-                  <option value="pending">⏳ All Pending (Due & Overdue)</option>
-                  <option value="today">⚡ Today Due Only</option>
-                  <option value="overdue">⚠️ Overdue Only</option>
-                  <option value="all">📅 All Dates</option>
+                  <option value="pending">All Pending (Due &amp; Overdue)</option>
+                  <option value="today">Today Due Only</option>
+                  <option value="overdue">Overdue Only</option>
+                  <option value="all">All Dates</option>
                 </>
               ) : (
                 <>
-                  <option value="upcoming">⏳ All Upcoming (Future)</option>
-                  <option value="all">📅 All Dates</option>
+                  <option value="upcoming">All Upcoming (Future)</option>
+                  <option value="all">All Dates</option>
                 </>
               )}
             </select>
@@ -722,15 +711,15 @@ export const FollowUpPlanner: React.FC = () => {
             <button
               onClick={() => refetch()}
               disabled={isFetching}
-              className="p-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-dark-800 dark:hover:bg-dark-750 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-dark-700 transition cursor-pointer"
+              className="h-9 w-9 rounded-[8px] bg-[#F8F8F7] hover:bg-[#F1F1EF] dark:bg-[#171B22] dark:hover:bg-[#272D37] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46] flex items-center justify-center transition-colors cursor-pointer"
               title="Refresh Records"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin text-blue-600' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin text-[#EA580C]' : ''}`} />
             </button>
 
             <button
               onClick={() => { resetScheduleForm(); setShowScheduleModal(true); }}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl btn-tri-45 font-bold text-xs shadow-xs hover:shadow transition active:scale-95 cursor-pointer"
+              className="inline-flex items-center space-x-1.5 h-9 px-3.5 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs shadow-xs transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Schedule Follow-up</span>
@@ -754,38 +743,40 @@ export const FollowUpPlanner: React.FC = () => {
         </div>
       )}
 
-      {/* 4. MAIN FOLLOW-UP LEADS TABLE (MATCHING LEADS LIST) */}
-      <div className="bg-white dark:bg-dark-900 border border-slate-200/80 dark:border-dark-800 rounded-2xl p-4 shadow-xs space-y-4">
+      {/* 4. MAIN FOLLOW-UP LEADS TABLE */}
+      <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-4 sm:p-5 shadow-clean space-y-4">
         {isFollowupsLoading ? (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {[...Array(6)].map((_, idx) => (
-              <div key={idx} className="h-12 bg-slate-100 dark:bg-dark-800/60 rounded-xl animate-pulse flex items-center justify-between px-4">
-                <div className="h-4 w-32 bg-slate-200 dark:bg-dark-700 rounded"></div>
-                <div className="h-4 w-24 bg-slate-200 dark:bg-dark-700 rounded"></div>
-                <div className="h-4 w-28 bg-slate-200 dark:bg-dark-700 rounded"></div>
-                <div className="h-4 w-20 bg-slate-200 dark:bg-dark-700 rounded"></div>
+              <div key={idx} className="h-12 bg-[#F8F8F7] dark:bg-[#171B22] rounded-[8px] animate-pulse flex items-center justify-between px-4">
+                <div className="h-3.5 w-32 bg-[#E5E5E3] dark:bg-[#343B46] rounded"></div>
+                <div className="h-3.5 w-24 bg-[#E5E5E3] dark:bg-[#343B46] rounded"></div>
+                <div className="h-3.5 w-28 bg-[#E5E5E3] dark:bg-[#343B46] rounded"></div>
+                <div className="h-3.5 w-20 bg-[#E5E5E3] dark:bg-[#343B46] rounded"></div>
               </div>
             ))}
           </div>
         ) : followupsData.length === 0 ? (
-          <div className="py-16 text-center space-y-3">
-            <Calendar className="h-12 w-12 text-slate-300 dark:text-dark-600 mx-auto" />
-            <p className="text-base font-bold text-slate-800 dark:text-white">No Follow-ups Found</p>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
+          <div className="py-14 text-center space-y-3">
+            <div className="w-11 h-11 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46] text-[#667085] flex items-center justify-center mx-auto">
+              <Calendar className="h-5 w-5" />
+            </div>
+            <p className="text-sm font-semibold text-[#20252E] dark:text-[#F8F8F7]">No Follow-ups Found</p>
+            <p className="text-xs text-[#667085] dark:text-[#98A2B3] max-w-sm mx-auto">
               All caught up! No scheduled calls or outreach tasks match your selected filter criteria.
             </p>
             <button
               onClick={() => { resetScheduleForm(); setShowScheduleModal(true); }}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl btn-tri-45 font-bold text-xs shadow-md transition cursor-pointer"
+              className="inline-flex items-center space-x-1.5 h-9 px-4 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs transition-colors cursor-pointer"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-3.5 w-3.5" />
               <span>Schedule New Follow-up</span>
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto border border-slate-200/80 dark:border-dark-800 rounded-2xl">
-            <table className="w-full text-left text-xs text-slate-600 dark:text-dark-300">
-              <thead className="bg-slate-50 dark:bg-dark-800 text-slate-700 dark:text-white font-bold text-[10px] uppercase tracking-wider border-b border-slate-200/80 dark:border-dark-700">
+          <div className="overflow-x-auto border border-[#E5E5E3] dark:border-[#343B46] rounded-[10px]">
+            <table className="w-full text-left text-xs text-[#667085] dark:text-[#98A2B3]">
+              <thead className="bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] font-semibold text-[11px] uppercase tracking-wider border-b border-[#E5E5E3] dark:border-[#343B46]">
                 <tr>
                   <th className="p-3 whitespace-nowrap">LEAD ID</th>
                   <th className="p-3 whitespace-nowrap">LEAD DETAILS</th>

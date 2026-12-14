@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,202 +6,222 @@
 
 @layer base {
   :root {
-    --bg-canvas: #f8fafc;
-    --bg-surface: #ffffff;
-    --border-subtle: #f1f5f9;
-    --border-card: #e2e8f0;
+    color-scheme: light;
+    --bg-canvas: #F8F8F7;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F1EF;
+    --border-default: #E5E5E3;
+    --border-subtle: #EEEEEC;
+    --text-primary: #20252E;
+    --text-secondary: #667085;
+    --text-muted: #98A2B3;
+    --graphite-primary: #20252E;
+    --graphite-deep: #171B22;
+    --graphite-secondary: #343B46;
+    --orange-primary: #EA580C;
+    --orange-secondary: #FB923C;
+    --orange-soft: #FFF1E8;
+    --semantic-success: #16A34A;
+    --semantic-warning: #D97706;
+    --semantic-danger: #DC2626;
+    --semantic-info: #2563EB;
+    accent-color: #EA580C;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --bg-canvas: #171B22;
+    --bg-surface: #20252E;
+    --bg-subtle: #272D37;
+    --border-default: #343B46;
+    --border-subtle: #2B313B;
+    --text-primary: #F8F8F7;
+    --text-secondary: #98A2B3;
+    --text-muted: #667085;
+    accent-color: #FB923C;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
   body {
-    @apply bg-slate-50/80 text-slate-900 font-sans antialiased dark:bg-dark-950 dark:text-dark-50;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  .dark body {
-    color: #f8fafc;
-  }
-
-  /* Universal high-contrast readability enhancements */
   input,
   select,
   textarea {
-    color: #0f172a;
-  }
-
-  .dark input,
-  .dark select,
-  .dark textarea {
-    color: #f8fafc;
+    color: var(--text-primary);
   }
 
   input::placeholder,
   textarea::placeholder,
   select::placeholder {
-    color: #64748b;
-    opacity: 0.9;
+    color: #98A2B3;
+    opacity: 1;
   }
 
   .dark input::placeholder,
   .dark textarea::placeholder {
-    color: #94a3b8;
-    opacity: 0.9;
+    color: #667085;
   }
 
   ::selection {
-    background-color: #3b82f6;
-    color: #ffffff;
+    background-color: #EA580C;
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #EA580C;
+    outline-offset: 2px;
   }
 }
 
-/* High-contrast clarity overrides for readable UI copy */
+/* =========================================================================
+   Unified Surface, Button & Control Tokens (Graphite + Orange)
+   ========================================================================= */
+.crm-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(23, 27, 34, 0.04);
+}
+
+.crm-card-hover {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.crm-card-hover:hover {
+  border-color: #D0D5DD;
+  box-shadow: 0 4px 12px -2px rgba(23, 27, 34, 0.06);
+}
+
+.dark .crm-card-hover:hover {
+  border-color: #475467;
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.35);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(23, 27, 34, 0.04);
+}
+
+.surface-card-hover {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.surface-card-hover:hover {
+  border-color: #D0D5DD;
+  box-shadow: 0 4px 12px -2px rgba(23, 27, 34, 0.06);
+}
+
+.surface-luminous {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: 0 1px 3px rgba(23, 27, 34, 0.04);
+}
+
+/* Accessible secondary / muted copy contrast helpers */
 .text-subtle {
-  color: #334155;
+  color: #667085;
 }
 
 .dark .text-subtle {
-  color: #cbd5e1;
+  color: #98A2B3;
 }
 
-/* Elevate faint slate-400 / slate-500 / gray-400 classes to ensure WCAG AAA readability */
+/* Restrained readability guards for any legacy slate/gray utility classes */
 .text-slate-400 {
-  color: #475569 !important;
+  color: #667085;
 }
 
 .dark .text-slate-400 {
-  color: #cbd5e1 !important;
+  color: #98A2B3;
 }
 
 .text-slate-500 {
-  color: #334155 !important;
+  color: #667085;
 }
 
 .dark .text-slate-500 {
-  color: #e2e8f0 !important;
-}
-
-.text-gray-400 {
-  color: #4b5563 !important;
-}
-
-.dark .text-gray-400 {
-  color: #cbd5e1 !important;
-}
-
-.text-gray-500 {
-  color: #374151 !important;
-}
-
-.dark .text-gray-500 {
-  color: #e5e7eb !important;
-}
-
-.text-dark-400 {
-  color: #cbd5e1 !important;
-}
-
-.text-dark-500 {
-  color: #e2e8f0 !important;
+  color: #98A2B3;
 }
 
 /* =========================================================================
-   Executive Quotation Document Canvas (Always Pure White Paper with Dark Text)
-   Prevents Dark Mode from turning inputs & copy white-on-white.
+   Modernized Action Classes (Replacing legacy multi-color gradients)
    ========================================================================= */
-.printable-document,
-.dark .printable-document {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
+.brand-topbar-stripe {
+  display: none;
 }
 
-/* Force all form controls within the quotation paper to remain dark text on white */
-.printable-document input,
-.printable-document select,
-.printable-document textarea,
-.dark .printable-document input,
-.dark .printable-document select,
-.dark .printable-document textarea {
-  color: #0f172a !important;
-  background-color: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  -webkit-text-fill-color: #0f172a !important;
+.btn-tri-45,
+.btn-orange-45 {
+  background: #EA580C;
+  color: #FFFFFF;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+  box-shadow: 0 1px 2px rgba(234, 88, 12, 0.25);
 }
 
-.printable-document input:focus,
-.printable-document select:focus,
-.printable-document textarea:focus,
-.dark .printable-document input:focus,
-.dark .printable-document select:focus,
-.dark .printable-document textarea:focus {
-  border-color: #2563eb !important;
-  outline: none !important;
+.btn-tri-45:hover,
+.btn-orange-45:hover {
+  background: #C2410C;
+  box-shadow: 0 4px 10px -2px rgba(234, 88, 12, 0.3);
 }
 
-.printable-document select option,
-.dark .printable-document select option {
-  color: #0f172a !important;
-  background-color: #ffffff !important;
+.btn-tri-45:active,
+.btn-orange-45:active {
+  transform: translateY(0.5px);
 }
 
-.printable-document input::placeholder,
-.printable-document textarea::placeholder,
-.dark .printable-document input::placeholder,
-.dark .printable-document textarea::placeholder {
-  color: #64748b !important;
-  -webkit-text-fill-color: #64748b !important;
-  opacity: 0.85 !important;
+.btn-blue-45 {
+  background: #20252E;
+  color: #FFFFFF;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 1px 2px rgba(23, 27, 34, 0.2);
 }
 
-/* High-contrast text clarity overrides inside printable-document */
-.printable-document .text-slate-400,
-.printable-document .text-gray-400,
-.dark .printable-document .text-slate-400,
-.dark .printable-document .text-gray-400 {
-  color: #475569 !important;
+.btn-blue-45:hover {
+  background: #343B46;
 }
 
-.printable-document .text-slate-500,
-.printable-document .text-gray-500,
-.dark .printable-document .text-slate-500,
-.dark .printable-document .text-gray-500 {
-  color: #334155 !important;
+.dark .btn-blue-45 {
+  background: #EA580C;
+  color: #FFFFFF;
 }
 
-.printable-document .text-slate-600,
-.printable-document .text-gray-600,
-.dark .printable-document .text-slate-600,
-.dark .printable-document .text-gray-600 {
-  color: #1e293b !important;
+.dark .btn-blue-45:hover {
+  background: #FB923C;
+  color: #171B22;
 }
 
-.printable-document .text-slate-700,
-.printable-document .text-gray-700,
-.dark .printable-document .text-slate-700,
-.dark .printable-document .text-gray-700 {
-  color: #0f172a !important;
+.btn-green-45 {
+  background: #16A34A;
+  color: #FFFFFF;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 1px 2px rgba(22, 163, 74, 0.2);
 }
 
-.printable-document .text-slate-800,
-.printable-document .text-gray-800,
-.dark .printable-document .text-slate-800,
-.dark .printable-document .text-gray-800 {
-  color: #020617 !important;
+.btn-green-45:hover {
+  background: #15803D;
 }
 
-.printable-document .text-slate-900,
-.printable-document .text-gray-900,
-.printable-document .text-black,
-.dark .printable-document .text-slate-900,
-.dark .printable-document .text-gray-900,
-.dark .printable-document .text-black {
-  color: #000000 !important;
+/* Native dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
 }
 
-/* Custom Scrollbar & Layout Stability */
-html {
-  scrollbar-gutter: stable;
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 /* Prevent resize vibration & layout thrashing when dragging DevTools or resizing window */
@@ -213,58 +233,123 @@ html {
   animation: none !important;
 }
 
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-transparent;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-200 hover:bg-slate-300 dark:bg-dark-800 dark:hover:bg-dark-700 rounded-full transition-colors;
+  background: #D0D5DD;
+  border-radius: 9999px;
 }
 
-/* Enterprise Glass & Border Utilities */
-.surface-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 1rem;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+::-webkit-scrollbar-thumb:hover {
+  background: #98A2B3;
 }
 
-.dark .surface-card {
-  background-color: #0f172a;
-  border-color: rgba(30, 41, 59, 0.8);
+.dark ::-webkit-scrollbar-thumb {
+  background: #343B46;
 }
 
-.surface-card-hover {
-  transition: all 0.2s ease-in-out;
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475467;
 }
 
-.surface-card-hover:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -2px rgba(0, 0, 0, 0.03);
+/* =========================================================================
+   Executive Quotation Document Canvas (Always Pure White Paper with Dark Text)
+   Prevents Dark Mode from turning inputs & copy white-on-white.
+   ========================================================================= */
+.printable-document,
+.dark .printable-document {
+  background-color: #ffffff !important;
+  color: #20252E !important;
 }
 
-.surface-luminous {
-  background-color: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.7);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 2px 4px 0 rgba(0, 0, 0, 0.02), 0 12px 24px -4px rgba(0, 0, 0, 0.04);
+.printable-document input,
+.printable-document select,
+.printable-document textarea,
+.dark .printable-document input,
+.dark .printable-document select,
+.dark .printable-document textarea {
+  color: #20252E !important;
+  background-color: #ffffff !important;
+  border-color: #D0D5DD !important;
+  -webkit-text-fill-color: #20252E !important;
 }
 
-.dark .surface-luminous {
-  background-color: #0f172a;
-  border-color: rgba(30, 41, 59, 0.8);
+.printable-document input:focus,
+.printable-document select:focus,
+.printable-document textarea:focus,
+.dark .printable-document input:focus,
+.dark .printable-document select:focus,
+.dark .printable-document textarea:focus {
+  border-color: #EA580C !important;
+  outline: none !important;
 }
 
-.badge-glow-blue {
-  box-shadow: 0 0 12px -2px rgba(59, 130, 246, 0.25);
+.printable-document select option,
+.dark .printable-document select option {
+  color: #20252E !important;
+  background-color: #ffffff !important;
 }
 
-.badge-glow-emerald {
-  box-shadow: 0 0 12px -2px rgba(16, 185, 129, 0.25);
+.printable-document input::placeholder,
+.printable-document textarea::placeholder,
+.dark .printable-document input::placeholder,
+.dark .printable-document textarea::placeholder {
+  color: #667085 !important;
+  -webkit-text-fill-color: #667085 !important;
+  opacity: 0.85 !important;
+}
+
+/* High-contrast text clarity overrides inside printable-document */
+.printable-document .text-slate-400,
+.printable-document .text-gray-400,
+.dark .printable-document .text-slate-400,
+.dark .printable-document .text-gray-400 {
+  color: #475467 !important;
+}
+
+.printable-document .text-slate-500,
+.printable-document .text-gray-500,
+.dark .printable-document .text-slate-500,
+.dark .printable-document .text-gray-500 {
+  color: #343B46 !important;
+}
+
+.printable-document .text-slate-600,
+.printable-document .text-gray-600,
+.dark .printable-document .text-slate-600,
+.dark .printable-document .text-gray-600 {
+  color: #20252E !important;
+}
+
+.printable-document .text-slate-700,
+.printable-document .text-gray-700,
+.dark .printable-document .text-slate-700,
+.dark .printable-document .text-gray-700 {
+  color: #171B22 !important;
+}
+
+.printable-document .text-slate-800,
+.printable-document .text-gray-800,
+.dark .printable-document .text-slate-800,
+.dark .printable-document .text-gray-800 {
+  color: #171B22 !important;
+}
+
+.printable-document .text-slate-900,
+.printable-document .text-gray-900,
+.printable-document .text-black,
+.dark .printable-document .text-slate-900,
+.dark .printable-document .text-gray-900,
+.dark .printable-document .text-black {
+  color: #000000 !important;
 }
 
 /* =========================================================
@@ -276,7 +361,6 @@ html {
     margin: 8mm 10mm !important;
   }
 
-  /* Universal print resets */
   *,
   *::before,
   *::after {
@@ -286,7 +370,6 @@ html {
     print-color-adjust: exact !important;
   }
 
-  /* Force clean white background on page wrappers while preserving watermarks */
   html,
   html.dark,
   body,
@@ -302,10 +385,9 @@ html {
   article {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    color: #0f172a !important;
+    color: #20252E !important;
   }
 
-  /* Hide app chrome: sidebar, top header, action toolbars, floating elements */
   aside,
   header,
   nav,
@@ -326,18 +408,16 @@ html {
     border: none !important;
   }
 
-  /* Universal high-contrast text visibility in print - prevents dark mode white-on-white text */
   h1, h2, h3, h4, h5, h6,
   p, span, div, strong, b, em, label,
   td, th, li, a,
   .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
   .dark p, .dark span, .dark div, .dark strong, .dark b, .dark em, .dark label,
   .dark td, .dark th, .dark li, .dark a {
-    color: #0f172a !important;
-    -webkit-text-fill-color: #0f172a !important;
+    color: #20252E !important;
+    -webkit-text-fill-color: #20252E !important;
   }
 
-  /* Secondary & muted copy in print */
   .text-slate-400,
   .text-slate-500,
   .text-slate-600,
@@ -345,35 +425,32 @@ html {
   .dark .text-slate-500,
   .dark .text-dark-400,
   .dark .text-dark-500 {
-    color: #475569 !important;
-    -webkit-text-fill-color: #475569 !important;
+    color: #667085 !important;
+    -webkit-text-fill-color: #667085 !important;
   }
 
-  /* High emphasis / Headings / Amounts */
   .font-black,
   .font-bold,
   .dark .font-black,
   .dark .font-bold {
-    color: #020617 !important;
-    -webkit-text-fill-color: #020617 !important;
+    color: #171B22 !important;
+    -webkit-text-fill-color: #171B22 !important;
   }
 
-  /* Brand colored accents in print */
   .text-primary-600,
   .dark .text-primary-400 {
-    color: #1d4ed8 !important;
-    -webkit-text-fill-color: #1d4ed8 !important;
+    color: #EA580C !important;
+    -webkit-text-fill-color: #EA580C !important;
     font-weight: 800 !important;
   }
 
   .text-green-600,
   .text-green-700,
   .dark .text-green-400 {
-    color: #047857 !important;
-    -webkit-text-fill-color: #047857 !important;
+    color: #16A34A !important;
+    -webkit-text-fill-color: #16A34A !important;
   }
 
-  /* Printable document container styling (Quotation) */
   .printable-document {
     display: flex !important;
     flex-direction: column !important;
@@ -393,26 +470,24 @@ html {
     break-inside: avoid !important;
   }
 
-  /* Print Invoice Card container styling (Invoice) */
   .print-invoice-card {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
     padding: 24px 28px !important;
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid #E5E5E3 !important;
     border-radius: 8px !important;
     box-shadow: none !important;
     background: #ffffff !important;
     background-color: #ffffff !important;
-    color: #0f172a !important;
+    color: #20252E !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     position: relative !important;
     overflow: hidden !important;
   }
 
-  /* Table styling */
   table {
     width: 100% !important;
     border-collapse: collapse !important;
@@ -425,32 +500,32 @@ html {
   }
 
   thead tr {
-    background: #f1f5f9 !important;
-    background-color: #f1f5f9 !important;
-    border-bottom: 2px solid #cbd5e1 !important;
+    background: #F8F8F7 !important;
+    background-color: #F8F8F7 !important;
+    border-bottom: 2px solid #E5E5E3 !important;
   }
 
   thead th {
-    color: #0f172a !important;
-    -webkit-text-fill-color: #0f172a !important;
-    background: #f1f5f9 !important;
-    background-color: #f1f5f9 !important;
+    color: #20252E !important;
+    -webkit-text-fill-color: #20252E !important;
+    background: #F8F8F7 !important;
+    background-color: #F8F8F7 !important;
     font-weight: 700 !important;
-    border-color: #cbd5e1 !important;
+    border-color: #E5E5E3 !important;
     padding: 8px 12px !important;
   }
 
   tbody tr {
-    border-bottom: 1px solid #e2e8f0 !important;
+    border-bottom: 1px solid #E5E5E3 !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
   tbody td {
-    color: #0f172a !important;
-    -webkit-text-fill-color: #0f172a !important;
+    color: #20252E !important;
+    -webkit-text-fill-color: #20252E !important;
     background: transparent !important;
-    border-color: #e2e8f0 !important;
+    border-color: #E5E5E3 !important;
     padding: 8px 12px !important;
   }
 
@@ -459,7 +534,6 @@ html {
     break-inside: avoid !important;
   }
 
-  /* Document Watermark Print Rules (must preserve subtle diagonal brand & official stamp) */
   .document-watermark,
   .document-watermark * {
     background: transparent !important;
@@ -477,14 +551,14 @@ html {
 
   .document-watermark .watermark-text,
   .dark .document-watermark .watermark-text {
-    color: rgba(15, 23, 42, 0.065) !important;
-    -webkit-text-fill-color: rgba(15, 23, 42, 0.065) !important;
+    color: rgba(32, 37, 46, 0.065) !important;
+    -webkit-text-fill-color: rgba(32, 37, 46, 0.065) !important;
   }
 
   .document-watermark svg.watermark-text,
   .dark .document-watermark svg.watermark-text {
-    stroke: rgba(15, 23, 42, 0.065) !important;
-    color: rgba(15, 23, 42, 0.065) !important;
+    stroke: rgba(32, 37, 46, 0.065) !important;
+    color: rgba(32, 37, 46, 0.065) !important;
   }
 
   .document-watermark .watermark-stamp-draft {
@@ -500,9 +574,9 @@ html {
   }
 
   .document-watermark .watermark-stamp-paid {
-    color: rgba(5, 150, 105, 0.5) !important;
-    border-color: rgba(5, 150, 105, 0.5) !important;
-    -webkit-text-fill-color: rgba(5, 150, 105, 0.5) !important;
+    color: rgba(22, 163, 74, 0.5) !important;
+    border-color: rgba(22, 163, 74, 0.5) !important;
+    -webkit-text-fill-color: rgba(22, 163, 74, 0.5) !important;
   }
 
   .document-watermark .watermark-stamp-partial {
@@ -512,100 +586,18 @@ html {
   }
 
   .document-watermark .watermark-stamp-accepted {
-    color: rgba(5, 150, 105, 0.5) !important;
-    border-color: rgba(5, 150, 105, 0.5) !important;
-    -webkit-text-fill-color: rgba(5, 150, 105, 0.5) !important;
+    color: rgba(22, 163, 74, 0.5) !important;
+    border-color: rgba(22, 163, 74, 0.5) !important;
+    -webkit-text-fill-color: rgba(22, 163, 74, 0.5) !important;
   }
 
   .document-watermark .watermark-stamp-void {
-    color: rgba(225, 29, 72, 0.5) !important;
-    border-color: rgba(225, 29, 72, 0.5) !important;
-    -webkit-text-fill-color: rgba(225, 29, 72, 0.5) !important;
+    color: rgba(220, 38, 38, 0.5) !important;
+    border-color: rgba(220, 38, 38, 0.5) !important;
+    -webkit-text-fill-color: rgba(220, 38, 38, 0.5) !important;
   }
 }
 
-/* =========================================================================
-   Brand Logo 45-Degree Tri-Color System (Orange #fe7c02 -> Blue #0062d1 -> Green #028825)
-   ========================================================================= */
-
-/* 45-Degree Brand Gradient Fill */
-.brand-tri-45 {
-  background: linear-gradient(135deg, #fe7c02 0%, #0062d1 50%, #028825 100%);
-}
-
-.brand-tri-45-reverse {
-  background: linear-gradient(45deg, #028825 0%, #0062d1 50%, #fe7c02 100%);
-}
-
-/* 45-Degree Brand Gradient Text */
-.brand-tri-text-45 {
-  background: linear-gradient(135deg, #fe7c02 0%, #0062d1 50%, #028825 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* 45-Degree Topbar Stripe */
-.brand-topbar-stripe {
-  height: 3px;
-  width: 100%;
-  background: linear-gradient(135deg, #fe7c02 0%, #0062d1 50%, #028825 100%);
-}
-
-/* 45-Degree Brand Action Buttons */
-.btn-tri-45 {
-  background: linear-gradient(135deg, #fe7c02 0%, #0062d1 52%, #028825 100%);
-  color: #ffffff;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px -2px rgba(0, 98, 209, 0.3), 0 2px 6px -1px rgba(254, 124, 2, 0.25);
-}
-
-.btn-tri-45:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px -2px rgba(0, 98, 209, 0.4), 0 4px 10px -1px rgba(254, 124, 2, 0.35);
-}
-
-.btn-tri-45:active {
-  transform: translateY(0);
-}
-
-.btn-orange-45 {
-  background: linear-gradient(135deg, #fe7c02 0%, #ea580c 100%);
-  color: #ffffff;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px -2px rgba(254, 124, 2, 0.35);
-}
-
-.btn-orange-45:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
-
-.btn-blue-45 {
-  background: linear-gradient(135deg, #174819 0%, #1d4ed8 100%);
-  color: #ffffff;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px -2px rgba(0, 98, 209, 0.35);
-}
-
-.btn-blue-45:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
-
-.btn-green-45 {
-  background: linear-gradient(135deg, #028825 0%, #16a34a 100%);
-  color: #ffffff;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px -2px rgba(2, 136, 37, 0.35);
-}
-
-.btn-green-45:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
-
-/* Executive Quotation Print Styles */
 /* Document Watermark & Status Stamp Styling */
 .document-watermark {
   background: transparent !important;
@@ -614,13 +606,13 @@ html {
 }
 
 .document-watermark .watermark-text {
-  color: rgba(15, 23, 42, 0.055) !important;
+  color: rgba(32, 37, 46, 0.055) !important;
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
 
 .document-watermark svg.watermark-text {
-  stroke: rgba(15, 23, 42, 0.05) !important;
+  stroke: rgba(32, 37, 46, 0.05) !important;
 }
 
 .watermark-stamp-draft {
@@ -629,13 +621,13 @@ html {
 }
 
 .watermark-stamp-paid {
-  border-color: rgba(5, 150, 105, 0.25) !important;
-  color: rgba(5, 150, 105, 0.25) !important;
+  border-color: rgba(22, 163, 74, 0.25) !important;
+  color: rgba(22, 163, 74, 0.25) !important;
 }
 
 .watermark-stamp-accepted {
-  border-color: rgba(5, 150, 105, 0.25) !important;
-  color: rgba(5, 150, 105, 0.25) !important;
+  border-color: rgba(22, 163, 74, 0.25) !important;
+  color: rgba(22, 163, 74, 0.25) !important;
 }
 
 .watermark-stamp-sent {
@@ -649,6 +641,6 @@ html {
 }
 
 .watermark-stamp-void {
-  border-color: rgba(225, 29, 72, 0.25) !important;
-  color: rgba(225, 29, 72, 0.25) !important;
+  border-color: rgba(220, 38, 38, 0.25) !important;
+  color: rgba(220, 38, 38, 0.25) !important;
 }

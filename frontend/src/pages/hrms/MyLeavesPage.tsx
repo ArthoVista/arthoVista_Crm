@@ -116,21 +116,21 @@ export const MyLeavesPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-dark-800 dark:bg-dark-900">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
             My Leaves
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-dark-400">
+          <p className="mt-0.5 text-xs text-[#667085] dark:text-[#98A2B3]">
             View annual quota balances, apply for leave, and track HR approvals.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="btn-blue-45 inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-extrabold text-white shadow-md"
+          className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] px-4 text-xs font-semibold text-white transition-colors"
         >
-          <CalendarPlus className="h-4 w-4" />
+          <CalendarPlus className="h-3.5 w-3.5" />
           Apply for Leave
         </button>
       </div>
@@ -151,38 +151,38 @@ export const MyLeavesPage: React.FC = () => {
         {cards.map((c) => (
           <div
             key={c.label}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-dark-800 dark:bg-dark-900"
+            className="rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]"
           >
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
               {c.label}
             </div>
-            <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
+            <div className="mt-2 text-2xl font-bold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">
               {c.val}
               {'total' in c && c.total !== undefined ? (
-                <span className="text-xs font-medium text-slate-500"> / {c.total}</span>
+                <span className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]"> / {c.total}</span>
               ) : null}
             </div>
             {'extra' in c && c.extra && (
-              <div className="mt-1 text-xs text-slate-500">{c.extra}</div>
+              <div className="mt-1 text-xs text-[#667085] dark:text-[#98A2B3]">{c.extra}</div>
             )}
           </div>
         ))}
       </div>
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-dark-800 dark:bg-dark-900">
-        <h2 className="mb-4 text-base font-extrabold text-slate-900 dark:text-white">
+      <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 sm:p-6 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
+        <h2 className="mb-4 text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">
           Leave History
         </h2>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto border border-[#E5E5E3] dark:border-[#343B46] rounded-[10px]">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:border-dark-800">
-                <th className="py-3 pr-4">Type</th>
-                <th className="py-3 pr-4">Dates</th>
-                <th className="py-3 pr-4">Days</th>
-                <th className="py-3 pr-4">Reason</th>
-                <th className="py-3 pr-4">Status</th>
-                <th className="py-3 text-right">Action</th>
+              <tr className="bg-[#F8F8F7] dark:bg-[#171B22] border-b border-[#E5E5E3] text-[11px] font-semibold uppercase tracking-wider text-[#667085] dark:text-[#98A2B3] dark:border-[#343B46]">
+                <th className="py-3 px-4">Type</th>
+                <th className="py-3 px-4">Dates</th>
+                <th className="py-3 px-4">Days</th>
+                <th className="py-3 px-4">Reason</th>
+                <th className="py-3 px-4">Status</th>
+                <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
@@ -368,7 +368,7 @@ export const MyLeavesPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="btn-blue-45 h-9 rounded-xl px-4 text-xs font-extrabold text-white disabled:opacity-50"
+                className="h-9 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] px-4 text-xs font-semibold text-white transition-colors disabled:opacity-50"
               >
                 {saving ? 'Submitting...' : 'Submit Leave'}
               </button>

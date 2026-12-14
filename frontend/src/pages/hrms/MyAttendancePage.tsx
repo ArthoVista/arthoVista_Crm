@@ -263,12 +263,12 @@ export const MyAttendancePage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-dark-800 dark:bg-dark-900">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-lg font-bold text-[#20252E] dark:text-[#F8F8F7] tracking-tight">
             My Attendance
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-dark-400">
+          <p className="mt-0.5 text-xs text-[#667085] dark:text-[#98A2B3]">
             {data?.employee?.employeeCode
               ? `${data.employee.employeeCode} · ${data.employee.departmentName ?? 'Sales'} · `
               : ''}
@@ -277,16 +277,16 @@ export const MyAttendancePage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           {isAdminOrHr && (
             <button
               type="button"
               disabled={syncingRoster}
               onClick={() => void handleSyncAllToHrms()}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50 dark:border-dark-700 dark:bg-dark-800 dark:text-slate-200"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-[#E5E5E3] bg-white px-3.5 text-xs font-semibold text-[#20252E] hover:bg-[#F8F8F7] disabled:opacity-50 dark:border-[#343B46] dark:bg-[#171B22] dark:text-[#F8F8F7]"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 ${syncingRoster ? 'animate-spin' : ''}`}
+                className={`h-3.5 w-3.5 ${syncingRoster ? 'animate-spin text-[#EA580C]' : 'text-[#667085]'}`}
               />
               {syncingRoster ? 'Syncing Roster...' : 'Sync CRM Users to HRMS'}
             </button>
@@ -297,9 +297,9 @@ export const MyAttendancePage: React.FC = () => {
               type="button"
               disabled={geo.loading}
               onClick={handleVerifyGps}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-dark-700 dark:bg-dark-800 dark:text-slate-200"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-[#E5E5E3] bg-white px-3.5 text-xs font-semibold text-[#20252E] hover:bg-[#F8F8F7] disabled:opacity-50 dark:border-[#343B46] dark:bg-[#171B22] dark:text-[#F8F8F7]"
             >
-              <MapPin className="h-3.5 w-3.5 text-blue-600" />
+              <MapPin className="h-3.5 w-3.5 text-[#EA580C]" />
               {geo.loading ? 'Locating...' : 'Verify GPS'}
             </button>
           )}
@@ -309,9 +309,9 @@ export const MyAttendancePage: React.FC = () => {
               type="button"
               disabled={!canCheckIn || loading}
               onClick={() => setModalMode('check-in')}
-              className="btn-blue-45 inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-extrabold text-white shadow-md shadow-blue-500/20 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] px-4 text-xs font-semibold text-white transition-colors disabled:opacity-50"
             >
-              <LogIn className="h-4 w-4" />
+              <LogIn className="h-3.5 w-3.5" />
               Camera Check-In
             </button>
           )}
@@ -321,9 +321,9 @@ export const MyAttendancePage: React.FC = () => {
               type="button"
               disabled={!canCheckOut || loading}
               onClick={() => setModalMode('check-out')}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-extrabold text-white shadow-md hover:bg-emerald-700 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#16A34A] hover:bg-[#15803D] px-4 text-xs font-semibold text-white transition-colors disabled:opacity-50"
             >
-              <LogOut className="h-4 w-4" />
+              <LogOut className="h-3.5 w-3.5" />
               Camera Check-Out
             </button>
           )}
@@ -391,61 +391,61 @@ export const MyAttendancePage: React.FC = () => {
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-dark-800 dark:bg-dark-900">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
+          <div className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
             Today&apos;s Status
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
+          <div className="mt-2 text-2xl font-bold text-[#20252E] dark:text-[#F8F8F7]">
             {today ? today.status.replace('_', ' ') : 'NOT CHECKED IN'}
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-xs text-[#667085] dark:text-[#98A2B3]">
             {today?.checkInTime
               ? `In ${formatTimeInTimezone(today.checkInTime, policy?.timezone)}`
               : 'Tap Camera Check-In inside office zone'}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-dark-800 dark:bg-dark-900">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
+          <div className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
             Days Attended ({monthKey})
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
+          <div className="mt-2 text-2xl font-bold text-[#20252E] dark:text-[#F8F8F7] tabular-nums">
             {daysAttended}
           </div>
-          <div className="mt-1 text-xs text-slate-500">{lateCheckIns} late check-in(s)</div>
+          <div className="mt-1 text-xs text-[#667085] dark:text-[#98A2B3]">{lateCheckIns} late check-in(s)</div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-dark-800 dark:bg-dark-900">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
+          <div className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
             Hours Logged
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
+          <div className="mt-2 text-2xl font-bold text-[#EA580C] dark:text-[#FB923C] tabular-nums">
             {totalHoursMonth.toFixed(1)}h
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-xs text-[#667085] dark:text-[#98A2B3]">
             Target {policy?.requiredDailyHours ?? 8}h/day
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-dark-800 dark:bg-dark-900">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
+          <div className="text-xs font-medium text-[#667085] dark:text-[#98A2B3]">
             Face Biometrics &amp; Zone
           </div>
-          <div className="mt-2 flex items-center gap-1.5 text-lg font-extrabold text-slate-900 dark:text-white">
+          <div className="mt-2 flex items-center gap-1.5 text-base font-bold text-[#20252E] dark:text-[#F8F8F7]">
             {biometric?.enrolled ? (
               <>
-                <ShieldCheck className="h-5 w-5 text-emerald-600" />
+                <ShieldCheck className="h-4.5 w-4.5 text-[#16A34A]" />
                 Registered ({biometric.descriptorCount})
               </>
             ) : (
               <>
-                <Camera className="h-5 w-5 text-amber-500" />
+                <Camera className="h-4.5 w-4.5 text-[#D97706]" />
                 Pending Scan
               </>
             )}
           </div>
-          <div className="mt-1 flex items-center gap-1 text-xs text-slate-500">
-            <MapPin className="h-3.5 w-3.5 text-blue-600" />
+          <div className="mt-1 flex items-center gap-1 text-xs text-[#667085] dark:text-[#98A2B3]">
+            <MapPin className="h-3.5 w-3.5 text-[#EA580C]" />
             {policy?.officeName ?? 'ArthoVista HQ'} ({policy?.geofenceRadiusMeters ?? 60}m)
           </div>
         </div>
@@ -481,25 +481,25 @@ export const MyAttendancePage: React.FC = () => {
         />
       </div>
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-dark-800 dark:bg-dark-900">
+      <div className="rounded-xl border border-[#E5E5E3] bg-white p-5 sm:p-6 shadow-clean dark:border-[#343B46] dark:bg-[#20252E]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-            <Clock className="h-4 w-4 text-blue-600" />
+          <h2 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7] flex items-center gap-2">
+            <Clock className="h-4 w-4 text-[#EA580C]" />
             Recent Attendance Logs
           </h2>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto border border-[#E5E5E3] dark:border-[#343B46] rounded-[10px]">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:border-dark-800">
-                <th className="py-3 pr-4">Date</th>
-                <th className="py-3 pr-4">Status</th>
-                <th className="py-3 pr-4">Check-In</th>
-                <th className="py-3 pr-4">Check-Out</th>
-                <th className="py-3 pr-4">Hours</th>
-                <th className="py-3 pr-4">Verification</th>
-                <th className="py-3 text-right">Correction</th>
+              <tr className="bg-[#F8F8F7] dark:bg-[#171B22] border-b border-[#E5E5E3] text-[11px] font-semibold uppercase tracking-wider text-[#667085] dark:text-[#98A2B3] dark:border-[#343B46]">
+                <th className="py-3 px-4">Date</th>
+                <th className="py-3 px-4">Status</th>
+                <th className="py-3 px-4">Check-In</th>
+                <th className="py-3 px-4">Check-Out</th>
+                <th className="py-3 px-4">Hours</th>
+                <th className="py-3 px-4">Verification</th>
+                <th className="py-3 px-4 text-right">Correction</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
