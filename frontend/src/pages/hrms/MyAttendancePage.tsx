@@ -272,7 +272,7 @@ export const MyAttendancePage: React.FC = () => {
             {data?.employee?.employeeCode
               ? `${data.employee.employeeCode} · ${data.employee.departmentName ?? 'Sales'} · `
               : ''}
-            Shift {policy?.shiftStartTime ?? '09:30'}–{policy?.shiftEndTime ?? '18:30'} (
+            Shift {policy?.shiftStartTime ?? '10:00'}–{policy?.shiftEndTime ?? '18:15'} (
             {policy?.timezone ?? 'Asia/Kolkata'})
           </p>
         </div>
@@ -423,7 +423,7 @@ export const MyAttendancePage: React.FC = () => {
             {totalHoursMonth.toFixed(1)}h
           </div>
           <div className="mt-1 text-xs text-[#667085] dark:text-[#98A2B3]">
-            Target {policy?.requiredDailyHours ?? 8}h/day
+            Target {policy?.requiredDailyHours ?? 8.25}h/day
           </div>
         </div>
 
@@ -573,12 +573,12 @@ export const MyAttendancePage: React.FC = () => {
                             setReqCheckIn(
                               row.checkInTime
                                 ? formatTimeInTimezone(row.checkInTime, policy?.timezone)
-                                : '09:30'
+                                : '10:00'
                             );
                             setReqCheckOut(
                               row.checkOutTime
                                 ? formatTimeInTimezone(row.checkOutTime, policy?.timezone)
-                                : '18:30'
+                                : '18:15'
                             );
                             setReqReason('');
                           }}

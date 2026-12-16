@@ -461,7 +461,7 @@ export const AttendanceTerminalModal: React.FC<AttendanceTerminalModalProps> = (
                 : 'Mark Attendance — Check-Out'}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-dark-400">
-              Shift Start: {policy?.shiftStartTime ?? '09:30'} ({policy?.timezone ?? 'Asia/Kolkata'})
+              Shift Start: {policy?.shiftStartTime ?? '10:00'} ({policy?.timezone ?? 'Asia/Kolkata'})
               · Allow Location &amp; Camera
             </p>
           </div>
