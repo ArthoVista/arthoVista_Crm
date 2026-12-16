@@ -237,7 +237,7 @@ export const MyAttendancePage: React.FC = () => {
           employeeLng: pos.coords.longitude,
           officeLat: policy?.officeLatitude ?? 28.612321,
           officeLng: policy?.officeLongitude ?? 77.36582,
-          maxRadiusMeters: policy?.geofenceRadiusMeters ?? 60,
+          maxRadiusMeters: policy?.geofenceRadiusMeters ?? 100,
         });
         setGeo({
           loading: false,
@@ -446,7 +446,7 @@ export const MyAttendancePage: React.FC = () => {
           </div>
           <div className="mt-1 flex items-center gap-1 text-xs text-[#667085] dark:text-[#98A2B3]">
             <MapPin className="h-3.5 w-3.5 text-[#EA580C]" />
-            {policy?.officeName ?? 'ArthoVista HQ'} ({policy?.geofenceRadiusMeters ?? 60}m)
+            {policy?.officeName ?? 'ArthoVista HQ'} ({policy?.geofenceRadiusMeters ?? 100}m)
           </div>
         </div>
       </div>
