@@ -91,7 +91,7 @@ export const AttendanceTerminalModal: React.FC<AttendanceTerminalModalProps> = (
   const [gpsError, setGpsError] = useState<string | null>(null);
 
   const enforceGeofence = policy?.enforceGeofence ?? true;
-  const radiusMeters = policy?.geofenceRadiusMeters ?? 60;
+  const radiusMeters = policy?.geofenceRadiusMeters ?? 100;
 
   useEffect(() => {
     coordsRef.current = coords;
