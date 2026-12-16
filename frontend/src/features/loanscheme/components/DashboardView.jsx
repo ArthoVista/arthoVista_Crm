@@ -11,14 +11,18 @@ import PvtLtdView from './PvtLtdView.jsx';
 import LlpView from './LlpView.jsx';
 import DigitalMarketingView from './DigitalMarketingView.jsx';
 import SalesCallingAssistantView from './SalesCallingAssistantView';
+import EmiCalculatorView from './EmiCalculatorView';
+import GstCalculatorView from './GstCalculatorView';
 
-export default function DashboardView({ schemes = [], benefits = [], resetBenefits, activeCategory = 'ALL SCHEMES', onSelectCategory, onToggleAdmin, onCloseModal }) {
+export default function DashboardView({ schemes = [], benefits = [], resetBenefits, activeCategory = 'ALL SCHEMES', onSelectCategory, onToggleAdmin, onCloseModal, onOpenMobileSidebar }) {
   const [search, setSearch] = useState('');
   const [sectorFilter, setSectorFilter] = useState([]);
   const [companyTypeFilter, setCompanyTypeFilter] = useState([]);
 
   const getPageTitle = () => {
     if (activeCategory === 'SALES CALLING ASSISTANT') return 'Sales Calling Assistant';
+    if (activeCategory === 'EMI CALCULATOR') return 'Business Loan EMI Calculator';
+    if (activeCategory === 'GST CALCULATOR') return 'GST Calculator';
     if (activeCategory === 'DIGITAL MARKETING') return 'Digital Marketing';
     if (activeCategory === 'LLP') return 'LLP Registration';
     if (activeCategory === 'PVT LTD') return 'Private Limited Registration';
@@ -84,17 +88,26 @@ export default function DashboardView({ schemes = [], benefits = [], resetBenefi
         subtitle={
           activeCategory === 'SALES CALLING ASSISTANT'
             ? 'ArthoVista Success Toolkit • Sales Calling Script & Client Objection Handling'
-            : 'ArthoVista Success Toolkit • Live Government Scheme Engine'
+            : activeCategory === 'EMI CALCULATOR'
+              ? 'ArthoVista Success Toolkit • Reducing-Balance Loan EMI & Amortization Schedule'
+              : activeCategory === 'GST CALCULATOR'
+                ? 'ArthoVista Success Toolkit • GST Exclusive / Inclusive & CGST / SGST / IGST Breakdown'
+                : 'ArthoVista Success Toolkit • Live Government Scheme Engine'
         }
         activeCategory={activeCategory}
         onSelectCategory={onSelectCategory}
         isAdminView={false}
         onToggleAdmin={onToggleAdmin}
         onCloseModal={onCloseModal}
+        onOpenMobileSidebar={onOpenMobileSidebar}
       />
       <main className="page-body">
         {activeCategory === 'SALES CALLING ASSISTANT' ? (
           <SalesCallingAssistantView />
+        ) : activeCategory === 'EMI CALCULATOR' ? (
+          <EmiCalculatorView />
+        ) : activeCategory === 'GST CALCULATOR' ? (
+          <GstCalculatorView />
         ) : activeCategory === 'DIGITAL MARKETING' ? (
           <DigitalMarketingView />
         ) : activeCategory === 'LLP' ? (

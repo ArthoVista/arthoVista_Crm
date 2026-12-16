@@ -1,4 +1,4 @@
-import { PhoneCall } from 'lucide-react';
+import { Calculator, PhoneCall, ReceiptText, X } from 'lucide-react';
 import { CATEGORIES, RESOURCE_LINKS } from '../data/seedSchemes';
 
 function getIcon(name) {
@@ -142,48 +142,93 @@ function getIcon(name) {
   }
 }
 
-export default function Sidebar({ schemes = [], benefits = [], activeCategory, onSelectCategory }) {
+export default function Sidebar({
+  schemes = [],
+  benefits = [],
+  activeCategory,
+  onSelectCategory,
+  isMobileOpen = false,
+  onCloseMobile
+}) {
   const countFor = (category) =>
     category === 'ALL SCHEMES' ? schemes.length : schemes.filter((s) => s.category === category).length;
 
   return (
-    <aside className="sidebar">
-      <div className="sidebar-brand bg-slate-900">
-        <div className="sidebar-brand-logo">
-          ArthoVista
-        </div>
-        <div className="sidebar-brand-tagline">सपनों से समृद्धि तक</div>
-      </div>
-
-      <nav className="sidebar-nav">
-        <div className="sidebar-section-label">SALES ENABLEMENT</div>
-
-        <button
-          className={`sidebar-item ${activeCategory === 'SALES CALLING ASSISTANT' ? 'active' : ''}`}
-          onClick={() => onSelectCategory('SALES CALLING ASSISTANT')}
-          style={
-            activeCategory === 'SALES CALLING ASSISTANT'
-              ? { background: '#EA580C', color: '#FFFFFF' }
-              : undefined
-          }
-        >
-          <div className="sidebar-item-left">
-            <span className="sidebar-icon">
-              <PhoneCall size={16} />
-            </span>
-            <span className="sidebar-item-text">SALES CALLING ASSISTANT</span>
+    <>
+      {isMobileOpen && (
+        <div
+          className="sidebar-mobile-backdrop"
+          onClick={onCloseMobile}
+          aria-hidden="true"
+        />
+      )}
+      <aside className={`sidebar ${isMobileOpen ? 'mobile-open' : ''}`} aria-label="Success Tool Navigation">
+        <div className="sidebar-brand bg-slate-900">
+          <div className="sidebar-brand-row">
+            <div>
+              <div className="sidebar-brand-logo">
+                ArthoVista
+              </div>
+              <div className="sidebar-brand-tagline">सपनों से समृद्धि तक</div>
+            </div>
+            {onCloseMobile && (
+              <button
+                type="button"
+                className="sidebar-mobile-close"
+                onClick={onCloseMobile}
+                aria-label="Close navigation menu"
+              >
+                <X size={16} />
+              </button>
+            )}
           </div>
-          <span
-            className="count"
-            style={
-              activeCategory === 'SALES CALLING ASSISTANT'
-                ? { background: 'rgba(255,255,255,0.2)', color: '#FFFFFF' }
-                : { background: '#FFF1E8', color: '#EA580C' }
-            }
+        </div>
+
+        <nav className="sidebar-nav">
+          <div className="sidebar-section-label">SALES ENABLEMENT</div>
+
+          <button
+            type="button"
+            className={`sidebar-item sidebar-item-sales ${activeCategory === 'SALES CALLING ASSISTANT' ? 'active' : ''}`}
+            onClick={() => onSelectCategory('SALES CALLING ASSISTANT')}
+            aria-current={activeCategory === 'SALES CALLING ASSISTANT' ? 'page' : undefined}
           >
-            5
-          </span>
-        </button>
+            <div className="sidebar-item-left">
+              <span className="sidebar-icon">
+                <PhoneCall size={16} />
+              </span>
+              <span className="sidebar-item-text">SALES CALLING ASSISTANT</span>
+            </div>
+            <span className="count sales-count">5</span>
+          </button>
+
+          <button
+            type="button"
+            className={`sidebar-item sidebar-item-sales ${activeCategory === 'EMI CALCULATOR' ? 'active' : ''}`}
+            onClick={() => onSelectCategory('EMI CALCULATOR')}
+            aria-current={activeCategory === 'EMI CALCULATOR' ? 'page' : undefined}
+          >
+            <div className="sidebar-item-left">
+              <span className="sidebar-icon">
+                <Calculator size={16} />
+              </span>
+              <span className="sidebar-item-text">EMI CALCULATOR</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className={`sidebar-item sidebar-item-sales ${activeCategory === 'GST CALCULATOR' ? 'active' : ''}`}
+            onClick={() => onSelectCategory('GST CALCULATOR')}
+            aria-current={activeCategory === 'GST CALCULATOR' ? 'page' : undefined}
+          >
+            <div className="sidebar-item-left">
+              <span className="sidebar-icon">
+                <ReceiptText size={16} />
+              </span>
+              <span className="sidebar-item-text">GST CALCULATOR</span>
+            </div>
+          </button>
 
         <div className="sidebar-section-label" style={{ marginTop: 12 }}>PRODUCTS</div>
 
@@ -238,5 +283,6 @@ export default function Sidebar({ schemes = [], benefits = [], activeCategory, o
         <span className="footer-total">Total: {schemes.length}</span>
       </div>
     </aside>
+    </>
   );
 }

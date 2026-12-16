@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PhoneCall } from 'lucide-react';
+import { Menu, PhoneCall } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useAuthStore } from '../../../store/authStore';
 
@@ -10,7 +10,8 @@ export default function TopBar({
   onSelectCategory,
   isAdminView = false,
   onToggleAdmin,
-  onCloseModal
+  onCloseModal,
+  onOpenMobileSidebar
 }) {
   const [modalType, setModalType] = useState(null);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -68,9 +69,22 @@ export default function TopBar({
   return (
     <>
       <header className="topbar">
-        <div className="topbar-left">
-          <h1 className="topbar-title">{title}</h1>
-          <p className="topbar-subtitle">{subtitle}</p>
+        <div className="topbar-left-wrap">
+          {onOpenMobileSidebar && !isAdminView && (
+            <button
+              type="button"
+              className="mobile-sidebar-toggle"
+              onClick={onOpenMobileSidebar}
+              aria-label="Open navigation menu"
+              title="Open navigation menu"
+            >
+              <Menu size={18} />
+            </button>
+          )}
+          <div className="topbar-left">
+            <h1 className="topbar-title">{title}</h1>
+            <p className="topbar-subtitle">{subtitle}</p>
+          </div>
         </div>
 
         <div className="topbar-actions">

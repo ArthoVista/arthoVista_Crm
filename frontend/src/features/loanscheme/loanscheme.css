@@ -1380,7 +1380,25 @@ a {
 
 @media (max-width: 768px) {
   .sidebar {
-    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    z-index: 60;
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .mobile-sidebar-toggle {
+    display: inline-flex;
+  }
+  .sidebar-mobile-close {
+    display: inline-flex;
   }
   .controls-row {
     flex-direction: column;
@@ -6732,6 +6750,134 @@ body.dark .loan-scheme-root .doc-badge.badge-navy,
 html.dark .loan-scheme-root .app-step-num.badge-navy,
 body.dark .loan-scheme-root .app-step-num.badge-navy {
   background-color: #2563eb;
+}
+
+/* ==========================================================================
+   Sidebar Graphite + Orange Sales Enablement States & Mobile Drawer
+   ========================================================================== */
+
+.loan-scheme-root .sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.loan-scheme-root .topbar-left-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mobile-sidebar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #E5E5E3;
+  background: #F8F8F7;
+  color: #20252E;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.mobile-sidebar-toggle:hover {
+  border-color: #EA580C;
+  color: #EA580C;
+}
+
+.mobile-sidebar-toggle:focus-visible {
+  outline: 2px solid #EA580C;
+  outline-offset: 2px;
+}
+
+.sidebar-mobile-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #343B46;
+  background: #20252E;
+  color: #E5E5E3;
+  flex-shrink: 0;
+}
+
+.sidebar-mobile-close:hover {
+  border-color: #EA580C;
+  color: #FB923C;
+}
+
+.sidebar-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 50;
+}
+
+.loan-scheme-root .sidebar-item:focus-visible {
+  outline: 2px solid #EA580C;
+  outline-offset: 2px;
+}
+
+.loan-scheme-root .sidebar-item-sales {
+  color: #20252E;
+}
+
+.loan-scheme-root .sidebar-item-sales:hover {
+  background: #FFF1E8;
+  color: #EA580C;
+}
+
+.loan-scheme-root .sidebar-item-sales.active,
+.loan-scheme-root .sidebar-item-sales.active:hover {
+  background: #EA580C;
+  color: #FFFFFF;
+}
+
+.loan-scheme-root .sidebar-item-sales .count.sales-count {
+  background: #FFF1E8;
+  color: #EA580C;
+}
+
+.loan-scheme-root .sidebar-item-sales.active .count.sales-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.dark .loan-scheme-root .sidebar-item-sales,
+html.dark .loan-scheme-root .sidebar-item-sales,
+body.dark .loan-scheme-root .sidebar-item-sales {
+  color: #E2E8F0;
+}
+
+.dark .loan-scheme-root .sidebar-item-sales:hover,
+html.dark .loan-scheme-root .sidebar-item-sales:hover,
+body.dark .loan-scheme-root .sidebar-item-sales:hover {
+  background: rgba(234, 88, 12, 0.16);
+  color: #FB923C;
+}
+
+.dark .loan-scheme-root .sidebar-item-sales.active,
+html.dark .loan-scheme-root .sidebar-item-sales.active,
+body.dark .loan-scheme-root .sidebar-item-sales.active,
+.dark .loan-scheme-root .sidebar-item-sales.active:hover,
+html.dark .loan-scheme-root .sidebar-item-sales.active:hover,
+body.dark .loan-scheme-root .sidebar-item-sales.active:hover {
+  background: #EA580C;
+  color: #FFFFFF;
+}
+
+.dark .loan-scheme-root .mobile-sidebar-toggle,
+html.dark .loan-scheme-root .mobile-sidebar-toggle,
+body.dark .loan-scheme-root .mobile-sidebar-toggle {
+  background: #20252E;
+  border-color: #343B46;
+  color: #E2E8F0;
 }
 
 

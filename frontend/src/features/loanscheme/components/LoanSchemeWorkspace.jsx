@@ -9,10 +9,17 @@ import { ToastProvider } from '../context/ToastContext.jsx';
 import '../loanscheme.css';
 
 function WorkspaceInner({ onCloseModal, isEmbedded = false }) {
-  const { schemes, addScheme, updateScheme, deleteScheme, resetToSeed } = useSchemes();
+  const { schemes, addScheme, updateScheme, deleteScheme } = useSchemes();
   const { benefits, addBenefit, updateBenefit, deleteBenefit, resetBenefits } = useBenefits();
   const [activeCategory, setActiveCategory] = useState('ALL SCHEMES');
   const [isAdminMode, setIsAdminMode] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+  const handleSelectCategory = (cat) => {
+    setActiveCategory(cat);
+    if (isAdminMode) setIsAdminMode(false);
+    setMobileSidebarOpen(false);
+  };
 
   return (
     <div className={`loan-scheme-root app-shell ${isEmbedded ? 'embedded-in-modal' : ''}`}>
@@ -20,10 +27,9 @@ function WorkspaceInner({ onCloseModal, isEmbedded = false }) {
         schemes={schemes}
         benefits={benefits}
         activeCategory={activeCategory}
-        onSelectCategory={(cat) => {
-          setActiveCategory(cat);
-          if (isAdminMode) setIsAdminMode(false);
-        }}
+        onSelectCategory={handleSelectCategory}
+        isMobileOpen={mobileSidebarOpen}
+        onCloseMobile={() => setMobileSidebarOpen(false)}
       />
       <div className="main-col">
         {isAdminMode ? (
@@ -44,12 +50,10 @@ function WorkspaceInner({ onCloseModal, isEmbedded = false }) {
             benefits={benefits}
             resetBenefits={resetBenefits}
             activeCategory={activeCategory}
-            onSelectCategory={(cat) => {
-              setActiveCategory(cat);
-              if (isAdminMode) setIsAdminMode(false);
-            }}
+            onSelectCategory={handleSelectCategory}
             onToggleAdmin={() => setIsAdminMode(true)}
             onCloseModal={onCloseModal}
+            onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
           />
         )}
       </div>

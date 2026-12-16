@@ -593,6 +593,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
     activeBadge: string;
     inactiveBadge: string;
     subActiveCard: string;
+    subActiveBadge: string;
     subInactiveHover: string;
     buttonClass: string;
   }> = {
@@ -602,6 +603,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
       activeBadge: 'bg-[#EA580C] text-white dark:bg-white/20 dark:text-white',
       inactiveBadge: 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46]',
       subActiveCard: 'bg-[#FFF1E8] text-[#EA580C] border-[#EA580C]/60 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/40',
+      subActiveBadge: 'bg-[#EA580C] text-white dark:bg-[#EA580C]/30 dark:text-[#FB923C]',
       subInactiveHover: 'hover:border-[#D0D5DD] dark:hover:border-[#475467] hover:text-[#20252E] dark:hover:text-[#F8F8F7]',
       buttonClass: 'bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-xs'
     },
@@ -611,6 +613,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
       activeBadge: 'bg-[#EA580C] text-white dark:bg-white/20 dark:text-white',
       inactiveBadge: 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46]',
       subActiveCard: 'bg-[#FFF1E8] text-[#EA580C] border-[#EA580C]/60 dark:bg-[#EA580C]/15 dark:text-[#FB923C] dark:border-[#EA580C]/40',
+      subActiveBadge: 'bg-[#EA580C] text-white dark:bg-[#EA580C]/30 dark:text-[#FB923C]',
       subInactiveHover: 'hover:border-[#D0D5DD] dark:hover:border-[#475467] hover:text-[#20252E] dark:hover:text-[#F8F8F7]',
       buttonClass: 'bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-xs'
     },
@@ -620,6 +623,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
       activeBadge: 'bg-[#16A34A] text-white dark:bg-white/20 dark:text-white',
       inactiveBadge: 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46]',
       subActiveCard: 'bg-[#ECFDF3] text-[#16A34A] border-[#16A34A]/50 dark:bg-[#16A34A]/15 dark:text-[#4ADE80] dark:border-[#16A34A]/40',
+      subActiveBadge: 'bg-[#16A34A] text-white dark:bg-[#16A34A]/30 dark:text-[#4ADE80]',
       subInactiveHover: 'hover:border-[#BBF7D0] dark:hover:border-[#16A34A]/40 hover:text-[#16A34A] dark:hover:text-[#4ADE80]',
       buttonClass: 'bg-[#16A34A] hover:bg-[#15803D] text-white shadow-xs'
     },
@@ -629,6 +633,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
       activeBadge: 'bg-[#DC2626] text-white dark:bg-white/20 dark:text-white',
       inactiveBadge: 'bg-[#F8F8F7] dark:bg-[#171B22] text-[#667085] dark:text-[#98A2B3] border border-[#E5E5E3] dark:border-[#343B46]',
       subActiveCard: 'bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]/50 dark:bg-[#DC2626]/15 dark:text-[#F87171] dark:border-[#DC2626]/40',
+      subActiveBadge: 'bg-[#DC2626] text-white dark:bg-[#DC2626]/30 dark:text-[#F87171]',
       subInactiveHover: 'hover:border-[#FECACA] dark:hover:border-[#DC2626]/40 hover:text-[#DC2626] dark:hover:text-[#F87171]',
       buttonClass: 'bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-xs'
     }
@@ -838,7 +843,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <Users className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">All Leads</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'all' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {counts.all ?? 0}
                     </span>
@@ -857,7 +862,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#fe7c02]" />
                       <span className="truncate">New Leads</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'new' || subFilter === 'today' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'new' || subFilter === 'today' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {counts.today ?? 0}
                     </span>
@@ -876,7 +881,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <Zap className="h-3.5 w-3.5 shrink-0 fill-current text-amber-500" />
                       <span className="truncate">In Process</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'In Process' || subFilter === 'inprocess' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'In Process' || subFilter === 'inprocess' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {subStageCounts['In Process'] ?? 0}
                     </span>
@@ -895,7 +900,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <Target className="h-3.5 w-3.5 shrink-0 text-blue-500" />
                       <span className="truncate">Qualified</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Qualified' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Qualified' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {subStageCounts['Qualified'] ?? 0}
                     </span>
@@ -914,7 +919,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <Send className="h-3.5 w-3.5 shrink-0 text-purple-500" />
                       <span className="truncate">Proposal Sent</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Proposal Sent' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Proposal Sent' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {subStageCounts['Proposal Sent'] ?? 0}
                     </span>
@@ -935,7 +940,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <Trophy className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">All Converted</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'all' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {counts.converted ?? 0}
                     </span>
@@ -954,7 +959,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <Zap className="h-3.5 w-3.5 shrink-0 fill-current" />
                       <span className="truncate">Direct Won</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Direct Won' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Direct Won' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {convertedStageCounts['Direct Won'] ?? 0}
                     </span>
@@ -973,7 +978,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <FileText className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">Quotation Won</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Quotation Won' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Quotation Won' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {convertedStageCounts['Quotation Won'] ?? 0}
                     </span>
@@ -992,7 +997,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <Receipt className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">Invoiced</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Invoiced' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Invoiced' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {convertedStageCounts['Invoiced'] ?? 0}
                     </span>
@@ -1013,7 +1018,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       <XCircle className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">All Lost</span>
                     </div>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'all' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {counts.lost ?? 0}
                     </span>
@@ -1029,7 +1034,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       }`}
                   >
                     <span className="truncate">💰 Price</span>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Price' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Price' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {lostReasonCounts['Price'] ?? 0}
                     </span>
@@ -1045,7 +1050,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       }`}
                   >
                     <span className="truncate">📵 No Response</span>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'No Response' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'No Response' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {lostReasonCounts['No Response'] ?? 0}
                     </span>
@@ -1061,7 +1066,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       }`}
                   >
                     <span className="truncate">⚔️ Competitor</span>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Competitor' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Competitor' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {lostReasonCounts['Competitor'] ?? 0}
                     </span>
@@ -1077,7 +1082,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       }`}
                   >
                     <span className="truncate">🚫 Not Interested</span>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Not Interested' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Not Interested' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {lostReasonCounts['Not Interested'] ?? 0}
                     </span>
@@ -1093,7 +1098,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       }`}
                   >
                     <span className="truncate">❓ Other</span>
-                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Other' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
+                    <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ml-1.5 ${subFilter === 'Other' ? currentTheme.subActiveBadge : 'bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-300'
                       }`}>
                       {lostReasonCounts['Other'] ?? 0}
                     </span>
