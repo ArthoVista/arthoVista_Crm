@@ -423,7 +423,7 @@ export const MyAttendancePage: React.FC = () => {
             {totalHoursMonth.toFixed(1)}h
           </div>
           <div className="mt-1 text-xs text-[#667085] dark:text-[#98A2B3]">
-            Target {policy?.requiredDailyHours ?? 8.25}h/day
+            Target {policy?.requiredDailyHours ?? 8}h/day
           </div>
         </div>
 
