@@ -10,6 +10,18 @@ import { assignLeadRoundRobin } from '../controllers/leads.controller';
 import { WorkflowService } from '../services/workflow.service';
 import prisma from '../config/prisma';
 import logger from '../utils/logger';
+import {
+  EMI_CALCULATOR_SOURCE,
+  EmiCalculatorWebhookPayloadSchema,
+  buildEmiCustomFields,
+  buildEmiEventId,
+  buildEmiExternalLeadId,
+  buildEmiTags,
+  extractLast10Digits,
+  formatEmiLeadNotes,
+  normalizeIndianPhone,
+  sanitizeEmiCustomFieldsForMerge,
+} from '../utils/emiLeadIntegration';
 
 const router = Router();
 
@@ -359,11 +371,21 @@ router.post('/failed-queue/:id/retry', async (req: Request, res: Response) => {
 // 7. DAILY RECONCILIATION SUMMARY
 router.get('/reconciliation', async (req: Request, res: Response) => {
   try {
-    const [totalJustDialWebhooks, totalIndiaMARTWebhooks, totalJustDialLeads, totalIndiaMARTLeads, failedWebhooks] = await Promise.all([
+    const [
+      totalJustDialWebhooks,
+      totalIndiaMARTWebhooks,
+      totalEmiWebhooks,
+      totalJustDialLeads,
+      totalIndiaMARTLeads,
+      totalEmiLeads,
+      failedWebhooks
+    ] = await Promise.all([
       WebhookLog.countDocuments({ provider: 'justdial' }),
       WebhookLog.countDocuments({ provider: 'indiamart' }),
+      WebhookLog.countDocuments({ provider: 'emi_calculator' }),
       Lead.countDocuments({ source: 'JustDial', isDeleted: false }),
       Lead.countDocuments({ source: 'IndiaMART', isDeleted: false }),
+      Lead.countDocuments({ source: EMI_CALCULATOR_SOURCE, isDeleted: false }),
       WebhookLog.countDocuments({ status: 'failed' })
     ]);
 
@@ -379,6 +401,11 @@ router.get('/reconciliation', async (req: Request, res: Response) => {
           webhookEvents: totalIndiaMARTWebhooks,
           leadsImported: totalIndiaMARTLeads,
           match: totalIndiaMARTWebhooks === totalIndiaMARTLeads
+        },
+        emiCalculator: {
+          webhookEvents: totalEmiWebhooks,
+          leadsImported: totalEmiLeads,
+          match: totalEmiWebhooks === totalEmiLeads
         },
         failedQueueCount: failedWebhooks,
         timestamp: new Date()
@@ -716,6 +743,274 @@ router.post('/website-eligibility', async (req: Request, res: Response) => {
   } catch (error: any) {
     logger.error('Website eligibility webhook error:', error);
     return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// 9. EMI CALCULATOR IDEMPOTENT & RETRY-SAFE LEAD WEBHOOK
+router.post('/emi-calculator', async (req: Request, res: Response) => {
+  try {
+    const expectedSecret = process.env.EMI_WEBHOOK_SECRET || process.env.WEBSITE_WEBHOOK_SECRET;
+    const providedSecret = req.headers['x-webhook-secret'] as string | undefined;
+    if (!verifyWebhookSecret(providedSecret, expectedSecret)) {
+      logger.warn('EMI Calculator webhook rejected: invalid x-webhook-secret.');
+      return res.status(401).json({ success: false, message: 'Unauthorized webhook secret.' });
+    }
+
+    const parsed = EmiCalculatorWebhookPayloadSchema.safeParse(req.body || {});
+    if (!parsed.success) {
+      const issues = parsed.error.issues.map((i) => ({
+        path: i.path.join('.'),
+        message: i.message,
+      }));
+      const rawEventId =
+        req.body?.eventId
+          ? String(req.body.eventId).trim()
+          : `emi_calc_invalid_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
+      await WebhookLog.create({
+        eventId: rawEventId,
+        provider: 'emi_calculator',
+        eventType: 'lead_push_failed',
+        status: 'failed',
+        payload: req.body || {},
+        error: issues.map((i) => `${i.path}: ${i.message}`).join('; '),
+      }).catch(() => undefined);
+
+      return res.status(422).json({
+        success: false,
+        persisted: false,
+        message: 'Invalid EMI Calculator lead payload.',
+        errors: issues,
+      });
+    }
+
+    const payload = parsed.data;
+    const orgHeader =
+      (req.headers['x-organization-id'] as string) ||
+      (req.query.orgId as string) ||
+      (req.body?.organizationId as string) ||
+      process.env.DEFAULT_ORGANIZATION_ID;
+
+    let org: any = null;
+    if (orgHeader) {
+      org = await Organization.findById(orgHeader);
+    }
+    if (!org) {
+      org = await Organization.findOne({ isSuspended: false });
+    }
+    if (!org) {
+      return res.status(400).json({
+        success: false,
+        persisted: false,
+        message: 'No valid organization tenant mapped.',
+      });
+    }
+
+    const eventId = buildEmiEventId(payload);
+    const externalLeadId = buildEmiExternalLeadId(payload);
+    const cleanPhone = extractLast10Digits(payload.phone);
+    const normalizedPhone = normalizeIndianPhone(payload.phone);
+
+    if (cleanPhone.length < 10) {
+      return res.status(422).json({
+        success: false,
+        persisted: false,
+        message: 'A valid 10-digit Indian mobile number is required.',
+      });
+    }
+
+    // Idempotency check via WebhookLog
+    const existingEvent = await WebhookLog.findOne({ eventId });
+    if (existingEvent && existingEvent.status === 'processed') {
+      const existingByRef = await prisma.lead.findFirst({
+        where: {
+          organizationId: org._id,
+          isDeleted: false,
+          OR: [
+            { externalLeadId },
+            { phone: { contains: cleanPhone } },
+          ],
+        },
+        select: { id: true, leadId: true, source: true, status: true, assignedTo: true, customFields: true },
+      });
+
+      if (existingByRef) {
+        return res.status(200).json({
+          success: true,
+          persisted: true,
+          status: 'already_processed',
+          action: 'noop',
+          message: 'EMI Calculator lead event already processed.',
+          id: existingByRef.id,
+          leadId: existingByRef.leadId,
+          source: existingByRef.source,
+          phoneValidationStatus:
+            (existingByRef.customFields as any)?.emiCalculator?.phoneValidationStatus ||
+            payload.phoneValidationStatus,
+        });
+      }
+    }
+
+    const syncedAtIso = new Date().toISOString();
+    const emiCustomFields = buildEmiCustomFields(payload, syncedAtIso);
+    const emiNote = formatEmiLeadNotes(payload);
+    const businessName = (payload.businessName || payload.company || '').trim();
+    const serviceInterested =
+      payload.recommendedSchemes.length > 0
+        ? payload.recommendedSchemes
+            .slice(0, 3)
+            .map((s) => s.schemeName)
+            .join(', ')
+        : payload.businessCategory || 'Business Loan EMI Enquiry';
+
+    // Deduplicate inside existing CRM Lead table
+    const existingLead = await prisma.lead.findFirst({
+      where: {
+        organizationId: org._id,
+        isDeleted: false,
+        OR: [
+          { externalLeadId },
+          { phone: { contains: cleanPhone } },
+        ],
+      },
+    });
+
+    const systemUserId = await resolveFallbackSystemUserId(org._id);
+
+    const recordEmiWebhookLog = async (eventType: string) => {
+      if (existingEvent) {
+        await prisma.webhookLog.update({
+          where: { eventId },
+          data: {
+            provider: 'emi_calculator',
+            eventType,
+            status: 'processed',
+            payload: req.body || payload,
+            error: null,
+            processedAt: new Date(),
+          },
+        });
+      } else {
+        await WebhookLog.create({
+          eventId,
+          provider: 'emi_calculator',
+          eventType,
+          status: 'processed',
+          payload: req.body || payload,
+        });
+      }
+    };
+
+    if (existingLead) {
+      const existingTags = Array.isArray(existingLead.tags) ? (existingLead.tags as string[]) : [];
+      const mergedTags = buildEmiTags(payload, existingTags);
+      const mergedCustomFields = sanitizeEmiCustomFieldsForMerge(existingLead.customFields, emiCustomFields);
+      const updatedNotes = existingLead.notes
+        ? `${existingLead.notes}\n\n${emiNote}`
+        : emiNote;
+
+      const updatedLead = await prisma.lead.update({
+        where: { id: existingLead.id },
+        data: {
+          name: existingLead.name || payload.name,
+          email: existingLead.email || (payload.email ? payload.email.toLowerCase() : undefined),
+          company: existingLead.company || businessName || undefined,
+          location: existingLead.location || payload.location || undefined,
+          source: EMI_CALCULATOR_SOURCE,
+          serviceInterested: existingLead.serviceInterested || serviceInterested,
+          expectedValue:
+            Number(existingLead.expectedValue || 0) > 0
+              ? existingLead.expectedValue
+              : Math.round(payload.requestedLoanAmount),
+          priority:
+            payload.phoneValidationStatus === 'valid_reachable' ? 'high' : existingLead.priority,
+          externalLeadId: existingLead.externalLeadId || externalLeadId,
+          tags: mergedTags,
+          customFields: mergedCustomFields,
+          notes: updatedNotes,
+          lastContacted: new Date(),
+        },
+      });
+
+      const activityUserId = existingLead.assignedTo || systemUserId;
+      if (activityUserId) {
+        await Activity.create({
+          organizationId: org._id,
+          leadId: existingLead.id,
+          userId: activityUserId,
+          type: 'system',
+          content: `EMI Calculator enquiry updated (Loan: ₹${Math.round(payload.requestedLoanAmount).toLocaleString('en-IN')}, Phone Lookup: ${payload.phoneValidationStatus}).`,
+        });
+      }
+
+      await recordEmiWebhookLog('lead_duplicate_updated');
+
+      return res.status(200).json({
+        success: true,
+        persisted: true,
+        action: 'updated',
+        message: 'Existing CRM lead updated with EMI Calculator details.',
+        id: updatedLead.id,
+        leadId: updatedLead.leadId,
+        source: updatedLead.source,
+        phoneValidationStatus: payload.phoneValidationStatus,
+      });
+    }
+
+    // Create new unassigned lead in existing CRM Lead table
+    const nextLeadId = await getNextLeadIdForOrg(org._id);
+    const createdLead = await prisma.lead.create({
+      data: {
+        organizationId: org._id,
+        leadId: nextLeadId,
+        name: payload.name,
+        company: businessName || null,
+        phone: normalizedPhone,
+        whatsApp: normalizedPhone,
+        email: payload.email ? payload.email.toLowerCase() : null,
+        source: EMI_CALCULATOR_SOURCE,
+        serviceInterested,
+        location: payload.location || null,
+        priority: payload.phoneValidationStatus === 'valid_reachable' ? 'high' : 'medium',
+        status: 'New',
+        expectedValue: Math.round(payload.requestedLoanAmount),
+        externalLeadId,
+        tags: buildEmiTags(payload),
+        customFields: emiCustomFields,
+        notes: emiNote,
+      },
+    });
+
+    if (systemUserId) {
+      await Activity.create({
+        organizationId: org._id,
+        leadId: createdLead.id,
+        userId: systemUserId,
+        type: 'system',
+        content: `New EMI Calculator lead received (Loan: ₹${Math.round(payload.requestedLoanAmount).toLocaleString('en-IN')}, EMI: ₹${Math.round(payload.monthlyEmi).toLocaleString('en-IN')}/mo, Phone Lookup: ${payload.phoneValidationStatus}).`,
+      });
+    }
+
+    await recordEmiWebhookLog('lead_created');
+
+    await WorkflowService.triggerWorkflows(org._id.toString(), 'lead_created', createdLead);
+
+    return res.status(201).json({
+      success: true,
+      persisted: true,
+      action: 'created',
+      message: 'EMI Calculator lead persisted in CRM successfully.',
+      id: createdLead.id,
+      leadId: createdLead.leadId,
+      source: createdLead.source,
+      phoneValidationStatus: payload.phoneValidationStatus,
+    });
+  } catch (error: any) {
+    logger.error('EMI Calculator webhook error:', error);
+    return res.status(500).json({
+      success: false,
+      persisted: false,
+      message: error.message || 'Failed to persist EMI Calculator lead.',
+    });
   }
 });
 
