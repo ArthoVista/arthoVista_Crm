@@ -637,11 +637,14 @@ export const CreateProposalPage: React.FC = () => {
                   >
                     <option value="">-- Current User --</option>
                     {(crmReps as any[]).map((rep) => {
-                      const id = rep.id || rep._id;
-                      const label =
-                        `${rep.firstName || ''} ${rep.lastName || ''}`.trim() ||
-                        rep.name ||
-                        rep.email;
+                      const u = rep.user || rep;
+                      const id = u.id || u._id;
+                      const baseLabel =
+                        `${u.firstName || ''} ${u.lastName || ''}`.trim() ||
+                        u.name ||
+                        u.email ||
+                        'Team Member';
+                      const label = rep.role ? `${baseLabel} (${rep.role})` : baseLabel;
                       return (
                         <option key={id} value={id}>
                           {label}
