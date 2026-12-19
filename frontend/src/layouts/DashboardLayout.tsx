@@ -6,7 +6,7 @@ import {
   Building2, Sun, Moon, UserCheck, Award, Smartphone,
   ShieldCheck, Plus, Sparkles, PanelLeftClose, PanelLeftOpen,
   GitBranch, PhoneCall, Bug, Clock, CalendarOff, CalendarDays,
-  Megaphone, Upload, ChevronDown, Check
+  Megaphone, Upload, ChevronDown, Check, FileText
 } from 'lucide-react';
 import { SuccessToolModal } from '../features/loanscheme/components/SuccessToolModal';
 import { ReportIssueModal } from '../features/issues/components/ReportIssueModal';
@@ -83,6 +83,48 @@ const getPageMeta = (pathname: string): { title: string; subtitle: string } => {
     return {
       title: 'Mobile SIM Sync',
       subtitle: 'Live device call logs, talk-time analytics, and companion apps',
+    };
+  }
+  if (pathname === '/proposal-maker/proposals') {
+    return {
+      title: 'Proposal Maker · All Proposals',
+      subtitle: 'Search, filter, duplicate, and manage commercial proposals',
+    };
+  }
+  if (pathname === '/proposal-maker/create') {
+    return {
+      title: 'Proposal Maker · Create Proposal',
+      subtitle: 'Configure client scope, service pricing, GST, and deliverables',
+    };
+  }
+  if (pathname === '/proposal-maker/templates') {
+    return {
+      title: 'Proposal Maker · Templates',
+      subtitle: 'Standardized ArthoVista proposal blueprints and previews',
+    };
+  }
+  if (pathname === '/proposal-maker/services') {
+    return {
+      title: 'Proposal Maker · Services & Pricing',
+      subtitle: 'Manage service categories, configurable sample pricing, and GST rules',
+    };
+  }
+  if (pathname === '/proposal-maker/approvals') {
+    return {
+      title: 'Proposal Maker · Approval Requests',
+      subtitle: 'Internal discount and commercial review queue',
+    };
+  }
+  if (pathname === '/proposal-maker/settings') {
+    return {
+      title: 'Proposal Maker · Settings',
+      subtitle: 'Company branding, numbering format, validity, and default terms',
+    };
+  }
+  if (pathname === '/proposal-maker' || pathname.startsWith('/proposal-maker/')) {
+    return {
+      title: 'Proposal Maker',
+      subtitle: 'Dedicated commercial proposal workspace, templates, and analytics',
     };
   }
   if (pathname === '/accounting/quotations/new' || pathname.startsWith('/accounting/quotations/')) {
@@ -321,6 +363,7 @@ export const DashboardLayout: React.FC = () => {
       label: 'Commercial',
       items: [
         { name: 'Quotations', path: '/accounting/quotations', icon: Award, role: 'all' },
+        { name: 'Proposal Maker', path: '/proposal-maker', icon: FileText, role: 'all' },
         { name: 'OT Pipeline', path: '/crm/ot-pipeline', icon: GitBranch, role: 'ot' },
         { name: 'Invoices & Billing', path: '/accounting/invoices', icon: Building2, role: 'all' },
         { name: 'Issue Reports', path: '/crm/issues', icon: Bug, role: 'all', badge: 'Live' },
@@ -359,6 +402,12 @@ export const DashboardLayout: React.FC = () => {
   const isRouteActive = (itemPath: string) => {
     if (itemPath === '/dashboard') {
       return location.pathname === '/dashboard';
+    }
+    if (itemPath === '/proposal-maker') {
+      return (
+        location.pathname === '/proposal-maker' ||
+        location.pathname.startsWith('/proposal-maker/')
+      );
     }
     if (itemPath === '/crm/issues') {
       return location.pathname === '/crm/issues' || location.pathname === '/issues';

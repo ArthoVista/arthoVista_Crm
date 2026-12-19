@@ -51,6 +51,14 @@ model User {
   reportedIssues       IssueReport[]          @relation("IssueReportedUser")
   resolvedIssues       IssueReport[]          @relation("IssueResolvedUser")
   issueComments        IssueComment[]         @relation("IssueCommentUser")
+  createdProposals     Proposal[]             @relation("ProposalCreatedUser")
+  assignedProposals    Proposal[]             @relation("ProposalAssignedUser")
+  proposalServices     ProposalServiceCatalog[] @relation("ProposalServiceCreatedUser")
+  proposalTemplates    ProposalTemplate[]     @relation("ProposalTemplateCreatedUser")
+  requestedApprovals   ProposalApproval[]     @relation("ProposalApprovalRequestedUser")
+  reviewedApprovals    ProposalApproval[]     @relation("ProposalApprovalReviewerUser")
+  proposalVersions     ProposalVersion[]      @relation("ProposalVersionCreatedUser")
+  updatedPropSettings  ProposalSettings[]     @relation("ProposalSettingsUpdatedUser")
 }
 
 model Organization {
@@ -98,6 +106,11 @@ model Organization {
   leadImports  LeadImportLog[]
   assignLogs   AssignmentLog[]
   issueReports IssueReport[]
+  proposals            Proposal[]
+  proposalServices     ProposalServiceCatalog[]
+  proposalTemplates    ProposalTemplate[]
+  proposalSettings     ProposalSettings?
+  proposalSequences    ProposalSequence[]
 }
 
 model Role {
@@ -227,6 +240,7 @@ model Lead {
   documents            Document[]
   serviceCases         ServiceCase[]
   assignmentLogs       AssignmentLog[]
+  proposals            Proposal[]
 
   @@unique([organizationId, leadId])
   @@index([organizationId, phone])
@@ -1092,5 +1106,320 @@ model IssueComment {
   user          User         @relation("IssueCommentUser", fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([issueReportId, createdAt])
+}
+
+// -------------------------------------------------------------
+// Proposal Maker Models (Phase 2)
+// -------------------------------------------------------------
+
+model Proposal {
+  id                    String             @id @default(uuid())
+  organizationId        String
+  proposalNumber        String
+  title                 String
+  clientName            String
+  contactPerson         String?
+  clientEmail           String?
+  clientPhone           String?
+  clientAddress         String?
+  leadId                String?
+  assignedSalespersonId String?
+  createdById           String
+  templateId            String?
+  proposalDate          DateTime           @default(now())
+  validUntil            DateTime
+  status                String             @default("draft") // draft | pending_approval | approved | sent | viewed | accepted | rejected | expired | cancelled
+  subtotal              Decimal            @default(0) @db.Decimal(12, 2)
+  totalDiscount         Decimal            @default(0) @db.Decimal(12, 2)
+  totalTax              Decimal            @default(0) @db.Decimal(12, 2)
+  grandTotal            Decimal            @default(0) @db.Decimal(12, 2)
+  currency              String             @default("INR")
+  executiveSummary      String?
+  clientRequirements    String?
+  scopeOfWork           String?
+  deliverables          String?
+  timeline              String?
+  paymentTerms          String?
+  termsAndConditions    String?
+  internalNotes         String?
+  currentVersion        Int                @default(1)
+  sentAt                DateTime?
+  viewedAt              DateTime?
+  acceptedAt            DateTime?
+  rejectedAt            DateTime?
+  rejectionReason       String?
+  deletedAt             DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  organization          Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  lead                  Lead?              @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  assignedSalesperson   User?              @relation("ProposalAssignedUser", fields: [assignedSalespersonId], references: [id], onDelete: SetNull)
+  createdBy             User               @relation("ProposalCreatedUser", fields: [createdById], references: [id], onDelete: Restrict)
+  template              ProposalTemplate?  @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  lineItems             ProposalLineItem[]
+  approvals             ProposalApproval[]
+  versions              ProposalVersion[]
+  shareLinks            ProposalShareLink[]
+  followUps             ProposalFollowUp[]
+  negotiations          ProposalNegotiation[]
+  notifications         ProposalNotification[]
+  dispatchLogs          ProposalDispatchLog[]
+
+  @@unique([organizationId, proposalNumber])
+  @@index([organizationId, status, deletedAt])
+  @@index([organizationId, assignedSalespersonId, deletedAt])
+  @@index([organizationId, leadId])
+  @@index([organizationId, proposalDate])
+}
+
+model ProposalLineItem {
+  id             String                  @id @default(uuid())
+  proposalId     String
+  serviceId      String?
+  name           String
+  category       String?
+  description    String?
+  quantity       Decimal                 @default(1) @db.Decimal(10, 2)
+  unitPrice      Decimal                 @default(0) @db.Decimal(12, 2)
+  discountType   String                  @default("percentage") // percentage | fixed
+  discountValue  Decimal                 @default(0) @db.Decimal(12, 2)
+  discountAmount Decimal                 @default(0) @db.Decimal(12, 2)
+  taxApplicable  Boolean                 @default(true)
+  taxRate        Decimal                 @default(18) @db.Decimal(5, 2)
+  taxAmount      Decimal                 @default(0) @db.Decimal(12, 2)
+  lineSubtotal   Decimal                 @default(0) @db.Decimal(12, 2)
+  lineTotal      Decimal                 @default(0) @db.Decimal(12, 2)
+  sortOrder      Int                     @default(0)
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+
+  proposal       Proposal                @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  service        ProposalServiceCatalog? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([proposalId, sortOrder])
+}
+
+model ProposalServiceCatalog {
+  id             String             @id @default(uuid())
+  organizationId String
+  name           String
+  category       String
+  description    String?
+  defaultPrice   Decimal            @default(0) @db.Decimal(12, 2)
+  taxApplicable  Boolean            @default(true)
+  defaultTaxRate Decimal            @default(18) @db.Decimal(5, 2)
+  isActive       Boolean            @default(true)
+  createdById    String
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  organization   Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy      User               @relation("ProposalServiceCreatedUser", fields: [createdById], references: [id], onDelete: Restrict)
+  lineItems      ProposalLineItem[]
+
+  @@index([organizationId, category, isActive])
+}
+
+model ProposalTemplate {
+  id                  String       @id @default(uuid())
+  organizationId      String
+  name                String
+  category            String
+  description         String?
+  templateContent     Json         @default("{}")
+  defaultPaymentTerms String?
+  defaultValidityDays Int          @default(15)
+  isActive            Boolean      @default(true)
+  createdById         String
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy           User         @relation("ProposalTemplateCreatedUser", fields: [createdById], references: [id], onDelete: Restrict)
+  proposals           Proposal[]
+
+  @@index([organizationId, isActive])
+}
+
+model ProposalApproval {
+  id              String    @id @default(uuid())
+  proposalId      String
+  requestedById   String
+  reviewerId      String?
+  status          String    @default("pending") // pending | approved | rejected
+  requestedAt     DateTime  @default(now())
+  reviewedAt      DateTime?
+  reviewerNotes   String?
+  rejectionReason String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  proposal        Proposal  @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  requestedBy     User      @relation("ProposalApprovalRequestedUser", fields: [requestedById], references: [id], onDelete: Restrict)
+  reviewer        User?     @relation("ProposalApprovalReviewerUser", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  @@index([proposalId, status])
+  @@index([reviewerId, status])
+}
+
+model ProposalSettings {
+  id                  String       @id @default(uuid())
+  organizationId      String       @unique
+  companyName         String
+  companyLogo         String?
+  companyAddress      String?
+  companyEmail        String?
+  companyPhone        String?
+  companyWebsite      String?
+  gstin               String?
+  defaultValidityDays Int          @default(15)
+  defaultPaymentTerms String?
+  defaultTaxEnabled   Boolean      @default(true)
+  defaultTaxRate      Decimal      @default(18) @db.Decimal(5, 2)
+  numberingPrefix     String       @default("AV-PROP")
+  numberingFormat     String       @default("{PREFIX}-{YYYY}-{SEQ}")
+  defaultTerms        String?
+  updatedById         String?
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  updatedBy           User?        @relation("ProposalSettingsUpdatedUser", fields: [updatedById], references: [id], onDelete: SetNull)
+}
+
+model ProposalVersion {
+  id            String   @id @default(uuid())
+  proposalId    String
+  versionNumber Int
+  snapshotData  Json
+  createdById   String
+  createdAt     DateTime @default(now())
+  changeReason  String?
+
+  proposal      Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  createdBy     User     @relation("ProposalVersionCreatedUser", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@unique([proposalId, versionNumber])
+  @@index([proposalId, createdAt])
+}
+
+model ProposalSequence {
+  id             String       @id @default(uuid())
+  organizationId String
+  year           Int
+  lastNumber     Int          @default(0)
+  updatedAt      DateTime     @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, year])
+}
+
+// -------------------------------------------------------------
+// Proposal Maker Phase 6 Production Models (Staged - Not Applied)
+// -------------------------------------------------------------
+
+model ProposalShareLink {
+  id            String    @id @default(uuid())
+  proposalId    String
+  organizationId String
+  versionNumber Int
+  tokenHash     String    @unique // SHA-256 hex digest only; raw token is never persisted
+  status        String    @default("active") // active | revoked | expired
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  createdById   String
+  viewCount     Int       @default(0)
+  downloadCount Int       @default(0)
+  lastAccessedAt DateTime?
+  accessLog     Json      @default("[]")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  proposal      Proposal  @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, proposalId, status])
+  @@index([expiresAt, status])
+}
+
+model ProposalFollowUp {
+  id             String    @id @default(uuid())
+  organizationId String
+  proposalId     String
+  assignedToId   String
+  dueDate        DateTime
+  priority       String    @default("medium") // low | medium | high | urgent
+  status         String    @default("pending") // pending | completed | cancelled
+  notes          String
+  completedAt    DateTime?
+  createdById    String
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  proposal       Proposal  @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status, dueDate])
+  @@index([organizationId, assignedToId, status])
+  @@index([proposalId])
+}
+
+model ProposalNegotiation {
+  id                     String   @id @default(uuid())
+  organizationId         String
+  proposalId             String   @unique
+  status                 String   @default("open") // open | awaiting_client | agreed | closed
+  originalAmount         Decimal  @default(0) @db.Decimal(12, 2)
+  clientRequestedAmount  Decimal  @default(0) @db.Decimal(12, 2)
+  proposedDiscountPercent Decimal @default(0) @db.Decimal(5, 2)
+  revisedAmount          Decimal  @default(0) @db.Decimal(12, 2)
+  reason                 String?
+  notes                  String?
+  history                Json     @default("[]")
+  lastInteractionAt      DateTime @default(now())
+  updatedById            String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  proposal               Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status])
+}
+
+model ProposalNotification {
+  id             String   @id @default(uuid())
+  organizationId String
+  userId         String?
+  proposalId     String?
+  category       String   // approval | client_activity | expiry | follow_up | conversion
+  title          String
+  message        String
+  isRead         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  proposal       Proposal? @relation(fields: [proposalId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, isRead, createdAt])
+  @@index([organizationId, userId, isRead])
+}
+
+model ProposalDispatchLog {
+  id             String   @id @default(uuid())
+  organizationId String
+  proposalId     String
+  channel        String   // email | whatsapp
+  recipient      String
+  subject        String?
+  idempotencyKey String   @unique
+  status         String   @default("queued_dry_run") // queued_dry_run | sent | failed
+  attempts       Int      @default(0)
+  lastError      String?
+  createdById    String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  proposal       Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, proposalId, channel])
 }
 

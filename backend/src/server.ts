@@ -10,6 +10,7 @@ import fs from 'fs';
 dotenv.config();
 
 import { connectDB, disconnectDB } from './config/db';
+import { isCorsOriginAllowed } from './config/cors';
 import { rateLimiter } from './middleware/rateLimit.middleware';
 import apiRouter from './routes';
 import logger from './utils/logger';
@@ -29,56 +30,20 @@ app.use(
 );
 
 // 3. CORS Configuration
-const allowedOrigins = [
-  'http://localhost:3000',
-  'http://localhost:5173',
-  'http://localhost:5174',
-  'https://arthovistaservices.sbs',
-  'http://arthovistaservices.sbs'
-];
-
-if (process.env.APP_URL) {
-  const appUrl = process.env.APP_URL.trim();
-  if (appUrl && !allowedOrigins.includes(appUrl)) {
-    allowedOrigins.push(appUrl);
-  }
-}
-
-if (process.env.FRONTEND_URL) {
-  process.env.FRONTEND_URL.split(',').forEach(o => {
-    const trimmed = o.trim();
-    if (trimmed && !allowedOrigins.includes(trimmed)) {
-      allowedOrigins.push(trimmed);
-    }
-  });
-}
-
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (mobile app, curl, server-to-server)
-      if (!origin) return callback(null, true);
-      
-      const isAllowed = allowedOrigins.some(o => {
-        const cleanOrigin = origin.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        const cleanO = o.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        return cleanOrigin === cleanO || cleanOrigin.endsWith(`.${cleanO}`);
+      const allowed = isCorsOriginAllowed(origin, {
+        nodeEnv: process.env.NODE_ENV,
+        appUrl: process.env.APP_URL,
+        frontendUrl: process.env.FRONTEND_URL,
+        allowedOriginsEnv: process.env.ALLOWED_ORIGINS,
       });
-
-      if (isAllowed || process.env.NODE_ENV !== 'production') {
-        return callback(null, true);
-      }
-
-      // Permissive same-domain check for Hostinger
-      if (origin.includes('arthovistaservices.sbs')) {
-        return callback(null, true);
-      }
-
-      callback(null, true);
+      return callback(null, allowed);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'x-organization-id']
+    allowedHeaders: ['Content-Type', 'Authorization', 'x-organization-id'],
   })
 );
 

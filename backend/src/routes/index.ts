@@ -25,6 +25,19 @@ import downloadRoutes from './download.routes';
 import hrRoutes from './hr.routes';
 import hrmsRoutes from './hrms.routes';
 import issuesRoutes from './issues.routes';
+import {
+  proposalApprovalsRouter,
+  proposalServicesRouter,
+  proposalSettingsRouter,
+  proposalsRouter,
+  proposalTemplatesRouter,
+} from './proposalMaker.routes';
+import {
+  proposalExtendedActionsRouter,
+  proposalFollowUpsRouter,
+  proposalNotificationsRouter,
+  publicProposalRouter,
+} from './proposalPhase6.routes';
 import { getPublicPlans } from '../controllers/billing.controller';
 
 const router = Router();
@@ -61,5 +74,14 @@ router.use('/mobile-sync', mobileSyncRoutes);
 router.use('/hr', hrRoutes);
 router.use('/hrms', hrmsRoutes);
 router.use('/issues', issuesRoutes);
+router.use('/public/proposals', publicProposalRouter);
+router.use('/proposals', proposalExtendedActionsRouter);
+router.use('/proposals', proposalsRouter);
+router.use('/proposal-follow-ups', proposalFollowUpsRouter);
+router.use('/proposal-notifications', proposalNotificationsRouter);
+router.use('/proposal-services', proposalServicesRouter);
+router.use('/proposal-templates', proposalTemplatesRouter);
+router.use('/proposal-approvals', proposalApprovalsRouter);
+router.use('/proposal-settings', proposalSettingsRouter);
 
 export default router;

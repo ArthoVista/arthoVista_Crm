@@ -13,6 +13,23 @@ import { FollowUpPlanner } from './pages/crm/outreach/FollowUpPlanner';
 
 import { QuotationsList } from './pages/accounting/QuotationsList';
 import { QuotationBuilder } from './pages/accounting/QuotationBuilder';
+import {
+  ApprovalRequestsPage,
+  AllProposalsPage,
+  CreateProposalPage,
+  ProposalComparisonsPage,
+  ProposalDemoStudioPage,
+  ProposalFollowUpsPage,
+  ProposalNegotiationsPage,
+  ProposalNotificationsPage,
+  ProposalOverviewPage,
+  ProposalReportsPage,
+  ProposalSettingsPage,
+  ProposalWorkspaceLayout,
+  PublicProposalPage,
+  ServicesPricingPage,
+  TemplatesPage,
+} from './features/proposal-maker';
 import { OTPipeline } from './pages/crm/OTPipeline';
 import { InvoicesList } from './pages/accounting/InvoicesList';
 import { InvoiceForm } from './pages/accounting/InvoiceForm';
@@ -91,6 +108,9 @@ const App: React.FC = () => {
               <Route path="/reset-password" element={<ResetPassword />} />
             </Route>
 
+            {/* Standalone Public Proposal Viewer (Phase 3 Demo — No CRM Auth/Layout) */}
+            <Route path="/public/proposal/:token" element={<PublicProposalPage />} />
+
             {/* Standalone Onboarding Setup Wizard */}
             <Route path="/onboarding" element={<Onboarding />} />
 
@@ -116,10 +136,27 @@ const App: React.FC = () => {
               <Route path="/crm/success-tool" element={<SuccessToolPage />} />
               <Route path="/tools/success-toolkit" element={<SuccessToolPage />} />
 
-              {/* 3. Quotation, OT Pipeline & Billing Module */}
+              {/* 3. Quotation, Proposal Maker, OT Pipeline & Billing Module */}
               <Route path="/accounting/quotations" element={<QuotationsList />} />
               <Route path="/accounting/quotations/new" element={<QuotationBuilder />} />
               <Route path="/accounting/quotations/:id" element={<QuotationBuilder />} />
+
+              <Route path="/proposal-maker" element={<ProposalWorkspaceLayout />}>
+                <Route index element={<ProposalOverviewPage />} />
+                <Route path="proposals" element={<AllProposalsPage />} />
+                <Route path="create" element={<CreateProposalPage />} />
+                <Route path="templates" element={<TemplatesPage />} />
+                <Route path="services" element={<ServicesPricingPage />} />
+                <Route path="approvals" element={<ApprovalRequestsPage />} />
+                <Route path="demo" element={<ProposalDemoStudioPage />} />
+                <Route path="follow-ups" element={<ProposalFollowUpsPage />} />
+                <Route path="negotiations" element={<ProposalNegotiationsPage />} />
+                <Route path="comparisons" element={<ProposalComparisonsPage />} />
+                <Route path="notifications" element={<ProposalNotificationsPage />} />
+                <Route path="reports" element={<ProposalReportsPage />} />
+                <Route path="settings" element={<ProposalSettingsPage />} />
+              </Route>
+
               <Route path="/crm/ot-pipeline" element={<OTPipeline />} />
               <Route path="/accounting/ot-pipeline" element={<OTPipeline />} />
               <Route path="/accounting/invoices" element={<InvoiceAccessGuard><InvoicesList /></InvoiceAccessGuard>} />
