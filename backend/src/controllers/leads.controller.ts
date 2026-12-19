@@ -643,6 +643,7 @@ export async function createLead(req: Request, res: Response, next: NextFunction
       assignedTo,
       notes,
       tags,
+      customFields,
       nextFollowUp,
       expectedValue,
       force = false
@@ -718,6 +719,10 @@ export async function createLead(req: Request, res: Response, next: NextFunction
       expectedValue: Number(expectedValue) || 0,
       notes,
       tags: Array.isArray(tags) ? tags : [],
+      customFields:
+        customFields && typeof customFields === 'object' && !Array.isArray(customFields)
+          ? customFields
+          : {},
       nextFollowUp: nextFollowUp ? new Date(nextFollowUp) : undefined
     });
 
@@ -1412,7 +1417,7 @@ export async function bulkUploadLeads(req: Request, res: Response, next: NextFun
         phone,
         email: email || undefined,
         whatsApp: phone,
-        source: ['Website', 'WhatsApp', 'Email', 'JustDial', 'IndiaMART', 'Referral', 'Walk-in', 'Phone', 'Manual', 'Other'].includes(source) ? source : 'Other',
+        source: ['Website', 'EMI_CALCULATOR', 'WhatsApp', 'Email', 'JustDial', 'IndiaMART', 'Referral', 'Walk-in', 'Phone', 'Manual', 'Other'].includes(source) ? source : 'Other',
         serviceInterested,
         status: 'New',
         notes

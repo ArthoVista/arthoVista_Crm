@@ -837,6 +837,87 @@ export const LeadDetail: React.FC = () => {
         </div>
       </div>
 
+      {/* 1.5 EMI Calculator & Scheme Summary Card (when applicable) */}
+      {(lead.source === 'EMI_CALCULATOR' || lead.customFields?.emiCalculator) && (() => {
+        const emi = (lead.customFields?.emiCalculator && typeof lead.customFields.emiCalculator === 'object')
+          ? lead.customFields.emiCalculator
+          : {};
+        const schemes = Array.isArray(emi.recommendedSchemes) ? emi.recommendedSchemes : [];
+        const lookupStatus = String(emi.phoneValidationStatus || lead.customFields?.phoneValidationStatus || 'unavailable').toLowerCase();
+        const isReachable = lookupStatus === 'valid_reachable';
+        const lineInfo = [emi.phoneLineStatus, emi.phoneLineType].filter(Boolean).join(' • ') || 'Not available';
+        const lookupAtLabel = emi.phoneLookupAt ? new Date(emi.phoneLookupAt).toLocaleString('en-IN') : '—';
+        const fmtINR = (val: any) =>
+          val !== undefined && val !== null && Number.isFinite(Number(val))
+            ? `₹${Math.round(Number(val)).toLocaleString('en-IN')}`
+            : '—';
+        return (
+          <div className="bg-white dark:bg-[#20252E] border border-[#FFC299]/70 dark:border-[#EA580C]/30 rounded-xl p-5 shadow-clean space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-bold text-[#20252E] dark:text-[#F8F8F7]">
+                  EMI Calculator Summary
+                </h3>
+                <p className="text-xs text-[#667085] dark:text-[#98A2B3]">
+                  Submitted {new Date(emi.submittedAt || lead.createdAt).toLocaleString('en-IN')}
+                </p>
+              </div>
+              <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold uppercase border ${isReachable
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
+                : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
+                }`}>
+                Twilio Lookup: {lookupStatus.replace(/_/g, ' ')}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+              <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                <span className="text-[10px] font-semibold text-[#667085] dark:text-[#98A2B3] uppercase block">Loan Amount</span>
+                <span className="font-mono font-bold text-[#EA580C] dark:text-[#FB923C]">{fmtINR(emi.requestedLoanAmount ?? lead.expectedValue)}</span>
+              </div>
+              <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                <span className="text-[10px] font-semibold text-[#667085] dark:text-[#98A2B3] uppercase block">Interest Rate</span>
+                <span className="font-mono font-bold text-[#20252E] dark:text-[#F8F8F7]">
+                  {emi.interestRate !== undefined && emi.interestRate !== null ? `${emi.interestRate}% p.a.` : '—'}
+                </span>
+              </div>
+              <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                <span className="text-[10px] font-semibold text-[#667085] dark:text-[#98A2B3] uppercase block">Tenure</span>
+                <span className="font-bold text-[#20252E] dark:text-[#F8F8F7]">
+                  {emi.loanTenure ? `${emi.loanTenure} ${emi.tenureUnit || 'years'}` : '—'}
+                </span>
+              </div>
+              <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                <span className="text-[10px] font-semibold text-[#667085] dark:text-[#98A2B3] uppercase block">Monthly EMI</span>
+                <span className="font-mono font-bold text-[#20252E] dark:text-[#F8F8F7]">{fmtINR(emi.monthlyEmi)}</span>
+              </div>
+              <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                <span className="text-[10px] font-semibold text-[#667085] dark:text-[#98A2B3] uppercase block">Total Interest</span>
+                <span className="font-mono font-bold text-[#20252E] dark:text-[#F8F8F7]">{fmtINR(emi.totalInterestPayable)}</span>
+              </div>
+              <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                <span className="text-[10px] font-semibold text-[#667085] dark:text-[#98A2B3] uppercase block">Total Repayment</span>
+                <span className="font-mono font-bold text-[#20252E] dark:text-[#F8F8F7]">{fmtINR(emi.totalRepaymentAmount)}</span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#20252E] dark:text-[#E5E5E3]">
+              <span><strong>Line Status / Type:</strong> {lineInfo}</span>
+              <span><strong>Lookup Checked:</strong> {lookupAtLabel}</span>
+              <span><strong>Business Category:</strong> {emi.businessCategory || '—'}</span>
+              <span><strong>Business Stage:</strong> {emi.businessStage || '—'}</span>
+              <span><strong>Applicant Category:</strong> {emi.applicantCategory || '—'}</span>
+              {schemes.length > 0 && (
+                <span>
+                  <strong>Recommended Schemes:</strong>{' '}
+                  {schemes.map((s: any) => s.schemeName).filter(Boolean).join(', ')}
+                </span>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* 2. Commercial & Payment Tracking Card */}
       <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-xl p-5 shadow-clean space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -2258,6 +2339,7 @@ export const LeadDetail: React.FC = () => {
                     className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-dark-700 bg-slate-50 dark:bg-dark-800 outline-none text-slate-800 dark:text-white focus:ring-1 focus:ring-primary-500"
                   >
                     <option value="Website">Website</option>
+                    <option value="EMI_CALCULATOR">EMI Calculator</option>
                     <option value="WhatsApp">WhatsApp</option>
                     <option value="JustDial">JustDial</option>
                     <option value="IndiaMART">IndiaMART</option>

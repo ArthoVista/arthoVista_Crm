@@ -117,6 +117,29 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
   const [scheduleSuccessFeedback, setScheduleSuccessFeedback] = useState<string | null>(null);
   const [eligibilityModalLead, setEligibilityModalLead] = useState<any>(null);
   const [eligibilityModalLoading, setEligibilityModalLoading] = useState(false);
+  const [emiModalLead, setEmiModalLead] = useState<any>(null);
+
+  const hasEmiCalculatorData = (lead: any) => {
+    if (!lead) return false;
+    const cf = lead.customFields;
+    return Boolean(
+      lead.source === 'EMI_CALCULATOR' ||
+      (cf && typeof cf === 'object' && (cf.sourceSystem === 'emi_calculator' || cf.emiCalculator))
+    );
+  };
+
+  const handleOpenEmiModal = async (lead: any) => {
+    setEmiModalLead(lead);
+    try {
+      const res = await api.get(`/leads/${lead._id}`);
+      const freshLead = res.data?.data?.lead;
+      if (freshLead) {
+        setEmiModalLead((prev: any) => (prev && prev._id === lead._id ? freshLead : prev));
+      }
+    } catch {
+      // Keep cached lead data if refresh fails
+    }
+  };
 
   const handleOpenEligibilityModal = async (lead: any) => {
     setEligibilityModalLead(lead);
@@ -1133,6 +1156,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
             className="w-full h-9 px-3 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] bg-[#F8F8F7] dark:bg-[#171B22] text-xs font-medium text-[#20252E] dark:text-[#E5E5E3] outline-none focus:border-[#EA580C] cursor-pointer"
           >
             <option value="">All Sources</option>
+            <option value="EMI_CALCULATOR">EMI Calculator</option>
             <option value="Website">Website</option>
             <option value="WhatsApp">WhatsApp</option>
             <option value="JustDial">JustDial</option>
@@ -1435,7 +1459,17 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                       )}
                     </td>
                     <td className="px-3 py-3 whitespace-nowrap text-center">
-                      {hasEligibilityData(lead) ? (
+                      {hasEmiCalculatorData(lead) ? (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEmiModal(lead)}
+                          title="View EMI Calculator & Scheme Details"
+                          className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-md bg-[#FFF1E8] hover:bg-[#FFE0CC] text-[#EA580C] dark:bg-[#EA580C]/15 dark:text-[#FB923C] border border-[#FFC299]/70 dark:border-[#EA580C]/30 font-semibold text-[11px] transition-colors cursor-pointer"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>EMI</span>
+                        </button>
+                      ) : hasEligibilityData(lead) ? (
                         <button
                           type="button"
                           onClick={() => handleOpenEligibilityModal(lead)}
@@ -1664,6 +1698,7 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                     className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-dark-700 bg-slate-50 dark:bg-dark-800 outline-none"
                   >
                     <option value="Website">Website</option>
+                    <option value="EMI_CALCULATOR">EMI Calculator</option>
                     <option value="WhatsApp">WhatsApp</option>
                     <option value="JustDial">JustDial</option>
                     <option value="IndiaMART">IndiaMART</option>
@@ -2475,6 +2510,149 @@ export const LeadsList: React.FC<LeadsListProps> = ({ defaultMode }) => {
                     </div>
                   )}
                 </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* EMI Calculator Lead Details Modal */}
+      {emiModalLead && (() => {
+        const cf = (emiModalLead.customFields && typeof emiModalLead.customFields === 'object')
+          ? emiModalLead.customFields
+          : {};
+        const emi = (cf.emiCalculator && typeof cf.emiCalculator === 'object') ? cf.emiCalculator : {};
+        const schemes = Array.isArray(emi.recommendedSchemes) ? emi.recommendedSchemes : [];
+        const lookupStatus = String(emi.phoneValidationStatus || cf.phoneValidationStatus || 'unavailable').toLowerCase();
+        const isReachable = lookupStatus === 'valid_reachable';
+        const lineInfo = [emi.phoneLineStatus, emi.phoneLineType].filter(Boolean).join(' • ') || 'Not available';
+        const lookupAtLabel = emi.phoneLookupAt ? new Date(emi.phoneLookupAt).toLocaleString('en-IN') : '—';
+        const fmtINR = (val: any) =>
+          val !== undefined && val !== null && Number.isFinite(Number(val))
+            ? `₹${Math.round(Number(val)).toLocaleString('en-IN')}`
+            : '—';
+        const assignedLabel = emiModalLead.assignedTo && typeof emiModalLead.assignedTo === 'object'
+          ? `${emiModalLead.assignedTo.firstName || ''} ${emiModalLead.assignedTo.lastName || ''}`.trim() || emiModalLead.assignedTo.email || 'Assigned'
+          : 'Unassigned';
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+            <div className="bg-white dark:bg-[#20252E] border border-[#E5E5E3] dark:border-[#343B46] rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-y-auto p-6 space-y-5">
+              <div className="flex items-start justify-between gap-4 border-b border-[#E5E5E3] dark:border-[#343B46] pb-4">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-bold text-[#20252E] dark:text-[#F8F8F7]">
+                      EMI Calculator Details — {emiModalLead.name}
+                    </h3>
+                    {emiModalLead.leadId && (
+                      <span className="font-mono text-[11px] font-semibold text-[#EA580C] bg-[#FFF1E8] dark:bg-[#EA580C]/15 dark:text-[#FB923C] px-2 py-0.5 rounded-md border border-[#FFC299]/70 dark:border-[#EA580C]/30">
+                        {emiModalLead.leadId}
+                      </span>
+                    )}
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${isReachable
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
+                      : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
+                      }`}>
+                      Lookup: {lookupStatus.replace(/_/g, ' ')}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#667085] dark:text-[#98A2B3] mt-1">
+                    Source: EMI_CALCULATOR • Assigned: {assignedLabel}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setEmiModalLead(null)}
+                  className="p-1.5 rounded-lg text-[#667085] hover:bg-[#F8F8F7] dark:hover:bg-[#171B22] cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                  <span className="text-[#667085] dark:text-[#98A2B3] block text-[10px] uppercase font-semibold">Requested Loan</span>
+                  <span className="font-mono font-bold text-[#EA580C] dark:text-[#FB923C] text-sm">{fmtINR(emi.requestedLoanAmount ?? emiModalLead.expectedValue)}</span>
+                </div>
+                <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                  <span className="text-[#667085] dark:text-[#98A2B3] block text-[10px] uppercase font-semibold">Monthly EMI</span>
+                  <span className="font-mono font-bold text-[#20252E] dark:text-[#F8F8F7] text-sm">{fmtINR(emi.monthlyEmi)}</span>
+                </div>
+                <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                  <span className="text-[#667085] dark:text-[#98A2B3] block text-[10px] uppercase font-semibold">Interest Rate</span>
+                  <span className="font-mono font-bold text-[#20252E] dark:text-[#F8F8F7] text-sm">
+                    {emi.interestRate !== undefined && emi.interestRate !== null ? `${emi.interestRate}% p.a.` : '—'}
+                  </span>
+                </div>
+                <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                  <span className="text-[#667085] dark:text-[#98A2B3] block text-[10px] uppercase font-semibold">Loan Tenure</span>
+                  <span className="font-bold text-[#20252E] dark:text-[#F8F8F7]">
+                    {emi.loanTenure ? `${emi.loanTenure} ${emi.tenureUnit || 'years'}` : '—'}
+                  </span>
+                </div>
+                <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                  <span className="text-[#667085] dark:text-[#98A2B3] block text-[10px] uppercase font-semibold">Total Interest</span>
+                  <span className="font-mono font-bold text-[#20252E] dark:text-[#F8F8F7]">{fmtINR(emi.totalInterestPayable)}</span>
+                </div>
+                <div className="p-3 rounded-xl bg-[#F8F8F7] dark:bg-[#171B22] border border-[#E5E5E3] dark:border-[#343B46]">
+                  <span className="text-[#667085] dark:text-[#98A2B3] block text-[10px] uppercase font-semibold">Total Repayment</span>
+                  <span className="font-mono font-bold text-[#20252E] dark:text-[#F8F8F7]">{fmtINR(emi.totalRepaymentAmount)}</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-[#F8F8F7] dark:bg-[#171B22] p-4 rounded-xl border border-[#E5E5E3] dark:border-[#343B46]">
+                <div><strong>Business Name:</strong> {emiModalLead.company || '—'}</div>
+                <div><strong>Phone:</strong> {emiModalLead.phone || '—'}</div>
+                <div><strong>Line Status / Type:</strong> {lineInfo}</div>
+                <div><strong>Lookup Checked:</strong> {lookupAtLabel}</div>
+                <div><strong>Business Category:</strong> {emi.businessCategory || '—'}</div>
+                <div><strong>Business Stage:</strong> {emi.businessStage || '—'}</div>
+                <div><strong>Applicant Category:</strong> {emi.applicantCategory || '—'}</div>
+                <div><strong>Submitted:</strong> {new Date(emi.submittedAt || emiModalLead.createdAt).toLocaleString('en-IN')}</div>
+              </div>
+
+              <div className="space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#667085] dark:text-[#98A2B3]">
+                  Recommended Government Schemes ({schemes.length})
+                </h4>
+                {schemes.length === 0 ? (
+                  <p className="text-xs text-[#667085] dark:text-[#98A2B3]">No scheme recommendations recorded.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {schemes.map((s: any, idx: number) => (
+                      <div key={idx} className="p-3 rounded-xl border border-[#E5E5E3] dark:border-[#343B46] flex items-center justify-between gap-3">
+                        <div>
+                          <div className="text-xs font-bold text-[#20252E] dark:text-[#F8F8F7]">{s.schemeName}</div>
+                          <div className="text-[11px] text-[#667085] dark:text-[#98A2B3]">
+                            {[s.category, s.maxBenefitDisplay, s.interestRateRange].filter(Boolean).join(' • ') || s.schemeCode || 'Recommended Scheme'}
+                          </div>
+                        </div>
+                        {typeof s.matchScore === 'number' && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
+                            {s.matchScore}% match
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E5E5E3] dark:border-[#343B46]">
+                <button
+                  type="button"
+                  onClick={() => setEmiModalLead(null)}
+                  className="h-9 px-4 rounded-[8px] border border-[#E5E5E3] dark:border-[#343B46] text-xs font-semibold text-[#20252E] dark:text-[#E5E5E3] cursor-pointer"
+                >
+                  Close
+                </button>
+                <Link
+                  to={`/leads/${emiModalLead._id}`}
+                  onClick={() => setEmiModalLead(null)}
+                  className="inline-flex items-center h-9 px-4 rounded-[8px] bg-[#EA580C] hover:bg-[#C2410C] text-xs font-semibold text-white cursor-pointer"
+                >
+                  Open Full Lead Record
+                </Link>
               </div>
             </div>
           </div>

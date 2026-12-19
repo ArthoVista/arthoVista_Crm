@@ -7,7 +7,7 @@
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "build": "prisma generate && tsc",
     "start": "node dist/server.js",
-    "test": "ts-node src/tests/quotationsAndPipeline.test.ts && ts-node src/tests/adminManagerAndLeadFilter.test.ts && ts-node src/tests/leadFollowupCascade.test.ts && ts-node src/tests/dashboardOtPipelineAndAssignment.test.ts && ts-node src/tests/singleRowLeadStorage.test.ts && ts-node src/tests/proposalMakerPhase2.test.ts && ts-node src/tests/proposalMakerPhase5.test.ts && ts-node src/tests/proposalMakerPhase6.test.ts",
+    "test": "ts-node src/tests/quotationsAndPipeline.test.ts && ts-node src/tests/adminManagerAndLeadFilter.test.ts && ts-node src/tests/leadFollowupCascade.test.ts && ts-node src/tests/dashboardOtPipelineAndAssignment.test.ts && ts-node src/tests/singleRowLeadStorage.test.ts && ts-node src/tests/proposalMakerPhase2.test.ts && ts-node src/tests/proposalMakerPhase5.test.ts && ts-node src/tests/proposalMakerPhase6.test.ts && ts-node src/tests/emiCalculatorCrmIntegration.test.ts",
     "seed": "ts-node src/seed.ts",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
